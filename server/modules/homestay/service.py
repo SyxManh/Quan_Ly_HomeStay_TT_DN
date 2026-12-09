@@ -1,4 +1,5 @@
 import json
+from common.form_rules import validate_fields
 from server.database.connection import fetch_one, fetch_all, execute, transaction
 from server.core.errors import AppError, require, ok
 from server.modules.common import can_access_homestay, assigned_homestay_ids, nights, today
@@ -12,6 +13,8 @@ def _decode_list(value):
 def search(data):
     sql = "SELECT * FROM homestays WHERE status='APPROVED'"
     args = []
+    if data.get('minPrice') or data.get('maxPrice'):
+        sql += ' AND price_per_night>0'
     if data.get("district"):
         sql += " AND district=%s"; args.append(data["district"])
     if data.get("guests"):
@@ -54,6 +57,7 @@ def availability(data):
     return ok({"homestayId": data["homestayId"], "unavailableRanges": bookings + closed})
 
 def host_create(ctx, data):
+    validate_fields(data)
     require(data, "title", "address", "district", "pricePerNight", "maxGuests")
     if float(data["pricePerNight"]) <= 0 or int(data["maxGuests"]) < 1:
         raise AppError("Giá/đêm và số khách tối đa phải lớn hơn 0")
@@ -70,6 +74,7 @@ def host_create(ctx, data):
               "Đã gửi bài đăng, chờ Quản lý duyệt")
 
 def host_update(ctx, data):
+    validate_fields(data)
     require(data, "homestayId")
     h = can_access_homestay(ctx, data["homestayId"])
     if h["host_id"] != ctx["user"]["id"]:
@@ -105,6 +110,7 @@ def calendar_view(ctx, data):
     return ok({"bookings": bookings, "closures": closures})
 
 def calendar_adjust(ctx, data):
+    validate_fields(data)
     require(data, "homestayId", "startDate", "endDate", "action")
     can_access_homestay(ctx, data["homestayId"])
     if str(data["endDate"]) <= str(data["startDate"]):
@@ -172,6 +178,7 @@ def revenue(ctx):
                "deposits": sums.get("DEPOSIT",0),"remaining": sums.get("REMAINING",0),"refunds": sums.get("REFUND",0)})
 
 def service_create(ctx, data):
+    validate_fields(data)
     require(data, "homestayId", "serviceName", "price")
     h = can_access_homestay(ctx, data["homestayId"])
     if h["host_id"] != ctx["user"]["id"]:
@@ -189,6 +196,7 @@ def service_list(ctx, data):
     return ok(fetch_all("SELECT * FROM services WHERE homestay_id=%s ORDER BY id", (h["id"],)))
 
 def service_update(ctx, data):
+    validate_fields(data)
     require(data, "serviceId")
     s = fetch_one("SELECT * FROM services WHERE id=%s", (data["serviceId"],))
     if not s:
@@ -227,3 +235,14 @@ def staff_list(ctx, data):
         raise AppError("Chỉ Chủ nhà được xem danh sách nhân sự")
     return ok(fetch_all("""SELECT u.id,u.full_name,u.email,u.phone,u.role,u.status
         FROM users u JOIN user_homestays uh ON uh.user_id=u.id WHERE uh.homestay_id=%s""", (h["id"],)))
+
+
+def host_reports(ctx):
+    return ok(fetch_all("""SELECT r.id,h.title AS homestay,r.kind,r.content,u.full_name AS sender,r.created_at
+        FROM reports r JOIN homestays h ON h.id=r.homestay_id JOIN users u ON u.id=r.from_id
+        WHERE h.host_id=%s ORDER BY r.created_at DESC""",(ctx['user']['id'],)))
+
+def promotions():
+    return ok(fetch_all("""SELECT code,discount_percent,max_discount,expiry_date,usage_limit,used_count
+        FROM promotions WHERE is_active=1 AND expiry_date>=CURDATE()
+        AND (usage_limit IS NULL OR usage_limit=0 OR used_count<usage_limit) ORDER BY expiry_date"""))
