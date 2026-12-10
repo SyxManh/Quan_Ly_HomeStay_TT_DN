@@ -4,6 +4,7 @@ from server.database.connection import fetch_one, fetch_all, execute, transactio
 from server.core.errors import AppError, require, ok
 from server.modules.common import nights, today
 from server.modules.booking.models import BookingAmounts
+from common.form_rules import validate_fields
 
 ACTIVE_BOOKING_STATES = ("WAITING_DEPOSIT", "PENDING_APPROVAL", "APPROVED", "CHECKED_IN")
 
@@ -22,6 +23,7 @@ def _validate_guests(guests, count, exact=True):
         seen.add(cccd)
 
 def create(ctx, data):
+    validate_fields(data)
     require(data, "homestayId", "checkIn", "checkOut", "guestCount")
     check_in = date.fromisoformat(str(data["checkIn"])[:10])
     check_out = date.fromisoformat(str(data["checkOut"])[:10])
@@ -41,6 +43,8 @@ def create(ctx, data):
         h = cur.fetchone()
         if not h or h["status"] != "APPROVED":
             raise AppError("Homestay không khả dụng")
+        if float(h['price_per_night']) <= 0:
+            raise AppError('Phòng chưa có giá xác nhận. Vui lòng liên hệ cơ sở theo thông tin trong chi tiết phòng.')
         if count > h["max_guests"]:
             raise AppError(f"Homestay chỉ nhận tối đa {h['max_guests']} khách")
         cur.execute("""SELECT id FROM bookings WHERE homestay_id=%s
@@ -58,12 +62,18 @@ def create(ctx, data):
         n = (check_out - check_in).days
         subtotal = n * float(h["price_per_night"])
         chosen_services = []
-        for sid in data.get("serviceIds", []) or []:
+        service_ids = data.get("serviceIds", []) or []
+        if not isinstance(service_ids, list):
+            raise AppError("Danh sách dịch vụ không hợp lệ")
+        if len(set(map(str, service_ids))) != len(service_ids):
+            raise AppError("Không được chọn trùng dịch vụ")
+        for sid in service_ids:
             cur.execute("SELECT * FROM services WHERE id=%s AND homestay_id=%s AND is_active=1", (sid,h["id"]))
             svc = cur.fetchone()
-            if svc:
-                chosen_services.append(svc)
-                subtotal += float(svc["price"])
+            if not svc:
+                raise AppError("Dịch vụ không tồn tại, đã ngừng hoặc không thuộc Homestay đã chọn")
+            chosen_services.append(svc)
+            subtotal += float(svc["price"])
         discount = 0
         promo_code = data.get("promoCode")
         if promo_code:
@@ -147,6 +157,7 @@ def cancel(ctx,data):
             refund = float(b["deposit_amount"]) if days_before >= 2 else 0
         cur.execute("UPDATE bookings SET booking_status='CANCELLED',cancel_reason=%s,refund_amount=%s WHERE id=%s",
                     (data.get("reason") or "Khách hủy",refund,b["id"]))
+        release_promotion(cur, b)
         if refund:
             cur.execute("INSERT INTO payments(booking_id,payment_type,method,amount,status) VALUES(%s,'REFUND','AUTO',%s,'SUCCESS')",
                         (b["id"],refund))
@@ -179,3 +190,10 @@ def review_update(ctx,data):
 
 def review_mine(ctx):
     return ok(fetch_all("SELECT * FROM reviews WHERE customer_id=%s ORDER BY created_at DESC",(ctx["user"]["id"],)))
+
+
+def release_promotion(cur, booking):
+    # The caller holds the booking lock and permits only its first cancellation/rejection.
+    if booking.get('promo_code'):
+        cur.execute("UPDATE promotions SET used_count=CASE WHEN used_count>0 THEN used_count-1 ELSE 0 END WHERE code=%s",
+                    (booking['promo_code'],))
