@@ -1,0 +1,28 @@
+BAN CHAY TREN MAY KHAC - 54 HANG PHONG, 255 ANH
+
+1. Giai nen TOAN BO ZIP ra mot thu muc moi. Khong chay truc tiep ben trong ZIP.
+2. May nhan can Python 3.10+ (co Tkinter) va MySQL Server 8.x.
+   Chi co MySQL Workbench thi chua du. Lan dau can Internet de cai 2 thu vien Python.
+3. Bam BAT_DAU_TAI_DAY.bat. Script se tu tao moi truong Python, database demo rieng,
+   nap 54 hang phong, chep 255 anh theo ID MySQL moi, roi mo Server va Client.
+4. Chi coi la nap xong khi hien dong: 54 hang phong, 255 anh.
+   Client mo san danh sach cong khai. Tai khoan khach: customer@homestay.vn / 123456.
+
+VI SAO ZIP CU CO ANH NHUNG MAY KHAC VAN THIEU PHONG/ANH?
+Du lieu MySQL tren may gui KHONG tu di theo file ZIP ma nguon.
+Anh nguon trong data/danang_center/photos phai duoc nap va gan dung ID cua database
+tren may nhan. Ban ZIP moi tu lam buoc nay, khong can mat khau MySQL cua may gui.
+Dung loai ZIP nay de chay demo doc lap, thay vi ket noi toi Server/database cu chi co 5 phong.
+
+Script tao MySQL demo rieng trong .runtime va tu chon cong trong (thuong 3307 cho
+MySQL, 6000 cho TCP). Khong can sua mat khau hay database MySQL dang dung cua may nhan.
+Neu MySQL cai o thu muc tuy chinh, khai bao HOMESTAY_MYSQLD tro toi mysqld.exe.
+
+SO LUONG CHINH XAC: 54 HANG PHONG O 9 CO SO, 255 ANH. Khong phai 56.
+Day la so hang phong tham khao, khong phai ton phong truc tiep cua khach san.
+Giu cua so Server mo trong luc dung Client. Lan sau chay lai BAT_DAU_TAI_DAY.bat.
+
+Neu muon dung database cu thay vi demo rieng: cau hinh .env dung, chay
+import_danang_center.bat (hoac python -m server.seed_danang_center --host-email EMAIL_CHU_NHA).
+Lenh nay chi bo sung 54 hang phong va chep anh; khong xoa 5 phong cu.
+Khi tim kiem, xoa cac bo loc gia/khu vuc de thay toan bo ket qua.

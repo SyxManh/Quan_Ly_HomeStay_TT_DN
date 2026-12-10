@@ -1,51 +1,59 @@
-# Quản lý Homestay khu vực trung tâm Đà Nẵng
+# Quản lý Homestay trung tâm Đà Nẵng — Nhóm F5
 
-## Phần Võ Quang Cường — `feature/01-core-mvc`
+Bản tích hợp các nhánh thành viên: Python MVC, giao diện Tkinter, MySQL và TCP/JSON Lines. Có 7 vai trò, luồng đăng nhập → tìm phòng → đặt cọc → duyệt đơn → khai báo lưu trú → nhận phòng → dịch vụ → thanh toán → trả phòng → đánh giá.
 
-Nhánh này bổ sung nền tảng ứng dụng desktop Python/Tkinter, MVC, TCP Socket/JSON,
-xác thực, phân quyền, kết nối MySQL và giao diện tích hợp các mô đun.
+## Chạy trên Windows
 
-- Mã phụ trách: `client/`, `common/`, `server/core/`, `server/network/`,
-  `server/database/`, `server/views/`, `server/modules/auth/`,
-  `server/main.py`, `server/gui_main.py` và các script khởi động.
-- `server/modules/common.py` và các `__init__.py` là phần dùng chung cần cho tích hợp.
-- Kiểm thử kèm theo: giao thức, mật khẩu, controller/giao diện, TCP và kiểm tra quyền.
-- Không đưa `.env`, `.venv`, dữ liệu MySQL hoặc ảnh cục bộ lên nhánh.
+1. Cài **Python 3.10+ có Tkinter** và **MySQL Server 8.x**. Chỉ cài MySQL Workbench chưa đủ.
+2. Clone repository hoặc tải ZIP rồi giải nén toàn bộ vào một thư mục mới.
+3. Chạy **BAT_DAU_TAI_DAY.bat**.
 
-**Trạng thái tích hợp:** đây là phần việc của Cường, chưa phải bản chạy độc lập đầy đủ.
-Router cần các mô đun homestay, booking, payment, checkin, checkout, operation,
-service, residence và report của các thành viên; MySQL cần `database/schema.sql`.
-Cần tích hợp các phần này trước khi khởi động server hoặc chạy toàn bộ kiểm thử.
+Lần đầu cần Internet để cài thư viện. Chương trình tự tạo môi trường Python, database demo riêng, nhập **54 hạng phòng và 255 ảnh**, kiểm tra đủ dữ liệu rồi mở Server và Client. Các lần sau chạy lại cùng tệp. Giữ Server mở trong khi sử dụng Client.
 
-Sau khi tích hợp: chạy `setup.bat`, chỉnh `.env` theo `.env.example`, nhập schema
-MySQL, rồi chạy `start_server_gui.bat` và `start_client_gui.bat`.
-Server phải hiển thị IP/cổng; client kết nối bằng TCP và trao đổi JSON.
-Các module ứng dụng không sử dụng HTTP/HTTPS, REST API hoặc microservice.
+Database demo chỉ lắng nghe ở máy cục bộ, tự chọn cổng trống và lưu trong .runtime/; không cần mật khẩu MySQL của người gửi. Tệp .env, môi trường ảo và dữ liệu runtime không được đưa lên GitHub. Nguồn phòng/ảnh và giới hạn giá được ghi trong [hướng dẫn dữ liệu](HUONG_DAN_PHONG_DA_NANG.md).
 
-**Phân biệt bản giới thiệu cũ:** `main.py` ở thư mục gốc và hướng dẫn Flask bên
-dưới được giữ từ `main` để không làm thay đổi bản preview của nhóm. Flask không
-phải server TCP và không phải luồng trình diễn theo yêu cầu học phần.
-`requirements.txt` giữ Flask cho preview, đồng thời bổ sung thư viện MySQL/dotenv.
+Tài khoản demo dùng chung mật khẩu **123456**:
 
----
+- Khách hàng: customer@homestay.vn.
+- Chủ nhà: host@homestay.vn.
+- Quản lý: manager@homestay.vn.
+- Lễ tân: letan@homestay.vn.
+- Nhân viên: nhanvien@homestay.vn.
+- Công an: congan@homestay.vn.
+- Admin: admin@homestay.vn.
 
-Đồ án quản lý thông tin homestay, phòng nghỉ và đặt phòng tại khu vực trung tâm thành phố Đà Nẵng.
+Admin phân công Quản lý/Công an qua **Phạm vi phụ trách**; Chủ nhà phân công Lễ tân/Nhân viên/Quản lý qua chức năng nhân sự. Database demo không tự gán Công an vào mọi cơ sở. Phòng chưa có báo giá xác nhận hiển thị **Liên hệ báo giá** và không thể đặt với giá 0. Thanh toán VNPAY/VIETQR là mô phỏng của đồ án.
 
-## Công nghệ dự kiến
+## Dùng MySQL đã cấu hình
 
-- Python (Flask)
-- MySQL
-- Railway (triển khai bản xem trước)
+Chạy setup.bat, sao chép .env.example thành .env, cấu hình tài khoản MySQL và chạy database/schema.sql. Sau đó:
 
-## Trạng thái
-
-Repository hiện có trang giới thiệu ban đầu để triển khai thử trên Railway. Các chức năng quản lý và kết nối cơ sở dữ liệu sẽ được nhóm phát triển tiếp.
-
-## Chạy thử trên máy
-
-```bash
-pip install -r requirements.txt
-python main.py
+```powershell
+python -m server.seed_demo
+python -m server.seed_danang_center
+python -m server.gui_main
 ```
 
-Sau đó mở http://localhost:5000.
+Mở terminal khác trong cùng môi trường Python và chạy `python -m client.gui_main`. Nếu database dùng tài khoản chủ nhà khác email demo, nhập bằng `python -m server.seed_danang_center --host-email EMAIL_CHU_NHA`.
+
+## Code thành viên và bản tích hợp
+
+- feature/01-core-mvc: nền tảng Client/Server MVC, TCP, xác thực và phân quyền — Võ Quang Cường.
+- feature/hung-homestay: Homestay, tìm kiếm, lịch, ảnh và quản lý chủ nhà — Nguyễn Mạnh Hùng.
+- feature/03-booking: đặt phòng, thông tin khách và thanh toán — Hồ Sỹ Mạnh.
+- feature/04-payment-stay: thanh toán, nhận phòng và trả phòng — Trần Đức Mạnh.
+- member5-operation: dịch vụ, công việc, lưu trú, sự cố, báo cáo và schema — Đào Xuân Thành.
+
+Lịch sử các nhánh được giữ qua merge commit. [Ghi chú tích hợp](docs/INTEGRATION.md) mô tả schema chung, xử lý phần thanh toán trùng và chuyển đổi handler của thành viên 5. Các module bổ sung để nối toàn bộ ứng dụng và dữ liệu phòng được đối chiếu từ ZIP đầy đủ do nhóm cung cấp.
+
+## Kiểm tra
+
+```powershell
+python -B -m unittest discover -s tests -v
+python -B tests/integration_mysql_demo.py --env DUONG_DAN_ENV_KIEM_THU
+python -B tests/integration_portable_catalog.py
+```
+
+Kiểm thử MySQL cần quyền tạo/xóa database kiểm thử, chỉ dùng database tên homestay_test_<mã ngẫu nhiên> và tự xóa sau khi xong. Kiểm thử ảnh chạy sau khi chuẩn bị database demo riêng; đối chiếu 54 kết quả và SHA-256 của toàn bộ 255 ảnh qua TCP. Trên Linux, chạy test GUI bằng `xvfb-run -a python -B -m unittest discover -s tests -v`.
+
+main.py là trang Flask giới thiệu cũ cho Railway; ứng dụng nghiệp vụ chạy bằng các module server và client nêu trên.

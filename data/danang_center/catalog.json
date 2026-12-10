@@ -1,0 +1,4175 @@
+{
+  "version": 1,
+  "checked_on": "2026-12-09",
+  "scope": "Lõi trung tâm Hải Châu: Bạch Đằng, Phan Châu Trinh, Hoàng Diệu, Lê Duẩn, Nguyễn Văn Linh, đường 2 Tháng 9 gần APEC. Dùng tên khu vực Hải Châu để tương thích dữ liệu gốc; không dùng làm địa giới hành chính hiện hành.",
+  "usage_note": "Danh mục tham khảo/mô phỏng, không phải tồn phòng thực tế hoặc quan hệ hợp tác với cơ sở. Mỗi mục là một hạng phòng, không phải một phòng vật lý. Ảnh thuộc quyền của cơ sở/website nguồn; nguồn công khai không đồng nghĩa giấy phép tái sử dụng thương mại.",
+  "rooms": [
+    {
+      "source_key": "vanda-superior-city-view-doubletwin",
+      "property_name": "Vanda Hotel",
+      "room_type": "Superior City View Double/Twin",
+      "address": "03 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3525 969",
+      "area_m2": 28,
+      "bed_configuration": "1 giường đôi hoặc 2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "TV",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Nước uống",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Cầu Rồng",
+        "Bảo tàng Điêu khắc Chăm",
+        "Công viên APEC"
+      ],
+      "source_url": "https://www.vandahotel.vn/rooms/superior-city-view-doubletwin/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/vanda-superior-city-view-doubletwin/01.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/2A-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/superior-city-view-doubletwin/",
+          "sha256": "4072c1033e5e4732cd27e43062855f218607a3079f031ea09b24cd00160a93f7",
+          "width": 640,
+          "height": 360,
+          "bytes": 75597
+        },
+        {
+          "path": "photos/vanda-superior-city-view-doubletwin/02.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/HÌNH-ĐẠI-DIỆN-1-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/superior-city-view-doubletwin/",
+          "sha256": "655fa9207e756d609810784d1433e31342b2febf29ad77e61167c3463e49c360",
+          "width": 640,
+          "height": 360,
+          "bytes": 89270
+        },
+        {
+          "path": "photos/vanda-superior-city-view-doubletwin/03.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/2B-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/superior-city-view-doubletwin/",
+          "sha256": "0d26035f0ef0bb4e70960036d4040a52e135d74fbf480d357e53b3fc05944dd6",
+          "width": 640,
+          "height": 360,
+          "bytes": 85217
+        },
+        {
+          "path": "photos/vanda-superior-city-view-doubletwin/04.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/22-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/superior-city-view-doubletwin/",
+          "sha256": "e36549807cd8d5c000b95d22bb65ffa6bdd6821120f7c72ad41c17b07fbe1c4e",
+          "width": 640,
+          "height": 360,
+          "bytes": 83507
+        },
+        {
+          "path": "photos/vanda-superior-city-view-doubletwin/05.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/HÌNH-ĐẠI-DIỆN-12-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/superior-city-view-doubletwin/",
+          "sha256": "881ccb2b8bda9f4714d0a3dde978e65e509dc463b09e2acd11ddc020aacbcf87",
+          "width": 640,
+          "height": 360,
+          "bytes": 81855
+        }
+      ]
+    },
+    {
+      "source_key": "vanda-deluxe-city-view-doubletwin",
+      "property_name": "Vanda Hotel",
+      "room_type": "Deluxe City View Double/Twin",
+      "address": "03 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3525 969",
+      "area_m2": 32,
+      "bed_configuration": "1 giường đôi hoặc 2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "TV",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Nước uống",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Cầu Rồng",
+        "Bảo tàng Điêu khắc Chăm",
+        "Công viên APEC"
+      ],
+      "source_url": "https://www.vandahotel.vn/rooms/deluxe-city-view-doubletwin/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/vanda-deluxe-city-view-doubletwin/01.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/2B-11-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-city-view-doubletwin/",
+          "sha256": "4405723a1b0c719fc8864fd7771b52c4db611437a8e91c4a662ef9d6236113e3",
+          "width": 640,
+          "height": 360,
+          "bytes": 84542
+        },
+        {
+          "path": "photos/vanda-deluxe-city-view-doubletwin/02.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/2A-11-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-city-view-doubletwin/",
+          "sha256": "4072c1033e5e4732cd27e43062855f218607a3079f031ea09b24cd00160a93f7",
+          "width": 640,
+          "height": 360,
+          "bytes": 75597
+        },
+        {
+          "path": "photos/vanda-deluxe-city-view-doubletwin/03.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/HÌNH-ĐẠI-DIỆN-1-11-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-city-view-doubletwin/",
+          "sha256": "655fa9207e756d609810784d1433e31342b2febf29ad77e61167c3463e49c360",
+          "width": 640,
+          "height": 360,
+          "bytes": 89270
+        },
+        {
+          "path": "photos/vanda-deluxe-city-view-doubletwin/04.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/23-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-city-view-doubletwin/",
+          "sha256": "e36549807cd8d5c000b95d22bb65ffa6bdd6821120f7c72ad41c17b07fbe1c4e",
+          "width": 640,
+          "height": 360,
+          "bytes": 83507
+        },
+        {
+          "path": "photos/vanda-deluxe-city-view-doubletwin/05.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/HÌNH-ĐẠI-DIỆN-13-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-city-view-doubletwin/",
+          "sha256": "881ccb2b8bda9f4714d0a3dde978e65e509dc463b09e2acd11ddc020aacbcf87",
+          "width": 640,
+          "height": 360,
+          "bytes": 81855
+        }
+      ]
+    },
+    {
+      "source_key": "vanda-deluxe-river-view-doubletwin-room",
+      "property_name": "Vanda Hotel",
+      "room_type": "Deluxe River View Double/Twin",
+      "address": "03 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3525 969",
+      "area_m2": 32,
+      "bed_configuration": "1 giường đôi hoặc 2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn",
+      "amenities": [
+        "Wi-Fi",
+        "TV",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Nước uống",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Cầu Rồng",
+        "Bảo tàng Điêu khắc Chăm",
+        "Công viên APEC"
+      ],
+      "source_url": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/04.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-double-4-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "a01aec2e0ba26dee54d1e31d18710507cae4930f28c58d693e6a3ef2980c6eb7",
+          "width": 640,
+          "height": 360,
+          "bytes": 92489
+        },
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/01.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-double-1-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "2f2e403d5af328d5edefe8878301f777bbe10c83d9e854f872db5e0be8751506",
+          "width": 640,
+          "height": 360,
+          "bytes": 83378
+        },
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/02.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-double-2-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "5fa33c738e4b8ddb69d3e605c653e45e5639d15682088e79eb4379f6c347b254",
+          "width": 640,
+          "height": 360,
+          "bytes": 80767
+        },
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/03.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-double-3-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "fdc37ca06c4e16f7b03e71c817d104f6525c945343021df0f923f373a050d335",
+          "width": 640,
+          "height": 360,
+          "bytes": 65872
+        },
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/05.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-double-5-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "0a02448f85a1965af4e505b2dd0714d7ccc8187eafb50557b50acbda838d2017",
+          "width": 640,
+          "height": 360,
+          "bytes": 87946
+        },
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/06.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-double-6-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "87c2d50e60eb838fff55080016a10f02c7a126055e90e9a5bce34acb1bc921c2",
+          "width": 640,
+          "height": 360,
+          "bytes": 88536
+        },
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/07.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-double-7-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "daa3586329669e720831c5f710a20d88bed7e7b422310ca41e73951dfba0811d",
+          "width": 640,
+          "height": 360,
+          "bytes": 76212
+        },
+        {
+          "path": "photos/vanda-deluxe-river-view-doubletwin-room/08.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2024/06/vanda-deluxe-river-twin-1-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/deluxe-river-view-doubletwin-room/",
+          "sha256": "93cf85212eb650576d3f5ef99e6894a97d4d8d5939295512d413a04f98ba263c",
+          "width": 640,
+          "height": 360,
+          "bytes": 79788
+        }
+      ]
+    },
+    {
+      "source_key": "vanda-family-junior-suite",
+      "property_name": "Vanda Hotel",
+      "room_type": "Family Junior Suite",
+      "address": "03 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3525 969",
+      "area_m2": 36,
+      "bed_configuration": "1 giường đôi và 1 giường đơn",
+      "max_guests": 3,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "TV",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Nước uống",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Cầu Rồng",
+        "Bảo tàng Điêu khắc Chăm",
+        "Công viên APEC"
+      ],
+      "source_url": "https://www.vandahotel.vn/rooms/family-junior-suite/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/vanda-family-junior-suite/01.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/Hinh-dai-dien-1-family-junior-suite-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/family-junior-suite/",
+          "sha256": "d13a5c306cf6050ce34d9d256bdf4c6d13fabcd728e1e90453e72b5c92e2e870",
+          "width": 640,
+          "height": 360,
+          "bytes": 83066
+        },
+        {
+          "path": "photos/vanda-family-junior-suite/02.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/vanda-hotel-family-junior-suite-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/family-junior-suite/",
+          "sha256": "f355d4c0be0ba557d97b39f5ab42b87362ffcab678c8a2c53863d4b637a4884d",
+          "width": 640,
+          "height": 360,
+          "bytes": 91133
+        },
+        {
+          "path": "photos/vanda-family-junior-suite/03.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/View-family-junior-suite-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/family-junior-suite/",
+          "sha256": "e019a12ad7146d674b7af9739c8fb8bd3ee7e0791b0203e4ad847ca2455dc61a",
+          "width": 640,
+          "height": 360,
+          "bytes": 96676
+        },
+        {
+          "path": "photos/vanda-family-junior-suite/04.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/Amenities-family-junior-suite-2-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/family-junior-suite/",
+          "sha256": "652f99ff3928ddc7599fa08822679a7f8ea07f0fcf2fc9cd6c152d7fea09921e",
+          "width": 640,
+          "height": 360,
+          "bytes": 99361
+        },
+        {
+          "path": "photos/vanda-family-junior-suite/05.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/Amenities-family-junior-suite-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/family-junior-suite/",
+          "sha256": "3f6acd672b3fa7a64f51cd0dbc0b46a3e69865977394059d45809b9eca11143a",
+          "width": 640,
+          "height": 360,
+          "bytes": 85674
+        },
+        {
+          "path": "photos/vanda-family-junior-suite/06.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/Amenities-family-junior-suite-3-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/family-junior-suite/",
+          "sha256": "f8e1c461e7200c010dccb4a2919d35b61c1a3e773882a669824f112254e27545",
+          "width": 640,
+          "height": 360,
+          "bytes": 121832
+        }
+      ]
+    },
+    {
+      "source_key": "vanda-grand-suite",
+      "property_name": "Vanda Hotel",
+      "room_type": "Grand Suite",
+      "address": "03 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3525 969",
+      "area_m2": 62,
+      "bed_configuration": "1 giường King",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông hoặc thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "TV",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Nước uống",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Cầu Rồng",
+        "Bảo tàng Điêu khắc Chăm",
+        "Công viên APEC"
+      ],
+      "source_url": "https://www.vandahotel.vn/rooms/grand-suite/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/vanda-grand-suite/01.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/21-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/grand-suite/",
+          "sha256": "e7441804379b24fa6742fbe33eda9f177c0b081fe8881b4cf9b1b538b8f9f144",
+          "width": 640,
+          "height": 360,
+          "bytes": 86494
+        },
+        {
+          "path": "photos/vanda-grand-suite/02.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/2A1-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/grand-suite/",
+          "sha256": "d529c2b9fe85eb8024c36ca29cbc65a9da85ba36ab762f011eb7112c3a65f1e5",
+          "width": 640,
+          "height": 360,
+          "bytes": 110226
+        },
+        {
+          "path": "photos/vanda-grand-suite/03.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/5-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/grand-suite/",
+          "sha256": "49b00d00c69d38403dc4737f487f181dccd128e8e8ce70e2255994a11687b25f",
+          "width": 640,
+          "height": 360,
+          "bytes": 122828
+        },
+        {
+          "path": "photos/vanda-grand-suite/04.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/HÌNH-ĐẠI-DIỆN-11-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/grand-suite/",
+          "sha256": "769974b174b43993a4e22bcb44bb6350367844d9586c826dd2620dba0f27fa54",
+          "width": 640,
+          "height": 360,
+          "bytes": 90869
+        },
+        {
+          "path": "photos/vanda-grand-suite/05.png",
+          "source_url": "https://www.vandahotel.vn/wp-content/uploads/sites/100/2016/12/HÌNH-ĐẠI-DIỆN-1A-LÂU-LÂU-THAY-THẾ-LUÂN-PHIÊN-CHO-HÌNH-ĐẠI-DIỆN-1-NẾU-CẦN-640x360.jpg",
+          "source_page": "https://www.vandahotel.vn/rooms/grand-suite/",
+          "sha256": "51ec3f80d90e02dfb13c31abc25edae510c285329cc2cc100e9eb7a08c90f757",
+          "width": 640,
+          "height": 360,
+          "bytes": 104111
+        }
+      ]
+    },
+    {
+      "source_key": "sanouva-deluxe-double",
+      "property_name": "Sanouva Danang Hotel",
+      "room_type": "Deluxe Double",
+      "address": "68 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 382 3468",
+      "area_m2": 32,
+      "bed_configuration": "1 giường King",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Chưa xác minh theo hạng phòng",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "Minibar",
+        "Két an toàn",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "https://www.sanouvadanang.com/en/deluxe-double.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/sanouva-deluxe-double/01.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/06_2022/ws_room_dou_0517_rz_1.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-double.html",
+          "sha256": "fbeb701006f94f33d4722d878b21cd1a7c42195729bff28d4e456b5a698d7269",
+          "width": 600,
+          "height": 400,
+          "bytes": 90866
+        },
+        {
+          "path": "photos/sanouva-deluxe-double/02.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/06_2022/add_room_dou_1128_rz_4.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-double.html",
+          "sha256": "3ef1edc80f34624ac43410118040987d10b0740c89bf84c0ebea3dba6b9b33c7",
+          "width": 600,
+          "height": 400,
+          "bytes": 93314
+        },
+        {
+          "path": "photos/sanouva-deluxe-double/03.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/06_2022/add_room_dou_0536_rz_2.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-double.html",
+          "sha256": "3ba134a243e163ddb2d5bc14b7221ade10ecd54fea63cf8fec2926cd7f44b116",
+          "width": 600,
+          "height": 400,
+          "bytes": 82516
+        },
+        {
+          "path": "photos/sanouva-deluxe-double/04.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/_i5a1726_copy_rz.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-double.html",
+          "sha256": "8f0cf400d60fa10d6fa901cac9d9b55a82d7621c0c5ccbb904fd4148a555313a",
+          "width": 600,
+          "height": 400,
+          "bytes": 116710
+        }
+      ]
+    },
+    {
+      "source_key": "sanouva-deluxe-twin",
+      "property_name": "Sanouva Danang Hotel",
+      "room_type": "Deluxe Twin",
+      "address": "68 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 382 3468",
+      "area_m2": 32,
+      "bed_configuration": "2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Chưa xác minh theo hạng phòng",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "Minibar",
+        "Két an toàn",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "https://www.sanouvadanang.com/en/deluxe-twin.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/sanouva-deluxe-twin/01.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/06_2022/ws_room_tw_0951_rz_1.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-twin.html",
+          "sha256": "137096c7b759410c3306cfad713cf71b682d0c6a7df7e079fe20154fa540823b",
+          "width": 605,
+          "height": 400,
+          "bytes": 100536
+        },
+        {
+          "path": "photos/sanouva-deluxe-twin/02.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/06_2022/ws_room_tw_1111_rz_1.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-twin.html",
+          "sha256": "eda3a5c2b91f99014c05f2f340780e804768b11b00f4a90f6767ef6886cd024a",
+          "width": 603,
+          "height": 400,
+          "bytes": 103624
+        },
+        {
+          "path": "photos/sanouva-deluxe-twin/03.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/06_2022/ws_in_room_tw_0558.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-twin.html",
+          "sha256": "5b64feb515c64c598ffee6327cfa009193658e6444b1aaa2a7aff51308efb6e1",
+          "width": 600,
+          "height": 400,
+          "bytes": 118158
+        },
+        {
+          "path": "photos/sanouva-deluxe-twin/04.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/06_2022/ws_room_tw_0957_rz_1.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-twin.html",
+          "sha256": "e7eb9b6f214b977e7af302e99ab51bd0bb880c08715ac846842201ca182c2a7c",
+          "width": 600,
+          "height": 400,
+          "bytes": 78633
+        },
+        {
+          "path": "photos/sanouva-deluxe-twin/05.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/_i5a1726_copy_rz_1.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-twin.html",
+          "sha256": "8f0cf400d60fa10d6fa901cac9d9b55a82d7621c0c5ccbb904fd4148a555313a",
+          "width": 600,
+          "height": 400,
+          "bytes": 116710
+        }
+      ]
+    },
+    {
+      "source_key": "sanouva-deluxe-triple",
+      "property_name": "Sanouva Danang Hotel",
+      "room_type": "Deluxe Triple",
+      "address": "68 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 382 3468",
+      "area_m2": 27,
+      "bed_configuration": "1 giường đôi và 1 giường đơn (nguồn ghi 1,6 m và 1,4 m)",
+      "max_guests": 3,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Chưa xác minh theo hạng phòng",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "Minibar",
+        "Két an toàn",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "https://www.sanouvadanang.com/en/deluxe-triple.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/sanouva-deluxe-triple/01.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/deluxe_tripple_1_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-triple.html",
+          "sha256": "98594ef1c3eafe7a10f4b6b764db92a94f43c4a7466d69837d1a2c6472298038",
+          "width": 600,
+          "height": 400,
+          "bytes": 95713
+        },
+        {
+          "path": "photos/sanouva-deluxe-triple/02.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/deluxe_tripple_2_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-triple.html",
+          "sha256": "bee98f57cb1fbfbd4d888875014258cd7d7a83e937bd95a0da6e8381956a0127",
+          "width": 600,
+          "height": 400,
+          "bytes": 92217
+        },
+        {
+          "path": "photos/sanouva-deluxe-triple/03.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/deluxe_tripple_3_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-triple.html",
+          "sha256": "c8e9ad2e4e77ec5eadbb5ca4bcd1d783d02292f369d24d12cb559f471788031c",
+          "width": 600,
+          "height": 400,
+          "bytes": 94949
+        },
+        {
+          "path": "photos/sanouva-deluxe-triple/04.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/deluxe_tripple_4_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/deluxe-triple.html",
+          "sha256": "0e088faa9cc37d852368450214d934c7a2bf4d964eda5a19f87bdc38d60db3cd",
+          "width": 600,
+          "height": 400,
+          "bytes": 144724
+        }
+      ]
+    },
+    {
+      "source_key": "sanouva-premier-deluxe-queen",
+      "property_name": "Sanouva Danang Hotel",
+      "room_type": "Premier Deluxe Queen",
+      "address": "68 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 382 3468",
+      "area_m2": 43,
+      "bed_configuration": "1 giường Queen",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Toàn cảnh thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "Minibar",
+        "Két an toàn",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+      "additional_sources": [
+        "https://stay.onda.me/en/property/sanouva-danang-hotel-8449824"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Diện tích và cấu hình giường được đối chiếu thêm nguồn phân phối ONDA.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/sanouva-premier-deluxe-queen/01.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_deluxe_1_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+          "sha256": "7635ab600cb5e3bb95b045273448c9b3ab41def50a3c9efeae81dcbe19c7cfd3",
+          "width": 600,
+          "height": 400,
+          "bytes": 129646
+        },
+        {
+          "path": "photos/sanouva-premier-deluxe-queen/02.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_deluxe_2_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+          "sha256": "d163de8befa170502f688ebd4ba6e087f67e31d2adad3f39415ccf9f744eb1ef",
+          "width": 600,
+          "height": 400,
+          "bytes": 122774
+        },
+        {
+          "path": "photos/sanouva-premier-deluxe-queen/03.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_deluxe_3_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+          "sha256": "0c82fd992c00af43ba57eab8050b612ba087935375909110d640a0423787f46f",
+          "width": 600,
+          "height": 400,
+          "bytes": 121570
+        },
+        {
+          "path": "photos/sanouva-premier-deluxe-queen/04.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_deluxe_4_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+          "sha256": "e58894c71d793d728fd56fc7c329909560de5b5999865faf12251409532a8c7a",
+          "width": 600,
+          "height": 400,
+          "bytes": 119856
+        },
+        {
+          "path": "photos/sanouva-premier-deluxe-queen/05.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_deluxe_5_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+          "sha256": "26d6508771be03d164a483e14dccbfc6fdd634010bf4e95c9c94f94cb925a35d",
+          "width": 600,
+          "height": 400,
+          "bytes": 98349
+        },
+        {
+          "path": "photos/sanouva-premier-deluxe-queen/06.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_deluxe_handsink1_1.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+          "sha256": "704002b3b9a592d4fed92a7c6d255534f5ac49c37f543f460d4e78d0dc9a6a82",
+          "width": 520,
+          "height": 400,
+          "bytes": 86862
+        },
+        {
+          "path": "photos/sanouva-premier-deluxe-queen/07.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_seluxe_handsink2_1.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/premier-deluxe-queen.html",
+          "sha256": "88cf315a0b5e89f2f4aaf08900f49fb0c7e02d4c511cd6e8b1d601b21bb3716c",
+          "width": 600,
+          "height": 400,
+          "bytes": 144805
+        }
+      ]
+    },
+    {
+      "source_key": "sanouva-senior-deluxe-double-or-twin",
+      "property_name": "Sanouva Danang Hotel",
+      "room_type": "Senior Deluxe Double / Twin",
+      "address": "68 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 382 3468",
+      "area_m2": 35,
+      "bed_configuration": "1 giường đôi hoặc 2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn; tầng 16",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "Minibar",
+        "Két an toàn",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "https://www.sanouvadanang.com/en/senior-deluxe-double-or-twin.html",
+      "additional_sources": [
+        "https://stay.onda.me/en/property/sanouva-danang-hotel-8449824"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Diện tích và cấu hình giường được đối chiếu thêm nguồn phân phối ONDA.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/sanouva-senior-deluxe-double-or-twin/01.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/12_2017/senior_deluxe_web_1.png",
+          "source_page": "https://www.sanouvadanang.com/en/senior-deluxe-double-or-twin.html",
+          "sha256": "7b19c8a7085717df95b9f9584a86e2e343131a6fadd8bec7aa0da881e9aecc4c",
+          "width": 600,
+          "height": 400,
+          "bytes": 97737
+        },
+        {
+          "path": "photos/sanouva-senior-deluxe-double-or-twin/02.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/12_2017/senior_deluxe_web_2.png",
+          "source_page": "https://www.sanouvadanang.com/en/senior-deluxe-double-or-twin.html",
+          "sha256": "90eec5a3b064da72a6f5b79d92b3887ba6937ba323092fafbb6f3df03ba9c7cc",
+          "width": 600,
+          "height": 400,
+          "bytes": 85722
+        }
+      ]
+    },
+    {
+      "source_key": "sanouva-signature-suite",
+      "property_name": "Sanouva Danang Hotel",
+      "room_type": "Signature Suite",
+      "address": "68 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 382 3468",
+      "area_m2": 52,
+      "bed_configuration": "1 giường King; phòng ngủ tách biệt khu tiếp khách",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Thành phố, sông Hàn",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "Minibar",
+        "Két an toàn",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "https://www.sanouvadanang.com/en/signature-suite.html",
+      "additional_sources": [
+        "https://stay.onda.me/en/property/sanouva-danang-hotel-8449824"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Diện tích và cấu hình giường được đối chiếu thêm nguồn phân phối ONDA.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/sanouva-signature-suite/01.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_1_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "eb5c4916d2c17fee07a315e05d3873309e9166ff04f8b426faeee3915ef00b67",
+          "width": 600,
+          "height": 400,
+          "bytes": 127778
+        },
+        {
+          "path": "photos/sanouva-signature-suite/02.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_2_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "c9a0d06ad82d3a5d91492e09473ff99820075e4584ee9d91fed33a9eaab28837",
+          "width": 600,
+          "height": 400,
+          "bytes": 122105
+        },
+        {
+          "path": "photos/sanouva-signature-suite/03.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_3_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "390db5b17f44727cb26a5656feecde6f4c0566ae6a7b710bb7ab9fa3ae7e83a1",
+          "width": 600,
+          "height": 400,
+          "bytes": 120804
+        },
+        {
+          "path": "photos/sanouva-signature-suite/04.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_4_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "b4040d43dad7921cd90eb8964dc85bc977036ccb7f2edef57a4123b8ac179ac4",
+          "width": 600,
+          "height": 400,
+          "bytes": 110950
+        },
+        {
+          "path": "photos/sanouva-signature-suite/05.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_5_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "271f7bb4900a6f3d88a5c4bee34ffa2aad391679888fd9bb86eadedc9fa7073f",
+          "width": 600,
+          "height": 400,
+          "bytes": 116058
+        },
+        {
+          "path": "photos/sanouva-signature-suite/06.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_6_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "9337bbbe81c11f1a619b7d40dec3d2aeb70015422925dfe2c2a0f5090868fd68",
+          "width": 600,
+          "height": 400,
+          "bytes": 115011
+        },
+        {
+          "path": "photos/sanouva-signature-suite/07.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_7_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "a72fe02d0e127f16b6813b7272fe07e7a9ef0dc3a95dbe8fa7ba218fc04b4b5e",
+          "width": 600,
+          "height": 400,
+          "bytes": 115184
+        },
+        {
+          "path": "photos/sanouva-signature-suite/08.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/signature_suite_8_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/signature-suite.html",
+          "sha256": "220954c27e08170c169ed85fdcd8903099fdcb4271c819ad7c2ac9bb0b262c1b",
+          "width": 600,
+          "height": 400,
+          "bytes": 121087
+        }
+      ]
+    },
+    {
+      "source_key": "sanouva-sanouva-executive",
+      "property_name": "Sanouva Danang Hotel",
+      "room_type": "Sanouva Executive",
+      "address": "68 Phan Châu Trinh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 382 3468",
+      "area_m2": 105,
+      "bed_configuration": "2 phòng ngủ: 1 giường King và 2 giường đơn",
+      "max_guests": 4,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "Minibar",
+        "Két an toàn",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+      "additional_sources": [
+        "https://stay.onda.me/en/property/sanouva-danang-hotel-8449824"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Diện tích và cấu hình giường được đối chiếu thêm nguồn phân phối ONDA.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/sanouva-sanouva-executive/01.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_1_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "e6975374dc9e9b9e18061cc9d50d5e94d143a3b139deaa68ef07cda873001519",
+          "width": 600,
+          "height": 400,
+          "bytes": 104681
+        },
+        {
+          "path": "photos/sanouva-sanouva-executive/02.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_2_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "a2103307ed9ab7b7ce0c761e98ce04c6c73ec4e5e58054b614871f1a29fba904",
+          "width": 600,
+          "height": 400,
+          "bytes": 95123
+        },
+        {
+          "path": "photos/sanouva-sanouva-executive/03.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_3_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "0ec2eb439ee58ec6d5074d5c82e4d4a804d6bcacf5466f3152b4891c8d041a2e",
+          "width": 600,
+          "height": 400,
+          "bytes": 113520
+        },
+        {
+          "path": "photos/sanouva-sanouva-executive/04.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_4_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "7c528c5d0884a261df8513142aeb584be58637cc7824fd268bb516328a2c2589",
+          "width": 600,
+          "height": 400,
+          "bytes": 108003
+        },
+        {
+          "path": "photos/sanouva-sanouva-executive/05.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_5_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "13e3e5db28aa932be31afdc9f0b8b160877357632e6d050685e4b46df501fa47",
+          "width": 600,
+          "height": 400,
+          "bytes": 117191
+        },
+        {
+          "path": "photos/sanouva-sanouva-executive/06.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_6_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "59225aee8d43d82f42ec957e6364d7613b2bc4dd8bda4dae0acf4a55defe70a9",
+          "width": 600,
+          "height": 400,
+          "bytes": 106031
+        },
+        {
+          "path": "photos/sanouva-sanouva-executive/07.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_7_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "55f477bc7017f91087c9c7ef271f71ff0cb31af0fc0df301c9f50bbfa35d713b",
+          "width": 600,
+          "height": 400,
+          "bytes": 117118
+        },
+        {
+          "path": "photos/sanouva-sanouva-executive/08.png",
+          "source_url": "https://www.sanouvadanang.com/vnt_upload/product/07_2024/sanouva_excutive_8_24.jpg",
+          "source_page": "https://www.sanouvadanang.com/en/sanouva-executive.html",
+          "sha256": "6b80e7ac518be88869145450a2c2b0f50344eef07720a2f114d0ee4036751df4",
+          "width": 600,
+          "height": 400,
+          "bytes": 123171
+        }
+      ]
+    },
+    {
+      "source_key": "haian-superior",
+      "property_name": "HAIAN Riverfront Hotel",
+      "room_type": "Superior Double",
+      "address": "182 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3573 888",
+      "area_m2": "25–26",
+      "bed_configuration": "1 giường đôi",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Cửa sổ giếng trời",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://www.haianriverfronthotel.com/superior",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Cùng trang ghi 26 m² ở mô tả và 25 m² ở biểu tượng; cần cơ sở xác nhận.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/haian-superior/01.png",
+          "source_url": "https://static.wixstatic.com/media/96a56c_3669300d34f949a395b64154c48a35f2~mv2.jpg",
+          "source_page": "https://www.haianriverfronthotel.com/superior",
+          "sha256": "e89cc2ff8f82393e19f6684501c1843daa85591316b6ba7f184967f380cd5fa2",
+          "width": 600,
+          "height": 400,
+          "bytes": 86206
+        }
+      ]
+    },
+    {
+      "source_key": "haian-deluxe",
+      "property_name": "HAIAN Riverfront Hotel",
+      "room_type": "Deluxe Riverview",
+      "address": "182 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3573 888",
+      "area_m2": 26,
+      "bed_configuration": "1 giường đôi hoặc 2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn và cầu Rồng",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://www.haianriverfronthotel.com/deluxe",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/haian-deluxe/01.png",
+          "source_url": "https://static.wixstatic.com/media/96a56c_fda9630df7df4811a08084eaf9c692d7~mv2.jpg",
+          "source_page": "https://www.haianriverfronthotel.com/deluxe",
+          "sha256": "1a9f9b926b17309987a20ee757951d211c61429555040fddc9029b604b5a06a2",
+          "width": 600,
+          "height": 400,
+          "bytes": 102638
+        }
+      ]
+    },
+    {
+      "source_key": "haian-copy-of-deluxe-riverview",
+      "property_name": "HAIAN Riverfront Hotel",
+      "room_type": "Deluxe Riverview Balcony",
+      "address": "182 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3573 888",
+      "area_m2": 27,
+      "bed_configuration": "1 giường đôi hoặc 2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn và cầu Rồng; ban công",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://www.haianriverfronthotel.com/copy-of-deluxe-riverview",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/haian-copy-of-deluxe-riverview/01.png",
+          "source_url": "https://static.wixstatic.com/media/ff519b_4bb79a025a294f2f8892b5fcf86bffbe~mv2.jpg",
+          "source_page": "https://www.haianriverfronthotel.com/copy-of-deluxe-riverview",
+          "sha256": "7539815c8708c23277b2291f7a172ac58da39ed29b5eec57d35874abbe14df85",
+          "width": 602,
+          "height": 400,
+          "bytes": 94594
+        }
+      ]
+    },
+    {
+      "source_key": "haian-copy-of-deluxe",
+      "property_name": "HAIAN Riverfront Hotel",
+      "room_type": "Deluxe Riverfront",
+      "address": "182 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3573 888",
+      "area_m2": "26–27",
+      "bed_configuration": "1 giường đôi",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Trực diện sông Hàn",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://www.haianriverfronthotel.com/copy-of-deluxe",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Cùng trang ghi 26 m² ở mô tả và 27 m² ở biểu tượng; cần cơ sở xác nhận.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/haian-copy-of-deluxe/01.png",
+          "source_url": "https://static.wixstatic.com/media/96a56c_8f75111a93904ea2932b67bce86d42ea~mv2.jpg",
+          "source_page": "https://www.haianriverfronthotel.com/copy-of-deluxe",
+          "sha256": "babef819940e6b0e123e39fc47a1b3fc5322f1fdec3c3422733e80defe127b72",
+          "width": 601,
+          "height": 400,
+          "bytes": 90959
+        }
+      ]
+    },
+    {
+      "source_key": "haian-copy-of-deluxe-riverfront",
+      "property_name": "HAIAN Riverfront Hotel",
+      "room_type": "Deluxe Riverfront Balcony",
+      "address": "182 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3573 888",
+      "area_m2": 27,
+      "bed_configuration": "1 giường đôi",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Trực diện sông Hàn; ban công",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://www.haianriverfronthotel.com/copy-of-deluxe-riverfront",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/haian-copy-of-deluxe-riverfront/01.png",
+          "source_url": "https://static.wixstatic.com/media/96a56c_fb4765a7ed494126b42cf76963cee66a~mv2.jpg",
+          "source_page": "https://www.haianriverfronthotel.com/copy-of-deluxe-riverfront",
+          "sha256": "414652c68f858d1bc31c1387042732831637c7a35ae4eaca5014c7c1402b91cc",
+          "width": 600,
+          "height": 400,
+          "bytes": 86360
+        }
+      ]
+    },
+    {
+      "source_key": "haian-copy-of-haian-suite",
+      "property_name": "HAIAN Riverfront Hotel",
+      "room_type": "HAIAN Suite",
+      "address": "182 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3573 888",
+      "area_m2": 55,
+      "bed_configuration": "1 giường đôi; khu sofa",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Toàn cảnh",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://www.haianriverfronthotel.com/copy-of-haian-suite",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/haian-copy-of-haian-suite/01.png",
+          "source_url": "https://static.wixstatic.com/media/ff519b_48c73e9f56b2421f8a3b56dc195512c9~mv2.jpg",
+          "source_page": "https://www.haianriverfronthotel.com/copy-of-haian-suite",
+          "sha256": "3b59127ea1193399e3d5af575380716d3c6ac41500ee537554d2f844a9325499",
+          "width": 599,
+          "height": 400,
+          "bytes": 107906
+        }
+      ]
+    },
+    {
+      "source_key": "haian-executive",
+      "property_name": "HAIAN Riverfront Hotel",
+      "room_type": "HAIAN Family Suite",
+      "address": "182 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3573 888",
+      "area_m2": 100,
+      "bed_configuration": "1 giường đôi và 2 giường đơn; bếp",
+      "max_guests": 4,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn và cầu Rồng",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Ấm đun nước",
+        "Két an toàn",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://www.haianriverfronthotel.com/executive",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/haian-executive/01.png",
+          "source_url": "https://static.wixstatic.com/media/96a56c_71da93be3aac45e7867e9efd8c86d58c~mv2.jpg",
+          "source_page": "https://www.haianriverfronthotel.com/executive",
+          "sha256": "f70fa9e35ae7a4bacc21c2b286f8bf5769725c135362717d65355bbf5456dc34",
+          "width": 600,
+          "height": 400,
+          "bytes": 110821
+        }
+      ]
+    },
+    {
+      "source_key": "avora-1-2",
+      "property_name": "Avora Hotel",
+      "room_type": "Superior Double Room",
+      "address": "170 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3977 777",
+      "area_m2": 25,
+      "bed_configuration": "1 giường đôi lớn",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/superior-double-room/2/1",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/1"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-1-2/03.png",
+          "source_url": "https://avorahotels.com/uploads/4878c605-6121-4a4e-8e88-bd316002496d.png",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/2/1",
+          "sha256": "513d918bade1532c5b96fe86925a8b9218620bb8133146adb5998c7dd34508dd",
+          "width": 637,
+          "height": 400,
+          "bytes": 103530
+        },
+        {
+          "path": "photos/avora-1-2/01.png",
+          "source_url": "https://avorahotels.com/uploads/0df5f5e3-ce78-4f88-b479-eb3e065f1d21.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/2/1",
+          "sha256": "421327d1db39bd5019d29841086cf2c5f25efebe9db291626d9f0124aa3442ae",
+          "width": 680,
+          "height": 390,
+          "bytes": 101873
+        },
+        {
+          "path": "photos/avora-1-2/02.png",
+          "source_url": "https://avorahotels.com/uploads/5d970dbd-3c2e-425f-b9be-29433af9d835.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/2/1",
+          "sha256": "6c70950188c6d483c8fba1a8ac96313ff84fd5db8b1eb38c972290be1f7ddf51",
+          "width": 600,
+          "height": 400,
+          "bytes": 130441
+        },
+        {
+          "path": "photos/avora-1-2/04.png",
+          "source_url": "https://avorahotels.com/uploads/e406ac6a-14ea-4a37-a0ac-c2e3adb5186f.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/2/1",
+          "sha256": "4cb1a2b403abca027e368cf0a6a18248e5bc5666c0ed3dbbaf30f4ce85ecdf97",
+          "width": 639,
+          "height": 400,
+          "bytes": 94298
+        },
+        {
+          "path": "photos/avora-1-2/05.png",
+          "source_url": "https://avorahotels.com/uploads/d40420eb-278b-4a46-b651-5afae728fe26.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/2/1",
+          "sha256": "665d51c9ec499e8ff64e74a762b27fac151a87ae9fb2f53ea2c549a4c7ec027a",
+          "width": 634,
+          "height": 400,
+          "bytes": 98782
+        }
+      ]
+    },
+    {
+      "source_key": "avora-1-6",
+      "property_name": "Avora Hotel",
+      "room_type": "Superior Twin Room",
+      "address": "170 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3977 777",
+      "area_m2": 25,
+      "bed_configuration": "2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/superior-twin-room/6/1",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/1"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-1-6/02.png",
+          "source_url": "https://avorahotels.com/uploads/8a01bbc5-44ea-4a92-af99-d3e5d95192fe.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-twin-room/6/1",
+          "sha256": "d0f8011154865a33d9099420fcf5bbde231f54438ef365e6e043fec2b2d05adf",
+          "width": 600,
+          "height": 400,
+          "bytes": 89568
+        },
+        {
+          "path": "photos/avora-1-6/01.png",
+          "source_url": "https://avorahotels.com/uploads/80aeafab-cc38-4778-827c-50904fd9a353.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-twin-room/6/1",
+          "sha256": "22d142bad2e03cbfd5a5046cb407c58939ea6edb21d9a3ccd7d89690e616564c",
+          "width": 600,
+          "height": 400,
+          "bytes": 129776
+        },
+        {
+          "path": "photos/avora-1-6/03.png",
+          "source_url": "https://avorahotels.com/uploads/753fe9cf-3b1f-45da-a61e-d29fedad16bd.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-twin-room/6/1",
+          "sha256": "2f795e7def26c11e7cc61ebb41a0295cc36c2f961710eedabbe686c13caeb768",
+          "width": 600,
+          "height": 400,
+          "bytes": 90331
+        }
+      ]
+    },
+    {
+      "source_key": "avora-1-7",
+      "property_name": "Avora Hotel",
+      "room_type": "Suite with River View",
+      "address": "170 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3977 777",
+      "area_m2": 40,
+      "bed_configuration": "1 giường Queen",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/1"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Tên hạng phòng ghi hướng sông nhưng phần mô tả ghi hướng thành phố; cần xác nhận hướng nhìn.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-1-7/05.png",
+          "source_url": "https://avorahotels.com/uploads/26e7e154-d0bc-4e68-8a80-13fe0d8be17f.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+          "sha256": "9b6d7a84345d773822253c0c9a15586ae01147f3116e35d963712918ca96b5b9",
+          "width": 600,
+          "height": 400,
+          "bytes": 110795
+        },
+        {
+          "path": "photos/avora-1-7/01.png",
+          "source_url": "https://avorahotels.com/uploads/a980ac5f-1496-4a09-a796-ef08e7678df9.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+          "sha256": "ff7da2c910fac3a0c895f3f095ccb4ff955a8c91c6b9145693a10e95a60b5806",
+          "width": 600,
+          "height": 400,
+          "bytes": 104118
+        },
+        {
+          "path": "photos/avora-1-7/02.png",
+          "source_url": "https://avorahotels.com/uploads/f5f1807a-8b61-4974-81b0-91a73422198a.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+          "sha256": "3fc6539a3e0c93d47bd7d7fa0fdadae57b601d6088a4d3d23e13fed8a278a326",
+          "width": 600,
+          "height": 400,
+          "bytes": 107438
+        },
+        {
+          "path": "photos/avora-1-7/03.png",
+          "source_url": "https://avorahotels.com/uploads/18374875-dc2e-4602-8fe9-a56fb2d74139.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+          "sha256": "13b270902fc7304988ca53f18e9f186e7c1b7fa360daec8d5c564f91e3b9b7cd",
+          "width": 600,
+          "height": 400,
+          "bytes": 97476
+        },
+        {
+          "path": "photos/avora-1-7/04.png",
+          "source_url": "https://avorahotels.com/uploads/66f5644e-5315-4e12-96af-1f2c20f272e1.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+          "sha256": "9b0acb7947b7753aad67400e8bf32496f72c3f550c0b9c27c4c3208b6aea6ee7",
+          "width": 600,
+          "height": 400,
+          "bytes": 105627
+        },
+        {
+          "path": "photos/avora-1-7/06.png",
+          "source_url": "https://avorahotels.com/uploads/a4a7d024-6bbc-4c06-aae0-78a639972f94.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+          "sha256": "93eb544dff42265e24c5a96370a7901d8d5ca45c637ec415b4c0a926ad842329",
+          "width": 600,
+          "height": 400,
+          "bytes": 106806
+        },
+        {
+          "path": "photos/avora-1-7/07.png",
+          "source_url": "https://avorahotels.com/uploads/8f18f905-d21d-40ca-816a-65975ca23f2f.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-river-view/7/1",
+          "sha256": "cedb59ce6e43b3a69b1656ee54587899eec74c2e3ea7f7e4b878e8c9f48d0c91",
+          "width": 600,
+          "height": 400,
+          "bytes": 93094
+        }
+      ]
+    },
+    {
+      "source_key": "avora-1-1",
+      "property_name": "Avora Hotel",
+      "room_type": "Family Suite",
+      "address": "170 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3977 777",
+      "area_m2": 45,
+      "bed_configuration": "2 giường đôi lớn",
+      "max_guests": 4,
+      "occupancy_note": "4 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/family-suite/1/1",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/1"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Trang danh sách có hai mục Family Suite tương tự (mã 1 và 14); gộp thành một hạng phòng để tránh trùng.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-1-1/03.png",
+          "source_url": "https://avorahotels.com/uploads/87055e68-6cdd-4b0a-8569-81e1d061f4b6.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/1/1",
+          "sha256": "847de2965c99698576b6dca120d55ee97967fb603ccdb7473d07bd8a579b0d4e",
+          "width": 600,
+          "height": 400,
+          "bytes": 111058
+        },
+        {
+          "path": "photos/avora-1-1/01.png",
+          "source_url": "https://avorahotels.com/uploads/2cc21c3e-30e9-4eaf-a503-1204b28f9acc.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/1/1",
+          "sha256": "019b7d043b3ebb0c1d17007fb76aedf4e87cd4f5a858af5f1b600f60a0c3b42d",
+          "width": 600,
+          "height": 400,
+          "bytes": 139972
+        },
+        {
+          "path": "photos/avora-1-1/02.png",
+          "source_url": "https://avorahotels.com/uploads/f7694b85-305b-4422-b2b4-9a6db8e3d0d1.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/1/1",
+          "sha256": "6dc9b43c679b246831f412a8084b4eca09dc76821ea44f6f4e4269d194a67d9e",
+          "width": 600,
+          "height": 400,
+          "bytes": 103369
+        },
+        {
+          "path": "photos/avora-1-1/04.png",
+          "source_url": "https://avorahotels.com/uploads/f8315087-d53c-46e5-85a0-a3cbed065138.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/1/1",
+          "sha256": "93eb544dff42265e24c5a96370a7901d8d5ca45c637ec415b4c0a926ad842329",
+          "width": 600,
+          "height": 400,
+          "bytes": 106806
+        },
+        {
+          "path": "photos/avora-1-1/05.png",
+          "source_url": "https://avorahotels.com/uploads/04829228-3dbe-484f-919b-52a8075a4915.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/1/1",
+          "sha256": "c5b024a4516804641368526237f736ad25b1850b702a0d4bb6a7d9cc764b6bf1",
+          "width": 600,
+          "height": 400,
+          "bytes": 128386
+        },
+        {
+          "path": "photos/avora-1-1/06.png",
+          "source_url": "https://avorahotels.com/uploads/de9f33c3-bef9-4f35-afd2-993bbf46fdaa.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/1/1",
+          "sha256": "d11315fe6e06d9e0fd13d736b8d74417bb40e4a483abeec18efacd45bd800ff5",
+          "width": 600,
+          "height": 400,
+          "bytes": 91463
+        },
+        {
+          "path": "photos/avora-1-1/07.png",
+          "source_url": "https://avorahotels.com/uploads/b8240322-3ec6-4bbb-863d-94310403727f.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/1/1",
+          "sha256": "526e9cf63db828354ab7ee5726f78516c3ab4a0c9afdd07344a097fe09c36da2",
+          "width": 600,
+          "height": 400,
+          "bytes": 93286
+        }
+      ]
+    },
+    {
+      "source_key": "avora-2-8",
+      "property_name": "Avora Boutique Hotel",
+      "room_type": "Superior Double Room",
+      "address": "136 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3538 888",
+      "area_m2": 25,
+      "bed_configuration": "1 giường đôi cực lớn",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Chợ Hàn",
+        "Cầu sông Hàn"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/superior-double-room/8/2",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/2"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-2-8/02.png",
+          "source_url": "https://avorahotels.com/uploads/147f4076-0a23-4812-846b-2f029604502c.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/8/2",
+          "sha256": "8a85bc165d690299fb9cb6101b57a20a378144449d2d039f50496ec589a7e697",
+          "width": 600,
+          "height": 400,
+          "bytes": 88014
+        },
+        {
+          "path": "photos/avora-2-8/01.png",
+          "source_url": "https://avorahotels.com/uploads/43fcaa16-3252-44d0-8b48-ac23bc02626f.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/8/2",
+          "sha256": "381922617a736b86e8912a2bd2ee00388505d8a6e7b5463d16553508f940291d",
+          "width": 600,
+          "height": 400,
+          "bytes": 138744
+        },
+        {
+          "path": "photos/avora-2-8/03.png",
+          "source_url": "https://avorahotels.com/uploads/3bf6a765-2512-41f5-af36-1e767edcc231.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/8/2",
+          "sha256": "e22f66d732c43c2d80931df8ca2e06eb26aebc6ba53d2290f88fe530ec6134ba",
+          "width": 601,
+          "height": 400,
+          "bytes": 66382
+        },
+        {
+          "path": "photos/avora-2-8/04.png",
+          "source_url": "https://avorahotels.com/uploads/8990f7ed-7a98-4a50-a73b-d18645f434cc.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/8/2",
+          "sha256": "1e8837264e1a74ffad255999bc775bab8c1855e3e4ff2f17aed9ca9a9faf5067",
+          "width": 600,
+          "height": 400,
+          "bytes": 77390
+        },
+        {
+          "path": "photos/avora-2-8/05.png",
+          "source_url": "https://avorahotels.com/uploads/cdd7a688-9d4c-486d-a8f0-d08a73000e3f.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-double-room/8/2",
+          "sha256": "cee93c22568e5b3add9cc280d62a0d0ca974c21d30e3c97b03f0ecabde3209a3",
+          "width": 600,
+          "height": 400,
+          "bytes": 46761
+        }
+      ]
+    },
+    {
+      "source_key": "avora-2-9",
+      "property_name": "Avora Boutique Hotel",
+      "room_type": "Superior Twin Room",
+      "address": "136 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3538 888",
+      "area_m2": 25,
+      "bed_configuration": "2 giường đơn",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Chợ Hàn",
+        "Cầu sông Hàn"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/superior-twin-room/9/2",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/2"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-2-9/02.png",
+          "source_url": "https://avorahotels.com/uploads/b893a4f0-f5c0-40db-8015-c76c613ccc7e.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-twin-room/9/2",
+          "sha256": "29bb95ef62422870d819085fd8d4321f3f58c90a9a33ed97c68527ac9ed4ce1d",
+          "width": 562,
+          "height": 400,
+          "bytes": 67302
+        },
+        {
+          "path": "photos/avora-2-9/01.png",
+          "source_url": "https://avorahotels.com/uploads/78e9d292-7bf4-4357-aa19-2559a4d9419d.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-twin-room/9/2",
+          "sha256": "381922617a736b86e8912a2bd2ee00388505d8a6e7b5463d16553508f940291d",
+          "width": 600,
+          "height": 400,
+          "bytes": 138744
+        },
+        {
+          "path": "photos/avora-2-9/03.png",
+          "source_url": "https://avorahotels.com/uploads/54e2f31d-2fe7-49ba-b914-d5a27d8dd9cb.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-twin-room/9/2",
+          "sha256": "efbfa5d3ecd7e17fc467f2df0e74d13713f23fd0942f132dc3ff76f63606e514",
+          "width": 600,
+          "height": 400,
+          "bytes": 69821
+        },
+        {
+          "path": "photos/avora-2-9/04.png",
+          "source_url": "https://avorahotels.com/uploads/963c938e-c42d-4c98-b523-272a39c49f83.jpg",
+          "source_page": "https://avorahotels.com/room-detail/superior-twin-room/9/2",
+          "sha256": "8ef382d5214ecc5419e1715231ab469a3c7f194c17057ab6010b4408a80ea7c0",
+          "width": 601,
+          "height": 400,
+          "bytes": 71443
+        }
+      ]
+    },
+    {
+      "source_key": "avora-2-10",
+      "property_name": "Avora Boutique Hotel",
+      "room_type": "Family Suite",
+      "address": "136 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3538 888",
+      "area_m2": 45,
+      "bed_configuration": "2 giường đôi lớn",
+      "max_guests": 4,
+      "occupancy_note": "4 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Chợ Hàn",
+        "Cầu sông Hàn"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/family-suite/10/2",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/2"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-2-10/05.png",
+          "source_url": "https://avorahotels.com/uploads/9580a365-840b-4189-8735-187642f23567.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "1f03e1e05f0fbb654ace290921ec0c80d39d3be9c38957597f8391e8e201b531",
+          "width": 600,
+          "height": 400,
+          "bytes": 84753
+        },
+        {
+          "path": "photos/avora-2-10/01.png",
+          "source_url": "https://avorahotels.com/uploads/12235865-9b07-4c80-b48e-9d1278aee818.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "86d09b8ca34cfbb44a9ac06da30661d3be6f38dbcfffa858020179a14e3d3537",
+          "width": 601,
+          "height": 400,
+          "bytes": 129195
+        },
+        {
+          "path": "photos/avora-2-10/02.png",
+          "source_url": "https://avorahotels.com/uploads/2359ebbf-5c63-4c97-9a26-08f9611ebeaa.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "c15ba8cbe044ed9a86c96707c072de58e0f540ad48e848e731b86870abbc189b",
+          "width": 600,
+          "height": 400,
+          "bytes": 142200
+        },
+        {
+          "path": "photos/avora-2-10/03.png",
+          "source_url": "https://avorahotels.com/uploads/d7712f82-b4ae-4516-b4ba-b81c1f452091.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "23035f6981a83e5ca83259c74ecd5b4433902f3231562f32c2e1ddad49b80dd4",
+          "width": 601,
+          "height": 400,
+          "bytes": 94048
+        },
+        {
+          "path": "photos/avora-2-10/04.png",
+          "source_url": "https://avorahotels.com/uploads/193b2593-32f0-4437-b8ee-4cfbd37c7e9b.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "450213bf67ce48fde067462fb7778523ef462b45573d846624704931ea36837b",
+          "width": 600,
+          "height": 400,
+          "bytes": 108719
+        },
+        {
+          "path": "photos/avora-2-10/06.png",
+          "source_url": "https://avorahotels.com/uploads/531e0579-050f-4795-8932-d0eca8c3104c.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "634599b6d60143327d55df5e396c4a294080af225653ca06c8964aef4b84211a",
+          "width": 600,
+          "height": 400,
+          "bytes": 83330
+        },
+        {
+          "path": "photos/avora-2-10/07.png",
+          "source_url": "https://avorahotels.com/uploads/6d057b6b-ff0d-4fdb-87bf-b071fbfecd7e.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "f3d090bd3d2ccdbf6c9f3f61fcfa5fac442c065abe899a937f43eab9d2a6cbaf",
+          "width": 600,
+          "height": 400,
+          "bytes": 83021
+        },
+        {
+          "path": "photos/avora-2-10/08.png",
+          "source_url": "https://avorahotels.com/uploads/2b427a73-a1f1-4602-8c2d-6e5bf015265e.jpg",
+          "source_page": "https://avorahotels.com/room-detail/family-suite/10/2",
+          "sha256": "876a254bc6f2482e5ab230350f11e62041884d78ab692e8c5d451aacd50cfff8",
+          "width": 600,
+          "height": 400,
+          "bytes": 86133
+        }
+      ]
+    },
+    {
+      "source_key": "avora-2-11",
+      "property_name": "Avora Boutique Hotel",
+      "room_type": "Suite with City View",
+      "address": "136 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3538 888",
+      "area_m2": 40,
+      "bed_configuration": "1 giường đôi cực lớn",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Xem ghi chú và xác nhận với cơ sở",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Chợ Hàn",
+        "Cầu sông Hàn"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/suite-with-city-view/11/2",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/2"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-2-11/04.png",
+          "source_url": "https://avorahotels.com/uploads/14392b6c-08ed-46b9-9680-5ac6ccf37006.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-city-view/11/2",
+          "sha256": "c1ff0b402bb182ee272ece684ee36ddc0e00a43370f414be50a0c6706c27cee0",
+          "width": 600,
+          "height": 400,
+          "bytes": 92357
+        },
+        {
+          "path": "photos/avora-2-11/02.png",
+          "source_url": "https://avorahotels.com/uploads/2ccc5499-ce75-40ae-8e22-51dafc39f526.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-city-view/11/2",
+          "sha256": "52cabc60be61283ad85036d2f8f889078314d82af8b669c71b55628ea93dba99",
+          "width": 600,
+          "height": 400,
+          "bytes": 126747
+        },
+        {
+          "path": "photos/avora-2-11/03.png",
+          "source_url": "https://avorahotels.com/uploads/c5d10147-87d9-460d-98ad-89a6b7fd9ba4.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-city-view/11/2",
+          "sha256": "5703d6ebef58e0ea0f2acc648b4d2f8816f00bc99e231061e7c1a98546b26ded",
+          "width": 601,
+          "height": 400,
+          "bytes": 123080
+        },
+        {
+          "path": "photos/avora-2-11/05.png",
+          "source_url": "https://avorahotels.com/uploads/43902be3-f0d5-4471-b53b-5e33c29e028d.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-city-view/11/2",
+          "sha256": "41cd0233348883609c568f690521a1e6ac52df6d712675342b45554b7bc6a5f5",
+          "width": 600,
+          "height": 400,
+          "bytes": 85363
+        },
+        {
+          "path": "photos/avora-2-11/06.png",
+          "source_url": "https://avorahotels.com/uploads/b7696a98-6440-4834-ac67-f51292e13db5.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-city-view/11/2",
+          "sha256": "31b533c2e59244815f7e2dddf6f3b04d260874a39538463d8602afad9e6fe679",
+          "width": 600,
+          "height": 400,
+          "bytes": 77148
+        }
+      ]
+    },
+    {
+      "source_key": "avora-2-12",
+      "property_name": "Avora Boutique Hotel",
+      "room_type": "Triple Room with Balcony",
+      "address": "136 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3538 888",
+      "area_m2": 45,
+      "bed_configuration": "Nguồn ghi 2 giường đôi cực lớn; cần xác nhận",
+      "max_guests": 3,
+      "occupancy_note": "3 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Ban công",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Chợ Hàn",
+        "Cầu sông Hàn"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/triple-room-with-balcony/12/2",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/2"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Tên phòng 3 người nhưng cấu hình giường nguồn ghi 2 giường đôi cực lớn; giữ nguyên ghi chú, cần xác nhận.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-2-12/04.png",
+          "source_url": "https://avorahotels.com/uploads/ac5b45a6-5765-43cc-9790-513c5037a522.jpg",
+          "source_page": "https://avorahotels.com/room-detail/triple-room-with-balcony/12/2",
+          "sha256": "f3d090bd3d2ccdbf6c9f3f61fcfa5fac442c065abe899a937f43eab9d2a6cbaf",
+          "width": 600,
+          "height": 400,
+          "bytes": 83021
+        },
+        {
+          "path": "photos/avora-2-12/01.png",
+          "source_url": "https://avorahotels.com/uploads/83314757-bb40-4044-b21b-054514675454.jpg",
+          "source_page": "https://avorahotels.com/room-detail/triple-room-with-balcony/12/2",
+          "sha256": "566292694b37118ffad890e816bc7c9e23f15c2ccf1f0efa2e57d252d8365775",
+          "width": 601,
+          "height": 400,
+          "bytes": 130643
+        },
+        {
+          "path": "photos/avora-2-12/03.png",
+          "source_url": "https://avorahotels.com/uploads/b3e4cfa8-0f9d-478a-895c-348e2f71d375.jpg",
+          "source_page": "https://avorahotels.com/room-detail/triple-room-with-balcony/12/2",
+          "sha256": "450213bf67ce48fde067462fb7778523ef462b45573d846624704931ea36837b",
+          "width": 600,
+          "height": 400,
+          "bytes": 108719
+        }
+      ]
+    },
+    {
+      "source_key": "avora-2-13",
+      "property_name": "Avora Boutique Hotel",
+      "room_type": "Suite with Balcony",
+      "address": "136 Lê Duẩn, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3538 888",
+      "area_m2": null,
+      "bed_configuration": "1 giường đôi cực lớn; phòng khách riêng",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn; trang danh sách còn ghi 2 trẻ em nhưng không nêu độ tuổi/phụ phí. Giới hạn ứng dụng tính người lớn.",
+      "view": "Ban công",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Chợ Hàn",
+        "Cầu sông Hàn"
+      ],
+      "source_url": "https://avorahotels.com/room-detail/suite-with-balcony/13/2",
+      "additional_sources": [
+        "https://avorahotels.com/rooms/2"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/avora-2-13/04.png",
+          "source_url": "https://avorahotels.com/uploads/df7e16c6-a695-4726-8ec5-5da554dfbdde.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-balcony/13/2",
+          "sha256": "31b533c2e59244815f7e2dddf6f3b04d260874a39538463d8602afad9e6fe679",
+          "width": 600,
+          "height": 400,
+          "bytes": 77148
+        },
+        {
+          "path": "photos/avora-2-13/02.png",
+          "source_url": "https://avorahotels.com/uploads/3b9a7b26-59b7-4dd0-a650-a49102e3e231.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-balcony/13/2",
+          "sha256": "5703d6ebef58e0ea0f2acc648b4d2f8816f00bc99e231061e7c1a98546b26ded",
+          "width": 601,
+          "height": 400,
+          "bytes": 123080
+        },
+        {
+          "path": "photos/avora-2-13/03.png",
+          "source_url": "https://avorahotels.com/uploads/b1e73b06-ee1c-41e8-a2d8-53c1aa299b0e.jpg",
+          "source_page": "https://avorahotels.com/room-detail/suite-with-balcony/13/2",
+          "sha256": "41cd0233348883609c568f690521a1e6ac52df6d712675342b45554b7bc6a5f5",
+          "width": 600,
+          "height": 400,
+          "bytes": 85363
+        }
+      ]
+    },
+    {
+      "source_key": "central-standard",
+      "property_name": "Central Hotel & Spa",
+      "room_type": "Standard Double",
+      "address": "21–23 Hoàng Diệu, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3568 586",
+      "area_m2": 22,
+      "bed_configuration": "1 giường đôi 1,6 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn và 2 trẻ em theo trang chính thức; chưa nêu độ tuổi. Giới hạn ứng dụng tính người lớn.",
+      "view": "Chưa xác minh",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Két an toàn",
+        "Vòi sen",
+        "Máy sấy tóc",
+        "Hồ bơi chung"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "http://centralhoteldanang.com/en/standard.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/central-standard/01.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/standard.jpg",
+          "source_page": "http://centralhoteldanang.com/en/standard.html",
+          "sha256": "855cce5c9db4e17f12f02f9b9393353cbedb0fdbc8b3642a23c08af717e3cbd9",
+          "width": 680,
+          "height": 330,
+          "bytes": 81233
+        },
+        {
+          "path": "photos/central-standard/02.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/standard-1.jpg",
+          "source_page": "http://centralhoteldanang.com/en/standard.html",
+          "sha256": "7533be8ba15026371bacd08abcfc1bba0afc4b3d5a29bcd069fefe727e08daa1",
+          "width": 680,
+          "height": 330,
+          "bytes": 83079
+        },
+        {
+          "path": "photos/central-standard/03.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/standard-2.jpg",
+          "source_page": "http://centralhoteldanang.com/en/standard.html",
+          "sha256": "3840d38a2d50e41ef0954be62837282e5f43764864cc87ab74b702461bc92768",
+          "width": 680,
+          "height": 330,
+          "bytes": 82320
+        },
+        {
+          "path": "photos/central-standard/04.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/standard-3.jpg",
+          "source_page": "http://centralhoteldanang.com/en/standard.html",
+          "sha256": "8c309f7fcdcfa43772512d69ca082718131f43d1147e15a8b1a7b9136a7b32e0",
+          "width": 680,
+          "height": 330,
+          "bytes": 86343
+        }
+      ]
+    },
+    {
+      "source_key": "central-superior",
+      "property_name": "Central Hotel & Spa",
+      "room_type": "Superior Double/Twin",
+      "address": "21–23 Hoàng Diệu, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3568 586",
+      "area_m2": 24,
+      "bed_configuration": "1 giường đôi 1,6/1,8 m hoặc 2 giường đơn 1,2 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn và 2 trẻ em theo trang chính thức; chưa nêu độ tuổi. Giới hạn ứng dụng tính người lớn.",
+      "view": "Chưa xác minh",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Két an toàn",
+        "Vòi sen",
+        "Máy sấy tóc",
+        "Hồ bơi chung"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "http://centralhoteldanang.com/en/superior.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/central-superior/01.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/superior.jpg",
+          "source_page": "http://centralhoteldanang.com/en/superior.html",
+          "sha256": "96bb20757cc6b7bd9637941ac3be5712944335cb5484785e915b16416dc34522",
+          "width": 680,
+          "height": 330,
+          "bytes": 81329
+        },
+        {
+          "path": "photos/central-superior/02.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/superior-1.jpg",
+          "source_page": "http://centralhoteldanang.com/en/superior.html",
+          "sha256": "3b5f451cb9b0472f2415be015d0cb93552c412c3ab0e643702d6e2e6e93c8707",
+          "width": 680,
+          "height": 330,
+          "bytes": 84413
+        },
+        {
+          "path": "photos/central-superior/03.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/superior-2.jpg",
+          "source_page": "http://centralhoteldanang.com/en/superior.html",
+          "sha256": "e9b2190ebe9965b144d372f9def55aec38f424c2ee9a12e49dda6a33d57460c6",
+          "width": 680,
+          "height": 330,
+          "bytes": 91735
+        },
+        {
+          "path": "photos/central-superior/04.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/superior-3.jpg",
+          "source_page": "http://centralhoteldanang.com/en/superior.html",
+          "sha256": "763c6a27733e5e618e8ff887202c843367a78d365876a17df6fbd9172781ae35",
+          "width": 680,
+          "height": 330,
+          "bytes": 73751
+        }
+      ]
+    },
+    {
+      "source_key": "central-deluxe",
+      "property_name": "Central Hotel & Spa",
+      "room_type": "Deluxe Twin/Double",
+      "address": "21–23 Hoàng Diệu, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3568 586",
+      "area_m2": 35,
+      "bed_configuration": "1 giường 1,4 m và 1 giường 1,2 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn và 2 trẻ em theo trang chính thức; chưa nêu độ tuổi. Giới hạn ứng dụng tính người lớn.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Két an toàn",
+        "Vòi sen",
+        "Máy sấy tóc",
+        "Hồ bơi chung"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "http://centralhoteldanang.com/en/deluxe.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Dùng diện tích trong phần thông số chính; thẻ gợi ý ở cuối trang ghi số khác.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/central-deluxe/01.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/deluxe.jpg",
+          "source_page": "http://centralhoteldanang.com/en/deluxe.html",
+          "sha256": "2c25d2c1b6cbbe2c45619a05e3ddade7ac93404332f104ebfa4c0cbe18818d80",
+          "width": 680,
+          "height": 330,
+          "bytes": 98232
+        },
+        {
+          "path": "photos/central-deluxe/02.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/deluxe-1.jpg",
+          "source_page": "http://centralhoteldanang.com/en/deluxe.html",
+          "sha256": "2d5133e2aa97d326909914323f0e4dd1b36442c41a881d8c81761b74c28e4083",
+          "width": 680,
+          "height": 330,
+          "bytes": 86561
+        },
+        {
+          "path": "photos/central-deluxe/03.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/deluxe-2.jpg",
+          "source_page": "http://centralhoteldanang.com/en/deluxe.html",
+          "sha256": "b0785d91ab20f699022aa699b30c0609c9bfdd270620394bf7c07e09bd2698ae",
+          "width": 680,
+          "height": 330,
+          "bytes": 93691
+        }
+      ]
+    },
+    {
+      "source_key": "central-family",
+      "property_name": "Central Hotel & Spa",
+      "room_type": "Family Suite",
+      "address": "21–23 Hoàng Diệu, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3568 586",
+      "area_m2": 45,
+      "bed_configuration": "1 giường King 2 m; phòng khách riêng",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn và 2 trẻ em theo trang chính thức; chưa nêu độ tuổi. Giới hạn ứng dụng tính người lớn.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Két an toàn",
+        "Vòi sen",
+        "Máy sấy tóc",
+        "Hồ bơi chung"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "http://centralhoteldanang.com/en/family.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/central-family/01.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/family.jpg",
+          "source_page": "http://centralhoteldanang.com/en/family.html",
+          "sha256": "3f081eeb5c5023f3793db37f4c744893c6c0f11faaf295d16e557250c0384e6a",
+          "width": 680,
+          "height": 330,
+          "bytes": 102286
+        },
+        {
+          "path": "photos/central-family/02.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/family-1.jpg",
+          "source_page": "http://centralhoteldanang.com/en/family.html",
+          "sha256": "a2e120cc2613cb296988cf3072c19ca3e9d4c23b00bc7c8f3f1d94b7b36ab3f8",
+          "width": 680,
+          "height": 330,
+          "bytes": 117894
+        },
+        {
+          "path": "photos/central-family/03.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/family-2.jpg",
+          "source_page": "http://centralhoteldanang.com/en/family.html",
+          "sha256": "3e6b437e557926b8809304bb05d73998b7e01492a08afed6ebbc899fc4ac288f",
+          "width": 680,
+          "height": 330,
+          "bytes": 102350
+        }
+      ]
+    },
+    {
+      "source_key": "central-penthouse",
+      "property_name": "Central Hotel & Spa",
+      "room_type": "Penthouse",
+      "address": "21–23 Hoàng Diệu, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3568 586",
+      "area_m2": 75,
+      "bed_configuration": "1 giường King 2 m; phòng khách, bếp, 2 phòng tắm",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn và 2 trẻ em theo trang chính thức; chưa nêu độ tuổi. Giới hạn ứng dụng tính người lớn.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV",
+        "Minibar",
+        "Két an toàn",
+        "Vòi sen",
+        "Máy sấy tóc",
+        "Hồ bơi chung"
+      ],
+      "nearby_landmarks": [
+        "Trung tâm Hải Châu",
+        "Chợ Hàn"
+      ],
+      "source_url": "http://centralhoteldanang.com/en/penthouse.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Dùng diện tích trong phần thông số chính; thẻ gợi ý ở cuối trang ghi số khác.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/central-penthouse/01.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/penthouse.jpg",
+          "source_page": "http://centralhoteldanang.com/en/penthouse.html",
+          "sha256": "c91bf7f86b8f1e376d0d8f7fd8bba03a7d5cd5f8291bc89c3c3eb2f1228488f4",
+          "width": 680,
+          "height": 330,
+          "bytes": 99333
+        },
+        {
+          "path": "photos/central-penthouse/02.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/penthouse-1.jpg",
+          "source_page": "http://centralhoteldanang.com/en/penthouse.html",
+          "sha256": "59fc6b025758eab5b3ef1fac13e4374c51833803c8c06a96a551801217de55ab",
+          "width": 680,
+          "height": 330,
+          "bytes": 93896
+        },
+        {
+          "path": "photos/central-penthouse/03.png",
+          "source_url": "http://centralhoteldanang.com/vnt_upload/room/penthouse-2.jpg",
+          "source_page": "http://centralhoteldanang.com/en/penthouse.html",
+          "sha256": "94519c9d319698d35e6175ae592ba1d88f9f9d31ef0bbba4e5d02f6d692c3f1c",
+          "width": 680,
+          "height": 330,
+          "bytes": 87634
+        }
+      ]
+    },
+    {
+      "source_key": "central-boutique-river",
+      "property_name": "Central Boutique Hotel",
+      "room_type": "River Studio Apartment",
+      "address": "60 đường 2 Tháng 9, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3586 568",
+      "area_m2": null,
+      "bed_configuration": "Nguồn giới thiệu có studio 1 hoặc 2 giường; chưa xác minh cấu hình của từng hạng",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông",
+      "amenities": [
+        "Bếp",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Cầu Rồng",
+        "Bảo tàng Điêu khắc Chăm",
+        "Công viên APEC"
+      ],
+      "source_url": "http://centralhoteldanang.com/gallery/river.html",
+      "additional_sources": [
+        "http://centralhoteldanang.com/en/central-boutique-hotel.html"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Chưa công bố diện tích/sức chứa riêng từng studio. Giới hạn 2 khách chỉ là cấu hình bảo thủ cho dữ liệu mô phỏng, cần xác nhận với cơ sở.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/central-boutique-river/06.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/6.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "09c13e31fb6663fee08b2891b043e3a4998bfdf108d235def9f76f1c9b1bd59b",
+          "width": 600,
+          "height": 400,
+          "bytes": 83427
+        },
+        {
+          "path": "photos/central-boutique-river/01.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/1.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "8a9e202e61af73135f28b26b7b1aad4dc687c217b70502a8992dafb321909fcd",
+          "width": 600,
+          "height": 400,
+          "bytes": 118742
+        },
+        {
+          "path": "photos/central-boutique-river/02.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/2.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "7ec8161943746a675d28d32e6a8d83821a640eef9fb7d4bbbd4001d2b1894875",
+          "width": 267,
+          "height": 400,
+          "bytes": 58744
+        },
+        {
+          "path": "photos/central-boutique-river/03.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/3.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "bfb3d7fdce7b390452c1d65d124f795cbdf07b23a3c9cb82d5168d514fb61711",
+          "width": 267,
+          "height": 400,
+          "bytes": 63611
+        },
+        {
+          "path": "photos/central-boutique-river/04.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/4.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "9f97eab55adf89ed98738d8383ec080cee3257cae4d3f1bf257862c4bcaaf96b",
+          "width": 636,
+          "height": 400,
+          "bytes": 119817
+        },
+        {
+          "path": "photos/central-boutique-river/05.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/5.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "8c32d051bd52681fbaf1cec72a7e7f5a40975172b9b47b99ed1f60a87dde657a",
+          "width": 600,
+          "height": 400,
+          "bytes": 50288
+        },
+        {
+          "path": "photos/central-boutique-river/07.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/7.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "5f3db4d4b49823aec883c5d83c2e9bd2e5aa85848a1217c351cebfb62ad379d8",
+          "width": 600,
+          "height": 400,
+          "bytes": 76423
+        },
+        {
+          "path": "photos/central-boutique-river/08.png",
+          "source_url": "http://centralhoteldanang.com/gallery/river_studio_apartment/8.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/river.html",
+          "sha256": "4874f2008a9463df107d48393ee13382858090e6d6b6f88dfa9c7cffb44cbb99",
+          "width": 600,
+          "height": 400,
+          "bytes": 67827
+        }
+      ]
+    },
+    {
+      "source_key": "central-boutique-city",
+      "property_name": "Central Boutique Hotel",
+      "room_type": "City Studio Apartment",
+      "address": "60 đường 2 Tháng 9, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3586 568",
+      "area_m2": null,
+      "bed_configuration": "Nguồn giới thiệu có studio 1 hoặc 2 giường; chưa xác minh cấu hình của từng hạng",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Thành phố",
+      "amenities": [
+        "Bếp",
+        "Phòng tắm riêng"
+      ],
+      "nearby_landmarks": [
+        "Cầu Rồng",
+        "Bảo tàng Điêu khắc Chăm",
+        "Công viên APEC"
+      ],
+      "source_url": "http://centralhoteldanang.com/gallery/city.html",
+      "additional_sources": [
+        "http://centralhoteldanang.com/en/central-boutique-hotel.html"
+      ],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Chưa công bố diện tích/sức chứa riêng từng studio. Giới hạn 2 khách chỉ là cấu hình bảo thủ cho dữ liệu mô phỏng, cần xác nhận với cơ sở.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/central-boutique-city/06.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/6.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "6d84107f5de691dde12f716afd7872c7d76a4b3e6f8a6d4fde916d2cae9b302a",
+          "width": 600,
+          "height": 400,
+          "bytes": 67793
+        },
+        {
+          "path": "photos/central-boutique-city/01.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/1.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "4a518b444399dd289290cfc351acf3c5b56ce8af8dcb90a44aa59f54a313afc6",
+          "width": 600,
+          "height": 400,
+          "bytes": 106985
+        },
+        {
+          "path": "photos/central-boutique-city/02.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/2.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "0838687b7653a68e7ffc88a615dc20e0acdd53625b93ac191676600a42660066",
+          "width": 267,
+          "height": 400,
+          "bytes": 58418
+        },
+        {
+          "path": "photos/central-boutique-city/03.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/3.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "6dd1b2858df2a6c9f2f3cc7c0bfaf637dca2e9d347b64f69c585a71b63dfa725",
+          "width": 267,
+          "height": 400,
+          "bytes": 53314
+        },
+        {
+          "path": "photos/central-boutique-city/04.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/4.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "e6fc06b29cb8d9a441c3f89107d837f44702fa8ddd87430265e8066e9068e8cb",
+          "width": 600,
+          "height": 400,
+          "bytes": 51246
+        },
+        {
+          "path": "photos/central-boutique-city/05.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/5.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "721286fbc5138e858e32798f9f260df3403eba768817cc7233d635d727f22726",
+          "width": 600,
+          "height": 400,
+          "bytes": 64815
+        },
+        {
+          "path": "photos/central-boutique-city/07.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/7.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "495dd95152a0f91ebe8328ff97819ea3de1c9f34236a826db91c7cdaa8ea663c",
+          "width": 600,
+          "height": 400,
+          "bytes": 47609
+        },
+        {
+          "path": "photos/central-boutique-city/08.png",
+          "source_url": "http://centralhoteldanang.com/gallery/city_studio_apartment/8.jpg",
+          "source_page": "http://centralhoteldanang.com/gallery/city.html",
+          "sha256": "cceadf73b468db31b6c43206a03457d90407ebfc0a32df51c90bb7e23bd635e6",
+          "width": 600,
+          "height": 400,
+          "bytes": 71190
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-superior-standard",
+      "property_name": "Brilliant Hotel",
+      "room_type": "Superior Standard",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": "22–26",
+      "bed_configuration": "Queen 1,6×2 m hoặc Twin 1,2×2 m",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Không view",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/superior-standard/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Trang danh sách ghi 20–22 m² nhưng trang chi tiết ghi 22–26 m².",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-superior-standard/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-STANDARD-DOUBLE_01-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-standard/",
+          "sha256": "534fd00f7dc905db52650773b20f4c57dcd7fe0b40f3e7c4124bf11078fe6817",
+          "width": 600,
+          "height": 400,
+          "bytes": 95773
+        },
+        {
+          "path": "photos/brilliant-superior-standard/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-STANDARD-DOUBLE_02-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-standard/",
+          "sha256": "002688ccb2a061103e0614a36c15538fefab724fdf594a7ff62f819be85672fd",
+          "width": 600,
+          "height": 400,
+          "bytes": 97107
+        },
+        {
+          "path": "photos/brilliant-superior-standard/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-STANDARD-DOUBLE_03-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-standard/",
+          "sha256": "92a6d71639b08c6b012d291a9a217b8e0bee508df4a7e6e72f07d2c657c2ac2d",
+          "width": 600,
+          "height": 400,
+          "bytes": 88061
+        },
+        {
+          "path": "photos/brilliant-superior-standard/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-STANDARD-DOUBLE_05-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-standard/",
+          "sha256": "3f274dd2372e9a7a38a698906b5580d668cd694e8932408ddbe6f2df762ea780",
+          "width": 600,
+          "height": 400,
+          "bytes": 95505
+        },
+        {
+          "path": "photos/brilliant-superior-standard/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-STANDARD-DOUBLE_06-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-standard/",
+          "sha256": "acf0a82cf2eba438faa5f2c6a996e7352b15e1b922166deea282096bebe89179",
+          "width": 600,
+          "height": 400,
+          "bytes": 121208
+        },
+        {
+          "path": "photos/brilliant-superior-standard/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1717-1-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-standard/",
+          "sha256": "13f84708436188482253663f7fb654be57f48411b5edd6a9c05592228de7f277",
+          "width": 562,
+          "height": 400,
+          "bytes": 92293
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-superior-river-view",
+      "property_name": "Brilliant Hotel",
+      "room_type": "Superior River View",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": "20–22",
+      "bed_configuration": "Queen 1,6×2 m",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/superior-river-view/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-superior-river-view/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-RIVER-VIEW_01-1-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-river-view/",
+          "sha256": "801c9c8217d05112ffd781503b70f7d0bb8f0ea7a0ca9ba18f7641a7dce083fa",
+          "width": 600,
+          "height": 400,
+          "bytes": 96339
+        },
+        {
+          "path": "photos/brilliant-superior-river-view/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-RIVER-VIEW_02-1-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-river-view/",
+          "sha256": "6023167959b2eb1d735a971ee5c823d53156808298bce3c6539bf879700bbdca",
+          "width": 600,
+          "height": 400,
+          "bytes": 93402
+        },
+        {
+          "path": "photos/brilliant-superior-river-view/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-RIVER-VIEW_06-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-river-view/",
+          "sha256": "d3e4d52424d77aacfcd030481dde8d5f8c359d10f3f1307b6982e574b8c9a04a",
+          "width": 600,
+          "height": 400,
+          "bytes": 95745
+        },
+        {
+          "path": "photos/brilliant-superior-river-view/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-RIVER-VIEW_04-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-river-view/",
+          "sha256": "3403d80d2e68450f9b7c3294a3d539eb8ce02d44410ac8a8619199bc645bcf94",
+          "width": 600,
+          "height": 400,
+          "bytes": 87902
+        },
+        {
+          "path": "photos/brilliant-superior-river-view/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-RIVER-VIEW_03-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-river-view/",
+          "sha256": "651c669116f1f4d3dbd38cb77f217c5c0f05cc8d09b68d7d3a28434948df8ac6",
+          "width": 600,
+          "height": 400,
+          "bytes": 101428
+        },
+        {
+          "path": "photos/brilliant-superior-river-view/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/SUPERIOR-RIVER-VIEW_BADROOM-1-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-river-view/",
+          "sha256": "2fd89067171e434cb72a2f520b03e2b799ab83092cf60c04b0eaf6ecc8384ee0",
+          "width": 600,
+          "height": 400,
+          "bytes": 101724
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-superior-partial-river-view",
+      "property_name": "Brilliant Hotel",
+      "room_type": "Superior Partial River View",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": "22–26",
+      "bed_configuration": "Queen 1,6×2 m",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Cần xác nhận",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/superior-partial-river-view/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Tên hạng ghi Partial River View nhưng trường hướng nhìn ghi Không view; không khẳng định hướng sông.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-superior-partial-river-view/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2026/08/SUPERIOR-PARTIAL-RIVER-VIEW_01-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-partial-river-view/",
+          "sha256": "7d614dcfb64f936a585c0f70e363aa52f4ae499d720ad1ae874464c852be2008",
+          "width": 600,
+          "height": 400,
+          "bytes": 99675
+        },
+        {
+          "path": "photos/brilliant-superior-partial-river-view/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2026/08/SUPERIOR-PARTIAL-RIVER-VIEW_02-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-partial-river-view/",
+          "sha256": "c3dc769b3ce3c8f50adc4451f76a652441de2d789c7f031e01b8f3e027de04d4",
+          "width": 600,
+          "height": 400,
+          "bytes": 100893
+        },
+        {
+          "path": "photos/brilliant-superior-partial-river-view/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2026/08/SUPERIOR-PARTIAL-RIVER-VIEW_05-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-partial-river-view/",
+          "sha256": "4b4e2b6ee7fd23a8ffe4e95c05a976735d10934f6d1b5827f08d17a8167009be",
+          "width": 600,
+          "height": 400,
+          "bytes": 91004
+        },
+        {
+          "path": "photos/brilliant-superior-partial-river-view/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2026/08/SUPERIOR-PARTIAL-RIVER-VIEW_06-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-partial-river-view/",
+          "sha256": "3403d80d2e68450f9b7c3294a3d539eb8ce02d44410ac8a8619199bc645bcf94",
+          "width": 600,
+          "height": 400,
+          "bytes": 87902
+        },
+        {
+          "path": "photos/brilliant-superior-partial-river-view/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2026/08/SUPERIOR-PARTIAL-RIVER-VIEW_08-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-partial-river-view/",
+          "sha256": "d3e4d52424d77aacfcd030481dde8d5f8c359d10f3f1307b6982e574b8c9a04a",
+          "width": 600,
+          "height": 400,
+          "bytes": 95745
+        },
+        {
+          "path": "photos/brilliant-superior-partial-river-view/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2026/08/SUPERIOR-PARTIAL-RIVER-VIEW_BADROOM-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/superior-partial-river-view/",
+          "sha256": "2e4546d91923de08e1d73b099c164bb1587e49f1393a0969be8ed8ec8ddca343",
+          "width": 600,
+          "height": 400,
+          "bytes": 115565
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-deluxe-city-view",
+      "property_name": "Brilliant Hotel",
+      "room_type": "Deluxe City View",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": "20–30",
+      "bed_configuration": "Queen 1,6×2 m / King 2,2×2 m / Twin 1,2×2 m",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Phố",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Trang danh sách ghi 20–22 m², trang chi tiết ghi 20–30 m².",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-deluxe-city-view/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-CITY-VIEW-TWIN_01-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+          "sha256": "a5ea2b7ded164b69f69f65efc445950b085f5d51107a666df0433eaa8811509a",
+          "width": 600,
+          "height": 400,
+          "bytes": 97216
+        },
+        {
+          "path": "photos/brilliant-deluxe-city-view/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-CITY-VIEW-TWIN_02-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+          "sha256": "3d145b084cbe6f53edcd59e6e39da2294847cbc7d71a05d0f310353956759646",
+          "width": 600,
+          "height": 400,
+          "bytes": 106376
+        },
+        {
+          "path": "photos/brilliant-deluxe-city-view/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-CITY-VIEW-TWIN_03-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+          "sha256": "9950496a3cfb2bfc0edde6c43a46d099a237ac332e659438e10fdd765c5987ef",
+          "width": 600,
+          "height": 400,
+          "bytes": 105674
+        },
+        {
+          "path": "photos/brilliant-deluxe-city-view/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-CITY-VIEW-TWIN_04-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+          "sha256": "f1606c53c7271e5f12714cd4384a737316909f26ec1783f991f5b2bc89307a30",
+          "width": 600,
+          "height": 400,
+          "bytes": 92113
+        },
+        {
+          "path": "photos/brilliant-deluxe-city-view/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-CITY-VIEW-TWIN_BADROOM-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+          "sha256": "61f45e1b5697ba466d8991cbf2ac701185979270cb93faeb209c5dfd3a7827b3",
+          "width": 600,
+          "height": 400,
+          "bytes": 111564
+        },
+        {
+          "path": "photos/brilliant-deluxe-city-view/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-CITY-VIEW-TWIN_05-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+          "sha256": "ef6520a4eb0160b56096b4f30ede9661dabea83088e7db60af4f00352e6f98b8",
+          "width": 600,
+          "height": 400,
+          "bytes": 90694
+        },
+        {
+          "path": "photos/brilliant-deluxe-city-view/07.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-CITY-VIEW-TWIN_BADROOM-1-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-city-view/",
+          "sha256": "ed58ce660b2628c308436167c33a9fa0b09e14c60eeeb2b6bdc3210163dad049",
+          "width": 600,
+          "height": 400,
+          "bytes": 109825
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-deluxe-river-view",
+      "property_name": "Brilliant Hotel",
+      "room_type": "Deluxe River View",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": "26–30",
+      "bed_configuration": "King 2,2×2 m hoặc Twin 1,2×2 m",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn, cầu Rồng",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-deluxe-river-view/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_01-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "4fec6004dcf863e451157401ff58bcc311ef13e54655672fd378f0662859a520",
+          "width": 600,
+          "height": 400,
+          "bytes": 105195
+        },
+        {
+          "path": "photos/brilliant-deluxe-river-view/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_02-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "59c7427ac99be31d1a6faba9541d3920d8846b1b0d843ad8fbe69c682c759587",
+          "width": 600,
+          "height": 400,
+          "bytes": 97686
+        },
+        {
+          "path": "photos/brilliant-deluxe-river-view/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_03-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "fd88f953daced52a72b621b5795032050b69f6288a1cc4f14356e61d710ee52f",
+          "width": 600,
+          "height": 400,
+          "bytes": 97654
+        },
+        {
+          "path": "photos/brilliant-deluxe-river-view/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_04-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "1d79da15d9f9d26afcabd1714955f2c560466c78ef2deb7e0b3a7b2119d0188d",
+          "width": 600,
+          "height": 400,
+          "bytes": 91206
+        },
+        {
+          "path": "photos/brilliant-deluxe-river-view/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_05-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "1e07b1c3b864f41695b23cd7b3e4ac6f332875b9d699c8e04807007921320a44",
+          "width": 600,
+          "height": 400,
+          "bytes": 115968
+        },
+        {
+          "path": "photos/brilliant-deluxe-river-view/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_BADROOM-2-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "3190f6eeee64f51cc49dc425ead05dc2f60e48816f39e05cbecc4b2364616a45",
+          "width": 600,
+          "height": 400,
+          "bytes": 102598
+        },
+        {
+          "path": "photos/brilliant-deluxe-river-view/07.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_BADROOM-1-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "ebd79c2a89224c138fdd67c784323fb30dc7332964b7bf63e0dd26cad97b2d9a",
+          "width": 600,
+          "height": 400,
+          "bytes": 103838
+        },
+        {
+          "path": "photos/brilliant-deluxe-river-view/08.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/DELUXE-RIVER-VIEW-DOUBLE_BADROOM-3-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/deluxe-river-view/",
+          "sha256": "c8d484aaab455c27c0e860ab9aec70a9df3994e6ac0f05f159d1a4add15bcdc0",
+          "width": 600,
+          "height": 400,
+          "bytes": 107357
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-junior-suite",
+      "property_name": "Brilliant Hotel",
+      "room_type": "Junior Suite River View",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": 42,
+      "bed_configuration": "Chưa công bố ở trường cỡ giường",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/junior-suite/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Cỡ giường trên trang chi tiết để trống; giới hạn 2 khách là cấu hình mô phỏng, cần xác nhận.",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-junior-suite/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1398-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "00fa1b53e0e3dcdc99e04cce5ac5291310df1ceb1b9d778d750f2156be9ac144",
+          "width": 600,
+          "height": 400,
+          "bytes": 85456
+        },
+        {
+          "path": "photos/brilliant-junior-suite/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1432-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "3e9743df176f2bdc9548c6c5eb7dbf7296e4a3ef14984fb3d9a312a792b0cee5",
+          "width": 600,
+          "height": 400,
+          "bytes": 106031
+        },
+        {
+          "path": "photos/brilliant-junior-suite/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1448-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "beb98794c44c7395bfae33cf9291732759cd5d9f36a85b711658e78c69e950ba",
+          "width": 600,
+          "height": 400,
+          "bytes": 101392
+        },
+        {
+          "path": "photos/brilliant-junior-suite/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1906-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "bb67e84daf0b785c46b52f84aec5345a1c596af2e16db7f9df95cd74e1c5210e",
+          "width": 600,
+          "height": 400,
+          "bytes": 99304
+        },
+        {
+          "path": "photos/brilliant-junior-suite/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1944-HDR-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "1cdae10227c237af1d658cb23f3d54aaab53b79dc9b0f9be1f8f0c6b804e4a94",
+          "width": 600,
+          "height": 400,
+          "bytes": 97748
+        },
+        {
+          "path": "photos/brilliant-junior-suite/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1951-HDR-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "215a95533fad761999dce68599c2b5002a152012c5ceb8686d53e738480a73dc",
+          "width": 563,
+          "height": 400,
+          "bytes": 86181
+        },
+        {
+          "path": "photos/brilliant-junior-suite/07.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1387-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "922ead0682dab8f557351767c977a634af7b925562c644625b225ee83af7a96d",
+          "width": 600,
+          "height": 400,
+          "bytes": 104265
+        },
+        {
+          "path": "photos/brilliant-junior-suite/08.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1998-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/junior-suite/",
+          "sha256": "f14a466ee8cf8e315ed380d67477f592c139ebbd4d0cce29067c184674936ebf",
+          "width": 600,
+          "height": 400,
+          "bytes": 95028
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-grand-suite",
+      "property_name": "Brilliant Hotel",
+      "room_type": "Grand Suite River View",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": 54,
+      "bed_configuration": "King 2×2 m",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/grand-suite/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-grand-suite/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/P-0964-HDR-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "c7d39b1e1607b3d20d9e6f23f10dd04d314ed9560bd91cc27989805ef3004b1b",
+          "width": 673,
+          "height": 400,
+          "bytes": 99271
+        },
+        {
+          "path": "photos/brilliant-grand-suite/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1503-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "a79de8a4c8954061ec132ee6eef318163c621b6aefa582fa97a3a5560b9c0c18",
+          "width": 638,
+          "height": 400,
+          "bytes": 94134
+        },
+        {
+          "path": "photos/brilliant-grand-suite/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1522-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "4d401190a7552623d73eefa2acd6498beada6eeb3492b85412ca22ba33d2c512",
+          "width": 600,
+          "height": 400,
+          "bytes": 99498
+        },
+        {
+          "path": "photos/brilliant-grand-suite/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1527-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "280758a82a2e371f2c24ab324e1af7180dc3755d4a6926cd983f160b59c75e32",
+          "width": 600,
+          "height": 400,
+          "bytes": 96979
+        },
+        {
+          "path": "photos/brilliant-grand-suite/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1528-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "a9ce7b5576acf1447d00b5d12b988df21c8d2517cd3ed251c44676df49c6929e",
+          "width": 600,
+          "height": 400,
+          "bytes": 109404
+        },
+        {
+          "path": "photos/brilliant-grand-suite/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1537-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "8d4b0fd13e0cb9c60e22863452cec696c3aa359c5147191a6853f9366275b1b5",
+          "width": 600,
+          "height": 400,
+          "bytes": 103791
+        },
+        {
+          "path": "photos/brilliant-grand-suite/07.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1557-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "5bbba175103a1de42e3f78172bd3fecdc17fdb62fc11d8ac10f18847df8c342b",
+          "width": 600,
+          "height": 400,
+          "bytes": 111189
+        },
+        {
+          "path": "photos/brilliant-grand-suite/08.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/NTN1571-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/grand-suite/",
+          "sha256": "88dd8296c5950542a84045978f3ca1af69c9bff9754366926d3e857268bd841a",
+          "width": 592,
+          "height": 400,
+          "bytes": 110143
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-1-bedroom-suite-apartment",
+      "property_name": "Brilliant Hotel",
+      "room_type": "1-Bedroom Suite Apartment",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": 62,
+      "bed_configuration": "Queen 1,8×2 m",
+      "max_guests": 2,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Cầu sông Hàn, nhà thờ Con Gà",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/1-bedroom-suite-apartment/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-1-bedroom-suite-apartment/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/2_VRM40610-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/1-bedroom-suite-apartment/",
+          "sha256": "d618515fdaf9117ba2ec6e520763a95c66ed5efc491ee9b8871e87f5b3abf25e",
+          "width": 616,
+          "height": 400,
+          "bytes": 112704
+        },
+        {
+          "path": "photos/brilliant-1-bedroom-suite-apartment/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/4_COPYVRM40624.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/1-bedroom-suite-apartment/",
+          "sha256": "2e221999693fbef13b554fda5439175d5f5981a91ea021fd2ddbf14eb2f1a8e6",
+          "width": 625,
+          "height": 400,
+          "bytes": 105239
+        },
+        {
+          "path": "photos/brilliant-1-bedroom-suite-apartment/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/5_VRM40626-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/1-bedroom-suite-apartment/",
+          "sha256": "aef9681a4cea232b4aec496ad769d4ac474bab94f87a2e918a620ed3e1afd96b",
+          "width": 680,
+          "height": 394,
+          "bytes": 120527
+        },
+        {
+          "path": "photos/brilliant-1-bedroom-suite-apartment/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/7_VRM40631-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/1-bedroom-suite-apartment/",
+          "sha256": "a370a67606ee0e9d4b2f6c275c4c99c8fe2696d89a6f343138e2b520276677f7",
+          "width": 672,
+          "height": 400,
+          "bytes": 108624
+        },
+        {
+          "path": "photos/brilliant-1-bedroom-suite-apartment/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/01/8_VRM40634-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/1-bedroom-suite-apartment/",
+          "sha256": "27bc8ff53e27c104ed979788954b022cfc771a47d2a029b88130d42d673a2187",
+          "width": 680,
+          "height": 381,
+          "bytes": 109576
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-can-ho-2-phong-ngu-suite",
+      "property_name": "Brilliant Hotel",
+      "room_type": "2-Bedroom Suite Apartment",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": 110,
+      "bed_configuration": "King 2×2 m và 2 giường Twin 1,2×2 m",
+      "max_guests": 4,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn, cầu Rồng",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/DONEVRM40648-HDR-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "64f9c6f26ec974b54e53ceeadfc9c84bfed5959ef33ebd83acfa0763f02856b9",
+          "width": 600,
+          "height": 400,
+          "bytes": 125303
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/DONEVRM40667-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "743f33a3b2b10605ea0e17969a0e044c176fd5fb18918f2464cbc4390b6d8f02",
+          "width": 627,
+          "height": 400,
+          "bytes": 113389
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/DONEVRM40687-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "826f2f75a0ec1cf92bdb9b37fb6130140cbf1359b12bc8f15c36b81c57c2eb3b",
+          "width": 600,
+          "height": 400,
+          "bytes": 117040
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40695-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "0f109802e9b92f7aca6cd7c5e39cdb5e9cf7938fbe71dafd18db313a87083670",
+          "width": 680,
+          "height": 381,
+          "bytes": 98598
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40644-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "ad4bc7ae1083f4064295625cef109a3cc2764b92928333b0df58549697a7acb1",
+          "width": 675,
+          "height": 400,
+          "bytes": 124759
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40649-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "71867d646953e9b3fabdac5e29213a62c6eaa8488ed18fe37344de8d38832aa5",
+          "width": 600,
+          "height": 400,
+          "bytes": 107532
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/07.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40655-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "7fc851fde25e1dd7d52e68366796976ca5bdcfd970bd6928bfd6a76a6212bb21",
+          "width": 600,
+          "height": 400,
+          "bytes": 107935
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-suite/08.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40657-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-suite/",
+          "sha256": "b5d5570d2ca9281ff1411ca4009d7277f6b439cdef95c749a7f54f466af45b6a",
+          "width": 600,
+          "height": 400,
+          "bytes": 116930
+        }
+      ]
+    },
+    {
+      "source_key": "brilliant-can-ho-2-phong-ngu-tong-thong",
+      "property_name": "Brilliant Hotel",
+      "room_type": "2-Bedroom Presidential Apartment",
+      "address": "162 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3222 999",
+      "area_m2": 152,
+      "bed_configuration": "Queen 1,8×2 m và giường Twin 1,2×2 m",
+      "max_guests": 4,
+      "occupancy_note": "Sức chứa tiêu chuẩn suy ra theo cấu hình giường; chưa xác minh chính sách trẻ em/giường phụ. Giới hạn trong ứng dụng chỉ phục vụ mô phỏng.",
+      "view": "Sông Hàn, cầu Rồng, cầu sông Hàn",
+      "amenities": [
+        "Điều hòa",
+        "Phòng tắm riêng",
+        "Minibar"
+      ],
+      "nearby_landmarks": [
+        "Sông Hàn",
+        "Chợ Hàn",
+        "Nhà thờ Chính tòa Đà Nẵng"
+      ],
+      "source_url": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": null,
+      "price_kind": "CONTACT_PROPERTY",
+      "price_note": "Trang chính thức không công bố giá cố định cho ngày lưu trú; liên hệ cơ sở để báo giá.",
+      "images": [
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/01.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40758-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "384f1b536a52b8f97652fb31af7e5ec77786be17b2c641dc40529871dde1af15",
+          "width": 623,
+          "height": 400,
+          "bytes": 108440
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/02.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40757-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "955c2d1a94fd40a093f11058e40f79eba4c746192b5a359ff4183917aea9bbbf",
+          "width": 642,
+          "height": 400,
+          "bytes": 104498
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/03.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40751-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "806aac33684fdc5227fe42fa4c9314a61180d2b6aceb79e9f730f878d9907c6f",
+          "width": 680,
+          "height": 386,
+          "bytes": 105411
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/04.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40749-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "42984569e78e52f2250191fc98079f6af097acbdb6948c287dd7f6dd9d3783e2",
+          "width": 669,
+          "height": 400,
+          "bytes": 127610
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/05.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40746-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "ef08ac1123398a3f5de0416dba70d28dd18688c168ca5ed90f70be1b8dab9de5",
+          "width": 680,
+          "height": 399,
+          "bytes": 84333
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/06.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40745-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "d95fdb9fb01bc24ddbe53efee7b854ba2b693dfe9395481c53fdf216a78c44cb",
+          "width": 657,
+          "height": 400,
+          "bytes": 109214
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/07.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40744-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "97942762c001bd4396f23f2d61dc96ae3bd64f1f9b36c0744a519b85ded616ff",
+          "width": 646,
+          "height": 400,
+          "bytes": 130959
+        },
+        {
+          "path": "photos/brilliant-can-ho-2-phong-ngu-tong-thong/08.png",
+          "source_url": "https://brillianthotel.vn/wp-content/uploads/2024/03/VRM40742-scaled.jpg",
+          "source_page": "https://brillianthotel.vn/rooms/can-ho-2-phong-ngu-tong-thong/",
+          "sha256": "fd98c381e198cafc53dbabccfeeb03767f120c7fe12cdc5b0ca735fb5628d7a6",
+          "width": 649,
+          "height": 400,
+          "bytes": 129050
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-superior-double",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Superior Double",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 25,
+      "bed_configuration": "1 giường lớn 1,8 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 2 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/superior-double-840.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": 1299000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-superior-double/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047365_1475_9581374670a11b60f95a8a228dff506d.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/superior-double-840.html",
+          "sha256": "be99d1a8fca9deb38f1ff855e09bc18b848e3aa02b293bed85294b4e582ee4f5",
+          "width": 680,
+          "height": 334,
+          "bytes": 75748
+        },
+        {
+          "path": "photos/mitisa-superior-double/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047381_1475_c68a38ff9ebff9dd1c41aee72f542e51.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/superior-double-840.html",
+          "sha256": "49d6277119c62f5b65f0f0ed74430decbdd35f8ac9b80300f25ccd42a9d65f9a",
+          "width": 680,
+          "height": 334,
+          "bytes": 116889
+        },
+        {
+          "path": "photos/mitisa-superior-double/03.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047395_1475_32ce2ce8e2e316e9e4c8c496e2ee97de.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/superior-double-840.html",
+          "sha256": "e31959e8c9b701e093bd1f951642a3e74f510db72ab44b9b0293c2f9eef0c000",
+          "width": 680,
+          "height": 334,
+          "bytes": 90319
+        },
+        {
+          "path": "photos/mitisa-superior-double/04.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047410_1475_283685742b1624a33fc28d21e36fa576.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/superior-double-840.html",
+          "sha256": "bdc6671c0ec6893e1c1157d553ae13fd268ea17e03a3268068e2db46ed018970",
+          "width": 680,
+          "height": 334,
+          "bytes": 117457
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-superior-twin",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Superior Twin",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 22,
+      "bed_configuration": "2 giường 1,2 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 2 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Không view",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/superior-twin-841.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": 1299000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-superior-twin/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047490_1476_f5cb1fe12caf5cae908e7ad5f839a2d7.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/superior-twin-841.html",
+          "sha256": "d87457b39ac91a3ebaec83f1fccb0ae7695e5bc7116a096831c3e6c67c383f4c",
+          "width": 680,
+          "height": 334,
+          "bytes": 79899
+        },
+        {
+          "path": "photos/mitisa-superior-twin/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047507_1476_19e9ff5dc7634500390900859597cf00.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/superior-twin-841.html",
+          "sha256": "261c5e29b75736467b0f4b8d8232952b3561ff9c6d7136e6dd1e2bd22e7f0052",
+          "width": 680,
+          "height": 334,
+          "bytes": 85192
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-deluxe-river-view-double",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Deluxe River View Double",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 27,
+      "bed_configuration": "1 giường lớn 1,8 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 2 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Sông",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-double-842.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": 1499000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-deluxe-river-view-double/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047852_1477_5361d76943d27eef9898206de29c3d5f.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-double-842.html",
+          "sha256": "9312d6f5a2ab670edd0150a47f24c2b760392208d482638f586c5827008fbfc4",
+          "width": 680,
+          "height": 334,
+          "bytes": 94300
+        },
+        {
+          "path": "photos/mitisa-deluxe-river-view-double/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047871_1477_c608c5b77e2a9f5ad631668b415b50be.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-double-842.html",
+          "sha256": "00c2d61fa680657b03a8263a0fe76ca9c1c8d6c29c6de7e02e0d5a06cd6b477e",
+          "width": 680,
+          "height": 334,
+          "bytes": 99643
+        },
+        {
+          "path": "photos/mitisa-deluxe-river-view-double/03.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047892_1477_7c0067b34fbef86acc6ff3f801bc7f0c.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-double-842.html",
+          "sha256": "4b24e43cf698d87a126b589d0c52cf9fb88eaf2ef42c35df131ed28d795ff8cb",
+          "width": 680,
+          "height": 334,
+          "bytes": 124573
+        },
+        {
+          "path": "photos/mitisa-deluxe-river-view-double/04.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047914_1477_5baf3c0bfefe51fd332314f83bc13033.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-double-842.html",
+          "sha256": "bfb66524f9f3c7049b782b4a9b219be3c7ff8b363ad918cc48188fb5b82fc240",
+          "width": 680,
+          "height": 334,
+          "bytes": 95633
+        },
+        {
+          "path": "photos/mitisa-deluxe-river-view-double/05.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559047933_1477_54072d2556088bf7b35f873250c26888.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-double-842.html",
+          "sha256": "d95fb109db61b6ea71031899ac10fba32ae1a6782fcc5d0ed3819bec2e23cd7f",
+          "width": 680,
+          "height": 334,
+          "bytes": 90746
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-deluxe-river-view-twin",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Deluxe River View Twin",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 27,
+      "bed_configuration": "2 giường 1,2 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 1 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Sông",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-twin-843.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": 1499000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-deluxe-river-view-twin/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559048179_1478_e50ee57b79fea946df7fa38ade08f9fb.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-twin-843.html",
+          "sha256": "0e62f25ea1c0bd62814af8d43fba7eb747a24a5d3acd1ae6944ad25d9a8e3435",
+          "width": 680,
+          "height": 334,
+          "bytes": 94403
+        },
+        {
+          "path": "photos/mitisa-deluxe-river-view-twin/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559048198_1478_86746b6364d58b52b10729e608f6d372.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-twin-843.html",
+          "sha256": "eae76169946d59ed5d17a7a2bbafc3b2249a9ebe9deb3ab7960b2330648373e2",
+          "width": 680,
+          "height": 334,
+          "bytes": 90219
+        },
+        {
+          "path": "photos/mitisa-deluxe-river-view-twin/03.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559048217_1478_a9136b5248bec1db3ab357be60f4d800.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-river-view-twin-843.html",
+          "sha256": "0fb9e4fe3578f66048f15e5e6c4978a0b9ee1138eb96214f1aafe6577da1c381",
+          "width": 680,
+          "height": 334,
+          "bytes": 90932
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-junior-suite",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Junior Suite",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 55,
+      "bed_configuration": "1 giường lớn 2,2 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 2 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Cần xác nhận",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/junior-suite-844.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Trường View ghi Ocean view trong khi mô tả ghi thành phố/sông Hàn; cần xác nhận.",
+      "price_per_night_vnd": 2499000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-junior-suite/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559048679_1479_91fef990565bb4e8bd18dfab6f126be1.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/junior-suite-844.html",
+          "sha256": "23f9274a990a7b595e178d8715b071ccd5d0b229793ca07aa954f0252c9a6a74",
+          "width": 680,
+          "height": 334,
+          "bytes": 103964
+        },
+        {
+          "path": "photos/mitisa-junior-suite/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559048698_1479_cbab018be62d67902f69c1b59c5504e1.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/junior-suite-844.html",
+          "sha256": "dad2611af64a3291d193ec9f8433c5833d4e8c39e5f41cf4e2e25fe64e8df685",
+          "width": 680,
+          "height": 334,
+          "bytes": 134518
+        },
+        {
+          "path": "photos/mitisa-junior-suite/03.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559048718_1479_dcf5a283f08e18ab65ae47c93ce85dd9.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/junior-suite-844.html",
+          "sha256": "9f3c4c20b1ce29d26a3a3109a06eb310d8376cc350e45c6919ef88f28f041b63",
+          "width": 680,
+          "height": 334,
+          "bytes": 100644
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-grand-suite",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Grand Suite",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 60,
+      "bed_configuration": "1 giường 2,2 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 2 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Cần xác nhận",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/grand-suite-845.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "Trường View ghi Ocean view trong khi mô tả ghi thành phố/sông Hàn; cần xác nhận.",
+      "price_per_night_vnd": 2699000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-grand-suite/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559049136_1480_89f6819865b98a36d12b6f708e4c2e96.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/grand-suite-845.html",
+          "sha256": "e6f1a0686ccdfc9e00c94fa028ef92b67dde0e0e5b42c9702e9ed9b68908d678",
+          "width": 680,
+          "height": 334,
+          "bytes": 94707
+        },
+        {
+          "path": "photos/mitisa-grand-suite/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559049154_1480_4112c95be5a3d9fcaaa1572a94c8e98d.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/grand-suite-845.html",
+          "sha256": "79ec9eb618f48afdb60d9cad2dd5835a4b5ac3fcb4880c112a7aae5a2929c18f",
+          "width": 680,
+          "height": 334,
+          "bytes": 100029
+        },
+        {
+          "path": "photos/mitisa-grand-suite/03.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1559049177_1480_4dcc9e40fccd551ec85d467667c3f97a.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/grand-suite-845.html",
+          "sha256": "11ef9303fbe1b26f92ebacd3990a4423ea18b80451e94d9e0b7e246e94991a56",
+          "width": 680,
+          "height": 334,
+          "bytes": 101258
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-deluxe-city-view-double",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Deluxe City View Double",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 25,
+      "bed_configuration": "1 giường lớn 1,8 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 2 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-double-846.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": 1399000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-deluxe-city-view-double/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566988767_1481_33dbbcab5f5140f58a52a9ac3ad7e646.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-double-846.html",
+          "sha256": "d95fb109db61b6ea71031899ac10fba32ae1a6782fcc5d0ed3819bec2e23cd7f",
+          "width": 680,
+          "height": 334,
+          "bytes": 90746
+        },
+        {
+          "path": "photos/mitisa-deluxe-city-view-double/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566988776_1481_af707359154429c66e79cb3a0c382c00.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-double-846.html",
+          "sha256": "4b24e43cf698d87a126b589d0c52cf9fb88eaf2ef42c35df131ed28d795ff8cb",
+          "width": 680,
+          "height": 334,
+          "bytes": 124573
+        },
+        {
+          "path": "photos/mitisa-deluxe-city-view-double/03.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566988796_1481_d2d8f440b28cbfb68e6dae2cadb69c50.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-double-846.html",
+          "sha256": "bfb66524f9f3c7049b782b4a9b219be3c7ff8b363ad918cc48188fb5b82fc240",
+          "width": 680,
+          "height": 334,
+          "bytes": 95633
+        },
+        {
+          "path": "photos/mitisa-deluxe-city-view-double/04.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566988809_1481_307f8c6f1577e36297bcf3e971a984fb.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-double-846.html",
+          "sha256": "9129bb2ab3768fb35bbbe7e3810dd8102fbb25a384825cc23d437b7a9e12d0dc",
+          "width": 680,
+          "height": 334,
+          "bytes": 89624
+        }
+      ]
+    },
+    {
+      "source_key": "mitisa-deluxe-city-view-twin",
+      "property_name": "Mitisa Hotel",
+      "room_type": "Deluxe City View Twin",
+      "address": "67–69 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "district": "Hải Châu",
+      "phone": "0236 3555 345",
+      "area_m2": 25,
+      "bed_configuration": "2 giường 1,2 m",
+      "max_guests": 2,
+      "occupancy_note": "2 người lớn + 1 trẻ em dưới 6 tuổi theo nguồn; giới hạn ứng dụng tính người lớn.",
+      "view": "Thành phố",
+      "amenities": [
+        "Wi-Fi",
+        "Điều hòa",
+        "TV LCD",
+        "Két an toàn",
+        "Minibar",
+        "Máy sấy tóc",
+        "Phòng tắm riêng",
+        "Trà và cà phê"
+      ],
+      "nearby_landmarks": [
+        "Nguyễn Văn Linh",
+        "Cầu Rồng"
+      ],
+      "source_url": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-twin-847.html",
+      "additional_sources": [],
+      "checked_on": "2026-12-09",
+      "verification_notes": "",
+      "price_per_night_vnd": 1399000,
+      "price_kind": "PUBLIC_REFERENCE",
+      "price_note": "Giá niêm yết công khai trên website, không có ngày hiệu lực/điều kiện thuế phí; chỉ tham khảo, phải xác nhận lại khi đặt.",
+      "images": [
+        {
+          "path": "photos/mitisa-deluxe-city-view-twin/01.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566989195_1482_bf520cb94ddb809281af5acaabfb84a9.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-twin-847.html",
+          "sha256": "0fb9e4fe3578f66048f15e5e6c4978a0b9ee1138eb96214f1aafe6577da1c381",
+          "width": 680,
+          "height": 334,
+          "bytes": 90932
+        },
+        {
+          "path": "photos/mitisa-deluxe-city-view-twin/02.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566989204_1482_bba61d3fb8be49a2100435a29c84521f.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-twin-847.html",
+          "sha256": "68127171009196d6967a7d42d60a09ae5013772e5675dacbc7cc17f138b4854e",
+          "width": 680,
+          "height": 334,
+          "bytes": 91678
+        },
+        {
+          "path": "photos/mitisa-deluxe-city-view-twin/03.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566989206_1482_de5ec2036c9e8dcaac1c4c53cefa43cf.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-twin-847.html",
+          "sha256": "2a7b73fd00b0ee0ccdbf8ddae6c4a19760e5de89ddd50ded915ca3c0c9d949b5",
+          "width": 680,
+          "height": 334,
+          "bytes": 94143
+        },
+        {
+          "path": "photos/mitisa-deluxe-city-view-twin/04.png",
+          "source_url": "https://mitisahotel.com/uploads/photos/1566989208_1482_8ac48ddb8ed7a757b4189e72c0b88860.jpg",
+          "source_page": "https://mitisahotel.com/he-thong-phong/accommodation/deluxe-city-view-twin-847.html",
+          "sha256": "7b35960ab435775544072c6a6a15418c59b8fb90b80028111af4bf03a3b6606b",
+          "width": 680,
+          "height": 334,
+          "bytes": 104743
+        }
+      ]
+    }
+  ],
+  "photo_count": 255
+}

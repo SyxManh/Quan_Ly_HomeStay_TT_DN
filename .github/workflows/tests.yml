@@ -1,0 +1,47 @@
+name: Homestay integration
+
+on:
+  push:
+    branches: [main, codex/integrate-homestay-members]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: homestay_ci_only
+          MYSQL_ROOT_HOST: "%"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -phomestay_ci_only"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Unit, GUI and TCP tests
+        run: xvfb-run -a python -B -m unittest discover -s tests -v
+      - name: Validate bundled room images
+        run: python -B -m server.seed_danang_center --check
+      - name: MySQL workflow across member modules
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: "3306"
+          DB_USER: root
+          DB_PASSWORD: homestay_ci_only
+        run: |
+          printf '# Credentials supplied through the CI environment\n' > /tmp/homestay-ci.env
+          python -B tests/integration_mysql_demo.py --env /tmp/homestay-ci.env
