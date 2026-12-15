@@ -17,6 +17,7 @@ class ClientView(BaseView):
         self.maps={}; self.selected={}; self.history={}; self.drafts={}; self.row_data={}
         self.list_action=None; self.ready=False; self.field_groups=[]; self._form_columns=None
         self.gallery_rows=[]; self.gallery_columns=0; self._gallery_job=None; self.photo_cache={}; self.search_advanced=False
+        self._detail_horizontal=None;self.detail_encoded=None
         super().__init__()
         self.filter_toggle=ttk.Button(self.submit.master,text='Lọc theo giá',style='Quiet.TButton',command=self.toggle_price_filters)
         self.historybar=ttk.Frame(self.results)
@@ -50,10 +51,10 @@ class ClientView(BaseView):
         self.gallery.bind('<Configure>',self.gallery_resized)
         self.table.bind('<<TreeviewSelect>>',self.pick_row); self.table.bind('<Double-1>',self.open_selected)
         self.table.configure(selectmode='browse')
-        self.photo_label=ttk.Label(self.output.master,style='Surface.TLabel',anchor='center')
-        self.photo_label.pack(side='top',fill='x',before=self.output)
-        self.photo_controls=ttk.Frame(self.output.master,style='Surface.TFrame',padding=(20,7))
-        self.photo_controls.pack(side='top',fill='x',before=self.output)
+        self.photo_controls=ttk.Frame(self.detail_media,style='Surface.TFrame',padding=(8,7))
+        self.photo_controls.pack(side='bottom',fill='x')
+        self.photo_label=ttk.Label(self.detail_media,style='Surface.TLabel',anchor='center')
+        self.photo_label.pack(fill='both',expand=True)
         self.photo_prev=ttk.Button(self.photo_controls,text='‹  Ảnh trước',command=lambda:self.load_photo_page(-1))
         self.photo_prev.pack(side='left')
         self.photo_caption=ttk.Label(self.photo_controls,text='',style='SurfaceMuted.TLabel')
@@ -61,6 +62,7 @@ class ClientView(BaseView):
         self.photo_next=ttk.Button(self.photo_controls,text='Ảnh tiếp  ›',command=lambda:self.load_photo_page(1))
         self.photo_next.pack(side='left')
         self.detail_photo_id=None; self.detail_photo_index=0; self.detail_photo_count=0
+        self.detail_split.bind('<Configure>',self.detail_resized)
         self.show_photo_page({}); self.ready=True
         self.bind('<MouseWheel>',self.scroll_at_pointer,add='+')
         self.bind('<Button-4>',self.scroll_at_pointer,add='+')
@@ -266,6 +268,7 @@ class ClientView(BaseView):
         if self.ready:
             self.gallery_search.set('')
             self.photo_label.configure(image=''); self.photo_label.image=None
+            self.detail_encoded=None
             if hasattr(self,'photo_controls'):
                 self.detail_photo_id=None
                 self.show_photo_page({})
@@ -450,9 +453,10 @@ class ClientView(BaseView):
     def render_detail(self,data,focus=True):
         if hasattr(self,'photo_label'):
             self.photo_label.configure(image=''); self.photo_label.image=None
+            self.detail_encoded=None
             if isinstance(data,dict) and data.get('_photo'):
                 try:
-                    img=self.cover_image(data['_photo'],680,250,crop=False); self.photo_label.configure(image=img); self.photo_label.image=img
+                    self.detail_encoded=data['_photo'];self.paint_detail_photo()
                 except (tk.TclError,ValueError,OSError): pass
             if hasattr(self,'photo_controls'):
                 self.detail_photo_id=data.get('id') if isinstance(data,dict) and data.get('_photo') else None
@@ -460,6 +464,11 @@ class ClientView(BaseView):
                 self.detail_photo_count=data.get('_photo_count',1) if self.detail_photo_id else 0
                 self.show_photo_page({'photoCount':self.detail_photo_count,'photoIndex':0})
         self.output.configure(state='normal'); self.output.delete('1.0','end')
+        if isinstance(data,dict):
+            priority=('title','homestay','full_name','service_name','target','content','booking_status','status',
+                      'address','district','check_in','check_out','guest_count','price_per_night','total_amount',
+                      'deposit_amount','remaining_amount','max_guests','amenities','nearby_landmarks','description')
+            data={**{k:data[k] for k in priority if k in data},**{k:v for k,v in data.items() if k not in priority}}
         self.output.insert('1.0','\n'.join(detail_text(data)) if data is not None else 'Không có dữ liệu bổ sung.')
         for index,line in enumerate(self.output.get('1.0','end').splitlines(),1):
             if line.strip() and line.strip().isupper():self.output.tag_add('section',f'{index}.0',f'{index}.end')
@@ -470,19 +479,42 @@ class ClientView(BaseView):
         encoded=payload.get('imageBase64')
         if encoded:
             try:
-                img=self.cover_image(encoded,680,250,crop=False)
-                self.photo_label.configure(image=img); self.photo_label.image=img
+                self.detail_encoded=encoded;self.paint_detail_photo()
             except (tk.TclError,ValueError,OSError): pass
         self.detail_photo_index=payload.get('photoIndex',0)
         self.detail_photo_count=payload.get('photoCount',0)
         self.photo_caption.configure(text=f'Ảnh {self.detail_photo_index+1}/{self.detail_photo_count}' if self.detail_photo_count else '')
         self.photo_prev.configure(state='normal' if self.detail_photo_index>0 else 'disabled')
         self.photo_next.configure(state='normal' if self.detail_photo_index+1<self.detail_photo_count else 'disabled')
-        if self.detail_photo_count:
-            self.photo_label.pack(side='top',fill='x',before=self.output)
-            self.photo_controls.pack(side='top',fill='x',before=self.output)
+        self.detail_resized(force=True)
+
+    def detail_resized(self,event=None,force=False):
+        width=self.detail_split.winfo_width()
+        horizontal=width>=850 if width>100 else True
+        if horizontal==self._detail_horizontal and not force:return
+        self._detail_horizontal=horizontal
+        self.detail_media.configure(width=400,height=190 if not horizontal else 280)
+        for column in (0,1):self.detail_split.columnconfigure(column,weight=0,uniform='')
+        for row in (0,1):self.detail_split.rowconfigure(row,weight=0)
+        if not self.detail_photo_count:
+            self.detail_media.grid_remove()
+            self.detail_text.grid(row=0,column=0,columnspan=2,sticky='nsew')
+            self.detail_split.columnconfigure(0,weight=1);self.detail_split.rowconfigure(0,weight=1)
+        elif horizontal:
+            self.detail_media.grid(row=0,column=0,columnspan=1,sticky='nsew')
+            self.detail_text.grid(row=0,column=1,columnspan=1,sticky='nsew')
+            self.detail_split.columnconfigure(0,weight=2,uniform='detail');self.detail_split.columnconfigure(1,weight=3,uniform='detail')
+            self.detail_split.rowconfigure(0,weight=1)
         else:
-            self.photo_label.pack_forget();self.photo_controls.pack_forget()
+            self.detail_media.grid(row=0,column=0,columnspan=2,sticky='nsew')
+            self.detail_text.grid(row=1,column=0,columnspan=2,sticky='nsew')
+            self.detail_split.columnconfigure(0,weight=1);self.detail_split.rowconfigure(1,weight=1)
+        if self.detail_encoded:self.paint_detail_photo()
+
+    def paint_detail_photo(self):
+        size=(320,250) if self._detail_horizontal is not False else (680,140)
+        img=self.cover_image(self.detail_encoded,*size,crop=False)
+        self.photo_label.configure(image=img);self.photo_label.image=img
 
     def load_photo_page(self,step):
         if self.busy or not self.detail_photo_id: return

@@ -160,6 +160,24 @@ class DesktopRedesignTests(unittest.TestCase):
         confirm.assert_called_once()
         self.app.work.assert_not_called()
 
+    def test_detail_keeps_information_visible_when_photo_layout_changes(self):
+        encoded='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII='
+        self.app.render_detail({'id': 5, 'title': 'Phòng thử', 'address': 'Đà Nẵng',
+                                '_photo': encoded, '_photo_count': 3})
+        with patch.object(self.app.detail_split, 'winfo_width', return_value=1100):
+            self.app.detail_resized(force=True)
+        self.assertEqual(int(self.app.detail_media.grid_info()['columnspan']), 1)
+        self.assertEqual(int(self.app.detail_text.grid_info()['column']), 1)
+        with patch.object(self.app.detail_split, 'winfo_width', return_value=700):
+            self.app.detail_resized(force=True)
+        self.assertEqual(int(self.app.detail_text.grid_info()['row']), 1)
+        self.assertTrue(self.app.output.get('1.0', 'end').startswith('Tên Homestay: Phòng thử'))
+        self.assertIn('Địa chỉ: Đà Nẵng', self.app.output.get('1.0', 'end'))
+        self.assertIn('Mã: 5', self.app.output.get('1.0', 'end'))
+        self.app.render_detail({'bookingId': 7, 'remainingAmount': 200000})
+        self.assertFalse(self.app.detail_media.winfo_manager())
+        self.assertEqual(int(self.app.detail_text.grid_info()['row']), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
