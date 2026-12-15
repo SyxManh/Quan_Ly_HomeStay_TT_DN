@@ -24,6 +24,10 @@ Tài khoản demo dùng chung mật khẩu **123456**:
 
 Admin phân công Quản lý/Công an qua **Phạm vi phụ trách**; Chủ nhà phân công Lễ tân/Nhân viên/Quản lý qua chức năng nhân sự. Database demo không tự gán Công an vào mọi cơ sở. Phòng chưa có báo giá xác nhận hiển thị **Liên hệ báo giá** và không thể đặt với giá 0. Thanh toán VNPAY/VIETQR là mô phỏng của đồ án.
 
+**Tạo phòng → duyệt → đặt:** Chủ nhà chọn **Thêm chỗ nghỉ**, nhập giá và chọn ảnh bìa JPG/PNG/WebP tối đa **10 MB** ngay trong biểu mẫu. Admin mở **Duyệt bài đăng chỗ nghỉ → Chỗ nghỉ chờ duyệt**, xem ảnh rồi duyệt hoặc yêu cầu sửa. Quản lý vẫn duyệt được trong phạm vi được phân công. Sau khi duyệt, Khách hàng bấm **Đặt phòng** trên thẻ hoặc **Đặt phòng này** trong chi tiết; phòng đã chọn được điền sẵn. Khách chưa đăng nhập được chuyển về đúng phòng sau khi đăng nhập.
+
+Chọn **Chỉ phòng đặt được** để lọc các phòng đã duyệt, có giá. Ảnh lớn được Server kiểm tra, xoay đúng chiều và tối ưu cạnh dài tối đa 2048 px trước khi lưu; giao thức TCP hỗ trợ thông điệp tối đa 16 MB. Ảnh bài đăng chưa duyệt chỉ Chủ nhà sở hữu, Admin hoặc Quản lý được phân công xem được.
+
 ## Giao diện desktop mới
 
 Client và Server dùng giao diện xanh ngọc thống nhất, thẻ phòng có ảnh, bố cục tự điều chỉnh theo chiều rộng cửa sổ và bảng dữ liệu đầy đủ. Nhấn **Ctrl+F** để tìm chức năng, dùng **Lịch** để chọn ngày, mở **Lọc theo giá** khi cần. Tìm nhanh và sắp xếp trên thẻ phòng không làm mất danh sách hoặc dữ liệu đang nhập. [Hướng dẫn giao diện](docs/GIAO_DIEN_DESKTOP.md) giải thích thao tác cho từng vai trò.

@@ -3,6 +3,7 @@ from client.models.session import Session
 from common.form_rules import validate_fields
 import base64
 from pathlib import Path
+from common.photo_rules import encode_photo_file
 
 class GuiController:
     def __init__(self):
@@ -30,11 +31,12 @@ class GuiController:
             raise ConnectionError('Hãy kết nối Server trước.')
         try:
             response = self.client.send(action, data)
-            if response.get('success') and action in ('HOMESTAY_SEARCH','HOMESTAY_DETAIL'):
+            if response.get('success') and action in ('HOMESTAY_SEARCH','HOMESTAY_DETAIL','HOST_HOMESTAY_LIST','ADMIN_LISTING_PENDING','MANAGER_LISTING_PENDING'):
                 rows=response['data'] if isinstance(response.get('data'),list) else [response.get('data')]
                 for row in rows:
                     if isinstance(row,dict) and row.get('id'):
-                        photo=self.client.send('HOMESTAY_PHOTO',{'homestayId':row['id']})
+                        photo_action='LISTING_PHOTO' if action in ('HOST_HOMESTAY_LIST','ADMIN_LISTING_PENDING','MANAGER_LISTING_PENDING') else 'HOMESTAY_PHOTO'
+                        photo=self.client.send(photo_action,{'homestayId':row['id'],'thumbnail':True})
                         if photo.get('success') and photo.get('data',{}).get('imageBase64'):
                             row['_photo']=photo['data']['imageBase64']
                             row['_photo_count']=photo['data'].get('photoCount',1)
@@ -67,10 +69,7 @@ def parse_fields(fields, values):
         if kind == 'number':
             value = float(value) if '.' in value else int(value)
         elif kind == 'photo':
-            path=Path(value)
-            if not path.is_file() or path.stat().st_size>180000:
-                raise ValueError('Chọn ảnh PNG không quá 180 KB.')
-            value=base64.b64encode(path.read_bytes()).decode('ascii')
+            value=encode_photo_file(value)
         elif kind == 'csv':
             value = [x.strip() for x in value.split(',') if x.strip()]
         elif kind == 'guests':

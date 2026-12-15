@@ -9,6 +9,7 @@ import uuid
 import argparse
 import threading
 import logging
+import tempfile
 from pathlib import Path
 from datetime import date,timedelta
 import mysql.connector
@@ -21,7 +22,7 @@ db_name='homestay_test_'+uuid.uuid4().hex[:12]
 assert re.fullmatch(r'homestay_test_[a-f0-9]{12}',db_name)
 admin=mysql.connector.connect(host=os.getenv('DB_HOST','127.0.0.1'),port=int(os.getenv('DB_PORT','3306')),
     user=os.getenv('DB_USER','root'),password=os.getenv('DB_PASSWORD',''))
-cur=admin.cursor(); server=None; clients=[]; created=False
+cur=admin.cursor(); server=None; clients=[]; created=False;photo_storage=None;original_photo_dir=None
 checks=0
 try:
     cur.execute(f'CREATE DATABASE `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); created=True
@@ -35,6 +36,10 @@ try:
     os.environ['DB_NAME']=db_name
     from server.seed_demo import seed
     seed()
+    from server.modules.homestay import photos as cover_store
+    original_photo_dir=cover_store.PHOTO_DIR
+    photo_storage=tempfile.TemporaryDirectory(prefix='homestay_photos_test_')
+    cover_store.PHOTO_DIR=Path(photo_storage.name)
     from server.network.tcp_server import ThreadedTCPServer,ClientHandler
     from client.network.tcp_client import TCPClient
     server=ThreadedTCPServer(('127.0.0.1',0),ClientHandler)
@@ -229,6 +234,46 @@ try:
     admins=cur.fetchall();assert len(admins)==1
     call(root,'ADMIN_USER_SET_ROLE',{'userId':admins[0][0],'role':'CUSTOMER'},False)
 
+    # A new host listing carries a real cover larger than the old 180 KB/1 MB limits.
+    import io,base64
+    from PIL import Image
+    picture=Image.effect_noise((1700,1200),100).convert('RGB')
+    stream=io.BytesIO();picture.save(stream,format='PNG',compress_level=0)
+    cover_bytes=stream.getvalue();assert 1024*1024<len(cover_bytes)<10*1024*1024
+    cover_encoded=base64.b64encode(cover_bytes).decode('ascii')
+    payload={'title':'Cover and admin review test','address':'123 Bạch Đằng, Hải Châu, Đà Nẵng',
+             'district':'Hải Châu','pricePerNight':450000,'maxGuests':3,'imageBase64':cover_encoded}
+    result=call(host,'HOST_HOMESTAY_CREATE',payload)
+    listing_id=result['homestayId'];assert result['coverSaved'] and result['status']=='PENDING'
+    assert (cover_store.PHOTO_DIR/f'{listing_id}.jpg').is_file()
+    assert listing_id not in {r['id'] for r in call(customer,'HOMESTAY_SEARCH')}
+    call(customer,'HOMESTAY_PHOTO',{'homestayId':listing_id},False)
+    call(customer,'LISTING_PHOTO',{'homestayId':listing_id},False)
+    call(staff,'LISTING_PHOTO',{'homestayId':listing_id},False)
+    call(manager,'LISTING_PHOTO',{'homestayId':listing_id},False)
+    assert call(host,'LISTING_PHOTO',{'homestayId':listing_id,'thumbnail':True})['imageBase64']
+    assert call(root,'LISTING_PHOTO',{'homestayId':listing_id})['imageBase64']
+    assert listing_id in {r['id'] for r in call(root,'ADMIN_LISTING_PENDING')}
+    call(customer,'ADMIN_LISTING_APPROVE',{'homestayId':listing_id},False)
+    call(manager,'MANAGER_LISTING_APPROVE',{'homestayId':listing_id},False)
+    call(root,'ADMIN_LISTING_REJECT',{'homestayId':listing_id},False)
+    call(root,'ADMIN_LISTING_REJECT',{'homestayId':listing_id,'reason':'Add clearer description'})
+    call(host,'HOST_HOMESTAY_UPDATE',{'homestayId':listing_id,'description':'Completed description'})
+    assert listing_id in {r['id'] for r in call(root,'UI_OPTIONS',{'targetAction':'ADMIN_LISTING_APPROVE','field':'homestayId'})}
+    call(root,'ADMIN_LISTING_APPROVE',{'homestayId':listing_id})
+    call(root,'ADMIN_LISTING_APPROVE',{'homestayId':listing_id},False)
+    assert listing_id not in {r['id'] for r in call(root,'ADMIN_LISTING_PENDING')}
+    assert listing_id in {r['id'] for r in call(customer,'HOMESTAY_SEARCH')}
+    delivered=call(customer,'HOMESTAY_PHOTO',{'homestayId':listing_id})
+    with Image.open(io.BytesIO(base64.b64decode(delivered['imageBase64']))) as image:
+        assert image.format=='JPEG' and max(image.size)<=2048
+    booked=call(customer,'BOOKING_CREATE',{'homestayId':listing_id,'checkIn':str(date.today()+timedelta(days=5)),
+        'checkOut':str(date.today()+timedelta(days=7)),'guestCount':2})
+    assert call(customer,'BOOKING_DETAIL',{'bookingId':booked['bookingId']})['homestay_id']==listing_id
+    call(host,'HOST_HOMESTAY_CREATE',{**payload,'title':'Bad image must not create a row','imageBase64':'aGVsbG8='},False)
+    admin.commit();cur.execute("SELECT COUNT(*) FROM homestays WHERE title='Bad image must not create a row'");assert cur.fetchone()[0]==0
+    print('COVER_APPROVAL_BOOKING_PASS: >1 MB cover on create, private review, Admin approve/reject, then customer books chosen listing')
+
     if args.gui:
         # Exercise the actual desktop controller + worker queue + TCP + MySQL together.
         import time,gc,tempfile,csv
@@ -276,6 +321,35 @@ try:
                 assert app.controller.session.role==role
                 app.navigate('AUTH_LOGOUT');app.submit_request();idle()
             print('REGISTRATION_LOGIN_PASS: Customer and Host register via GUI, redirect, then login by email and phone with correct roles')
+            cover_path=Path(photo_storage.name)/'large-source.png';cover_path.write_bytes(cover_bytes)
+            def gui_login(email):
+                app.navigate('AUTH_LOGIN');app.inputs['account'].insert(0,email)
+                app.inputs['password'].insert(0,'123456');app.submit_request();idle()
+            def gui_logout():
+                app.navigate('AUTH_LOGOUT');app.submit_request();idle()
+            gui_login('host@homestay.vn');app.navigate('HOST_HOMESTAY_CREATE')
+            gui_listing={'title':'GUI cover approval booking','address':'Test address, Đà Nẵng','district':'Hải Châu',
+                         'pricePerNight':'350000','maxGuests':'3','imageBase64':str(cover_path)}
+            for key,value in gui_listing.items():app.inputs[key].insert(0,value)
+            app.submit_request();idle()
+            row=next(r for r in app.row_data.values() if r['title']==gui_listing['title'])
+            gui_hid=row['id'];assert row['status']=='PENDING' and row.get('_photo')
+            gui_logout();gui_login('admin@homestay.vn')
+            assert app.current[1]=='ADMIN_LISTING_PENDING'
+            row=next(r for r in app.row_data.values() if r['id']==gui_hid);assert row.get('_photo')
+            app.moderate_room(row);idle();assert app.values()['homestayId']==str(gui_hid)
+            with patch('client.views.guided_view.messagebox.askyesno',return_value=True):app.submit_request();idle()
+            assert gui_hid not in {r['id'] for r in app.row_data.values()}
+            gui_logout();gui_login('customer@homestay.vn')
+            row=next(r for r in app.row_data.values() if r['id']==gui_hid)
+            app.render_detail(row)
+            next(w for w in app.detail_actions.winfo_children() if hasattr(w,'invoke') and w.cget('text')=='Đặt phòng này').invoke();idle()
+            assert app.current[1]=='BOOKING_CREATE' and app.values()['homestayId']==str(gui_hid)
+            for key,value in {'checkIn':str(date.today()+timedelta(days=15)),
+                              'checkOut':str(date.today()+timedelta(days=16)),'guestCount':'2'}.items():app.inputs[key].insert(0,value)
+            app.submit_request();idle();assert app.detail_data['bookingId']
+            gui_logout()
+            print('DESKTOP_COVER_APPROVAL_BOOKING_PASS: Host creates with photo -> Admin reviews photo and approves -> Customer detail CTA books exact listing')
             print('DESKTOP_MYSQL_PASS: real login, scoped dashboard, CSV export and logout through GUI worker/TCP')
         finally:
             app.controller.disconnect();app.destroy();del app;gc.collect()
@@ -305,3 +379,6 @@ finally:
         cur.execute(f'DROP DATABASE `{db_name}`')
         print('ISOLATED_TEST_DATABASE_REMOVED')
     cur.close(); admin.close()
+    if photo_storage:
+        cover_store.PHOTO_DIR=original_photo_dir
+        photo_storage.cleanup()

@@ -7,22 +7,22 @@ from common.form_rules import validate_fields
 from server.core.scope import scope_clause, scoped_rows
 
 def listing_pending(ctx):
-    return ok(scoped_rows(ctx,"SELECT * FROM homestays WHERE status IN ('PENDING','NEEDS_REVISION')",'id',order=' ORDER BY created_at'))
+    return ok(scoped_rows(ctx,"SELECT h.*,u.full_name AS host_name FROM homestays h JOIN users u ON u.id=h.host_id WHERE h.status IN ('PENDING','NEEDS_REVISION')",'h.id',order=' ORDER BY h.created_at'))
 
 def listing_decide(ctx,data,approve):
     require(data,"homestayId")
     h=can_access_homestay(ctx,data["homestayId"])
     if not h: raise AppError("Không tìm thấy homestay")
-    if h["status"] not in ("PENDING","NEEDS_REVISION"):
-        raise AppError("Bài đăng không ở trạng thái chờ duyệt")
-    if approve:
-        execute("UPDATE homestays SET status='APPROVED',reject_reason=NULL,updated_at=NOW() WHERE id=%s",(h["id"],))
-        return ok({"homestayId":h["id"],"status":"APPROVED"},"Đã duyệt bài đăng")
-    require(data,"reason")
-    execute("UPDATE homestays SET status='NEEDS_REVISION',reject_reason=%s,updated_at=NOW() WHERE id=%s",
-            (data["reason"],h["id"]))
+    if not approve:require(data,'reason')
+    with transaction() as (conn,cur):
+        cur.execute('SELECT status FROM homestays WHERE id=%s FOR UPDATE',(h['id'],))
+        current=cur.fetchone()
+        if not current or current['status'] not in ('PENDING','NEEDS_REVISION'):raise AppError('Bài đăng không ở trạng thái chờ duyệt')
+        cur.execute('UPDATE homestays SET status=%s,reject_reason=%s,updated_at=NOW() WHERE id=%s',
+                    ('APPROVED' if approve else 'NEEDS_REVISION',None if approve else data['reason'],h['id']))
+    if approve:return ok({'homestayId':h['id'],'status':'APPROVED'},'Đã duyệt bài đăng; Khách hàng đã có thể tìm và đặt phòng.')
     return ok({"homestayId":h["id"],"status":"NEEDS_REVISION","reason":data["reason"]},
-              "Đã gửi yêu cầu chỉnh sửa cho Chủ nhà; bài đăng sẽ quay lại danh sách Quản lý duyệt sau khi cập nhật")
+              "Đã gửi yêu cầu chỉnh sửa cho Chủ nhà; bài đăng sẽ quay lại danh sách duyệt sau khi cập nhật")
 
 def today_guests(ctx,data):
     chosen=data.get("date") or date.today().isoformat()

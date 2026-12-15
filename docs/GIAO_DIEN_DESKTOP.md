@@ -22,6 +22,8 @@ Tài khoản cũ có email gõ thiếu `@` vẫn được giữ; có thể đăn
 - **Tìm nhanh** lọc theo tên hoặc địa chỉ trong kết quả vừa tải; có thể gõ không dấu. Xóa ô này để xem lại tất cả kết quả. Sắp xếp theo tên hoặc giá; phòng cần liên hệ báo giá luôn ở cuối khi sắp theo giá.
 - Bấm **Xem phòng** để đọc thông tin, nguồn và ghi chú giá. Dùng **Ảnh trước / Ảnh tiếp** để xem toàn bộ ảnh của phòng; ảnh chi tiết giữ nguyên khung hình.
 - Đăng nhập bằng vai trò Khách hàng để dùng **Đặt phòng**. Phòng chưa có giá xác nhận không thể đặt với giá 0.
+- Nút **Đặt phòng** nằm cạnh giá trên thẻ; trong chi tiết có **Đặt phòng này** ở đầu trang. Phòng đã chọn tự điền vào biểu mẫu, bạn chọn ngày và số khách rồi xác nhận. Nếu chưa đăng nhập, hệ thống giữ phòng đã chọn để tiếp tục sau khi đăng nhập bằng tài khoản Khách hàng.
+- Bật **Chỉ phòng đặt được** để ẩn phòng chưa có giá hoặc chưa được duyệt. Dòng “Chưa mở đặt trực tuyến” cho biết phòng còn cần liên hệ báo giá; hệ thống không tự đặt giá cho các phòng lấy từ web.
 - Các ngày có nút **Lịch**; có thể chọn trong lịch hoặc nhập `YYYY-MM-DD`. Dịch vụ bổ sung cho phép chọn nhiều mục.
 - Theo dõi đơn trong **Chuyến đi của tôi**, chọn một dòng rồi dùng chức năng thanh toán, khai báo khách hoặc xem chi tiết. Thanh toán của đồ án là mô phỏng.
 
@@ -35,7 +37,16 @@ Thanh bên giữ toàn bộ chức năng theo tài khoản đang đăng nhập. 
 - **Lễ tân:** xác nhận đơn, nhận/trả phòng, thu tiền và hồ sơ lưu trú.
 - **Nhân viên:** nhiệm vụ, cập nhật tiến độ, dịch vụ và báo cáo hư hỏng.
 - **Công an:** hồ sơ, tiếp nhận/bổ sung, tra cứu và thống kê trong khu vực được phân công.
-- **Admin:** tài khoản, vai trò, phân công phạm vi và tổng quan hệ thống.
+- **Admin:** duyệt bài đăng chỗ nghỉ, tài khoản, vai trò, phân công phạm vi và tổng quan hệ thống.
+
+## Chủ nhà tạo phòng và Admin duyệt
+
+1. Chủ nhà mở **Thêm chỗ nghỉ**, nhập tên, địa chỉ, khu vực, giá/đêm, sức chứa. Có thể chọn **Ảnh bìa** ngay tại đây; chấp nhận JPG, PNG, WebP tối đa 10 MB.
+2. Gửi xong, **Chỗ nghỉ của tôi** hiện trạng thái chờ duyệt cùng ảnh. Nếu chọn ảnh hỏng/quá lớn, Server từ chối trước khi tạo bài để tránh lưu một bài đăng thiếu ảnh ngoài ý muốn.
+3. Admin đăng nhập rồi vào **Chỗ nghỉ chờ duyệt**. Bấm **Xem phòng** để đọc thông tin/ảnh; bấm **Duyệt** hoặc **Duyệt bài đăng** để mở bước xác nhận. Có thể yêu cầu Chủ nhà sửa, kèm lý do.
+4. Sau khi duyệt, phòng xuất hiện công khai. Khách chọn phòng và đặt bằng giá chủ nhà đã khai báo. Chủ nhà phân công Lễ tân/Quản lý/Nhân viên cho chỗ nghỉ để tiếp tục xử lý đặt cọc, nhận và trả phòng.
+
+Ảnh được tối ưu và bỏ thông tin EXIF; ảnh nguồn 10 MB không được gửi nguyên dung lượng đó khi duyệt danh sách. Các ảnh PNG và thư viện ảnh có sẵn vẫn dùng được. Có thể đổi ảnh sau này trong **Cập nhật ảnh bìa**. Ảnh chưa duyệt không được tải bằng API công khai.
 
 Tab **Danh sách** giữ đầy đủ các cột; kéo thanh ngang để xem phần ngoài khung. Chọn dòng để cập nhật mục đang thao tác. Tab **Thông tin chi tiết** hiển thị cả các phần dữ liệu lồng nhau. **Đã xem** lưu các danh sách trong phiên để quay lại nhanh; đăng xuất sẽ xóa dữ liệu phiên trên giao diện.
 

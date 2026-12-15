@@ -61,6 +61,14 @@ class NetworkTests(unittest.TestCase):
                 self.assertFalse(decode_message(reader.readline())['success'])
                 self.assertEqual(decode_message(reader.readline())['request_id'], 'ok')
 
+    def test_photo_sized_response_above_one_megabyte_is_not_truncated(self):
+        client=TCPClient(*self.server.server_address);client.connect()
+        try:
+            blob='x'*(2*1024*1024)
+            response=client.send('HOMESTAY_PHOTO',{'blob':blob})
+            self.assertTrue(response['success']);self.assertEqual(response['data']['blob'],blob)
+        finally:client.close()
+
     def test_wildcard_listener_shows_client_address(self):
         with patch('server.network.tcp_server.socket.getaddrinfo', return_value=[(None,None,None,None,('192.168.1.20',0))]):
             self.assertIn('192.168.1.20:6000', describe_listener(('0.0.0.0',6000)))

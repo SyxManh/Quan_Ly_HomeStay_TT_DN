@@ -8,6 +8,9 @@ from server.modules.report import controller as report_controller
 
 def handle(action,ctx,data):
     mapping={
+        'ADMIN_LISTING_PENDING':lambda:s.listing_pending(ctx),
+        'ADMIN_LISTING_APPROVE':lambda:s.listing_decide(ctx,data,True),
+        'ADMIN_LISTING_REJECT':lambda:s.listing_decide(ctx,data,False),
         "ADMIN_SCOPE_ASSIGN":lambda:s.admin_scope_assign(ctx,data),
         "ADMIN_SCOPE_LIST":lambda:s.admin_scope_list(),
         "MANAGER_LISTING_PENDING":lambda:s.listing_pending(ctx),

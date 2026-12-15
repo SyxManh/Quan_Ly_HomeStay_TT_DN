@@ -58,14 +58,11 @@ def collect(fields):
             value=input(f"{label}: ").strip()
             if not value: continue
         if kind=="photo":
-            from pathlib import Path
-            import base64
+            from common.photo_rules import encode_photo_file
             try:
-                photo=Path(value)
-                if photo.stat().st_size>180000: raise ValueError('Ảnh vượt quá 180 KB')
-                data[key]=base64.b64encode(photo.read_bytes()).decode('ascii')
+                data[key]=encode_photo_file(value)
             except (OSError,ValueError) as exc:
-                print('Không đọc được ảnh PNG:',exc)
+                print('Không đọc được ảnh:',exc)
         elif kind=="number":
             try: data[key]=float(value) if "." in value else int(value)
             except ValueError:

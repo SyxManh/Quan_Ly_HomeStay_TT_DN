@@ -2,6 +2,13 @@
 
 Mỗi action được gửi qua TCP bằng JSON Lines. Server xác thực token và vai trò trước khi gọi nghiệp vụ.
 
+Các route bổ sung cho luồng tạo phòng kèm ảnh và duyệt:
+
+- `ADMIN_LISTING_PENDING`, `ADMIN_LISTING_APPROVE`, `ADMIN_LISTING_REJECT`: chỉ Admin; duyệt hoặc yêu cầu sửa bài đăng bất kỳ. Approve/Reject dùng `homestayId`, Reject cần `reason`.
+- `LISTING_PHOTO`: Chủ nhà sở hữu, Admin hoặc Quản lý được phân công; xem ảnh kể cả bài chưa duyệt. `HOMESTAY_PHOTO` vẫn công khai nhưng chỉ cho bài đã duyệt. Hai route nhận `homestayId`, `photoIndex` và tùy chọn `thumbnail: true`.
+- `HOST_HOMESTAY_CREATE`: có thể gửi thêm `imageBase64` (ảnh JPG/PNG/WebP tối đa 10 MB). `HOST_PHOTO_UPLOAD` đổi ảnh sau khi tạo, cùng giới hạn và kiểm tra quyền sở hữu.
+- Tổng gói JSON Lines tối đa 16 MB; ảnh được tối ưu trước khi lưu. Không gửi đường dẫn file từ Client cho Server đọc.
+
 | Action | Quyền |
 |---|---|
 | `AUTH_REGISTER` | Công khai |

@@ -25,9 +25,12 @@ def options(message, data):
     rows=[]
     if field=='homestayId':
         if target.startswith('HOMESTAY_') or target=='BOOKING_CREATE':
-            rows=fetch_all("SELECT id,title,address,price_per_night,status FROM homestays WHERE status='APPROVED' ORDER BY title")
+            bookable=" AND price_per_night>0" if target=='BOOKING_CREATE' else ''
+            rows=fetch_all("SELECT id,title,address,price_per_night,status FROM homestays WHERE status='APPROVED'"+bookable+" ORDER BY title")
         elif ctx:
             scope,args=scope_clause(ctx,'id')
+            if target in ('ADMIN_LISTING_APPROVE','ADMIN_LISTING_REJECT','MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT'):
+                scope+=" AND status IN ('PENDING','NEEDS_REVISION')"
             rows=fetch_all('SELECT id,title,address,price_per_night,status FROM homestays WHERE '+scope+' ORDER BY title',tuple(args))
     elif field=='bookingId' and ctx:
         if role=='CUSTOMER': scope,args='b.customer_id=%s',[user['id']]
@@ -79,7 +82,7 @@ def options(message, data):
         rows=fetch_all('SELECT id,full_name,email,role FROM users ORDER BY role,full_name')
     # Whitelist independent of the desktop client; never trust a requested field alone.
     field_targets={
-      'homestayId': {'HOST_PHOTO_UPLOAD','HOMESTAY_DETAIL','HOMESTAY_AVAILABILITY','BOOKING_CREATE','HOST_HOMESTAY_UPDATE','HOST_CALENDAR_VIEW','HOST_CALENDAR_ADJUST','HOST_BOOKING_LIST','HOST_SERVICE_CREATE','HOST_SERVICE_LIST','HOST_STAFF_ASSIGN','HOST_STAFF_LIST','MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT','MANAGER_TODAY_GUESTS','MANAGER_TASK_ASSIGN','MANAGER_TASK_LIST','MANAGER_ROOM_CHECK','MANAGER_INCIDENT_RECORD','MANAGER_REPORT_SEND','STAFF_INCIDENT_REPORT','ADMIN_SCOPE_ASSIGN'},
+      'homestayId': {'ADMIN_LISTING_APPROVE','ADMIN_LISTING_REJECT','HOST_PHOTO_UPLOAD','HOMESTAY_DETAIL','HOMESTAY_AVAILABILITY','BOOKING_CREATE','HOST_HOMESTAY_UPDATE','HOST_CALENDAR_VIEW','HOST_CALENDAR_ADJUST','HOST_BOOKING_LIST','HOST_SERVICE_CREATE','HOST_SERVICE_LIST','HOST_STAFF_ASSIGN','HOST_STAFF_LIST','MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT','MANAGER_TODAY_GUESTS','MANAGER_TASK_ASSIGN','MANAGER_TASK_LIST','MANAGER_ROOM_CHECK','MANAGER_INCIDENT_RECORD','MANAGER_REPORT_SEND','STAFF_INCIDENT_REPORT','ADMIN_SCOPE_ASSIGN'},
       'bookingId': {'BOOKING_DECLARE_GUESTS','BOOKING_DETAIL','BOOKING_CANCEL','BOOKING_PAY_DEPOSIT','BOOKING_PAY_REMAINING','BOOKING_DEBT','SERVICE_REQUEST_CREATE','REVIEW_CREATE','HOST_BOOKING_GUESTS','RECEPTION_BOOKING_APPROVE','RECEPTION_BOOKING_REJECT','RECEPTION_CHECKIN','RECEPTION_COLLECT_REMAINING','RECEPTION_DECLARE_RESIDENCE','RECEPTION_CHECKOUT'},
       'serviceId': {'HOST_SERVICE_UPDATE','SERVICE_REQUEST_CREATE'},'serviceIds':{'BOOKING_CREATE'},
       'promoCode':{'BOOKING_CREATE'},'code':{'MANAGER_PROMO_UPDATE'},'reviewId':{'REVIEW_UPDATE'},

@@ -28,7 +28,9 @@ flowchart LR
 - Dashboard Chủ nhà/Quản lý/Admin dùng báo cáo đã giới hạn phạm vi tại Server, chỉ tính giao dịch SUCCESS và trừ REFUND. CSV xuất dữ liệu đã được Server cho phép, không truy vấn thêm từ Client.
 - Client tự làm mới một số danh sách/báo cáo đọc sau 30 giây; bỏ qua khi bận hoặc biểu mẫu có thay đổi. Đây là polling có thể tắt, không phải Server push.
 - Token ngẫu nhiên sống tối đa 8 giờ (SESSION_TTL_SECONDS). Đổi mật khẩu thu hồi các phiên khác; khóa hoặc đổi vai trò thu hồi toàn bộ token của tài khoản. Server kiểm tra lại trạng thái/vai trò mỗi yêu cầu bảo vệ.
-- TCP hiện dùng JSON Lines với giới hạn 1 MB/thông điệp, timeout Client 10 giây. Chưa có TLS, heartbeat hay hàng đợi push; dùng trong máy cục bộ/LAN phục vụ đồ án.
+- TCP hiện dùng JSON Lines với giới hạn 16 MB/thông điệp để chứa base64 của ảnh nguồn tối đa 10 MB; timeout Client 10 giây. Chưa có TLS, heartbeat hay hàng đợi push; dùng trong máy cục bộ/LAN phục vụ đồ án.
+- Ảnh nguồn JPEG/PNG/WebP được giải mã thật, giới hạn 64 triệu điểm ảnh, tự xoay theo EXIF, bỏ metadata và lưu JPEG cạnh dài tối đa 2048 px, tối đa 2 MB. Danh sách dùng thumbnail có cache; PNG của danh mục cũ vẫn đọc nguyên vẹn. Ảnh bài chưa duyệt đi qua route LISTING_PHOTO có xác thực và phạm vi; route HOMESTAY_PHOTO công khai chỉ đọc bài APPROVED.
+- HOST_HOMESTAY_CREATE nhận ảnh tùy chọn trong cùng yêu cầu. Server kiểm tra ảnh trước; thêm dòng và ghi ảnh trong transaction, rollback/dọn ảnh mới nếu thất bại. Admin có route duyệt riêng, Quản lý giữ phạm vi phân công; quyết định duyệt khóa dòng để chặn quyết định cũ ghi đè quyết định mới.
 
 ## Kiểm chứng qua nhiều module
 

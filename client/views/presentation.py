@@ -2,6 +2,7 @@ import json
 import re
 
 NAV_TITLES = {
+ 'ADMIN_LISTING_PENDING':'Chỗ nghỉ chờ duyệt','ADMIN_LISTING_APPROVE':'Duyệt chỗ nghỉ','ADMIN_LISTING_REJECT':'Yêu cầu chỉnh sửa',
  'AUTH_LOGIN':'Đăng nhập', 'AUTH_REGISTER':'Tạo tài khoản khách', 'AUTH_REGISTER_HOST':'Đăng ký chủ nhà',
  'AUTH_UPDATE_PROFILE':'Hồ sơ cá nhân', 'AUTH_CHANGE_PASSWORD':'Đổi mật khẩu', 'AUTH_LOGOUT':'Đăng xuất',
  'HOMESTAY_SEARCH':'Khám phá chỗ nghỉ', 'HOMESTAY_DETAIL':'Thông tin chỗ nghỉ',
@@ -55,6 +56,7 @@ def choice_title(key, value):
     return fixed.get(value,STATES.get(value,value))
 
 LABELS = {
+ 'host_name':'Chủ nhà','coverSaved':'Đã lưu ảnh bìa',
  'totalRevenue':'Thu ròng (đ)','deposits':'Đã thu cọc (đ)','remaining':'Đã thu còn lại (đ)','refunds':'Đã hoàn (đ)',
  'totalBookings':'Tổng đơn trong kỳ','assignedHomestays':'Chỗ nghỉ trong phạm vi','approvedHomestays':'Chỗ nghỉ đã duyệt',
  'users':'Tài khoản','visits':'Lượt tìm kiếm','monthlyRevenue':'Thu theo tháng','bookingStatuses':'Trạng thái đơn',
@@ -127,7 +129,7 @@ def choices(action,key,label_text):
     return list(dict.fromkeys(re.findall(r'\b[A-Z][A-Z_]{2,}\b',label_text))) if key in ('status','action','type','kind') else []
 
 def entity_field(action):
-    if action in ('HOMESTAY_SEARCH','HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING','HOMESTAY_DETAIL'): return 'homestayId'
+    if action in ('HOMESTAY_SEARCH','HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING','ADMIN_LISTING_PENDING','HOMESTAY_DETAIL'): return 'homestayId'
     if 'BOOKING' in action or action in ('RECEPTION_PENDING_LIST','RECEPTION_STAYING_LIST'): return 'bookingId'
     for token,field in [('DECLARATION','declarationId'),('POLICE_LIST','declarationId'),('SERVICE_REQUEST','requestId'),
                         ('SERVICE_LIST','serviceId'),('TASK','taskId'),('INCIDENT','incidentId'),('REVIEW','reviewId'),('USER_LIST','userId')]:

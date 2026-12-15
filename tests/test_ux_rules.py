@@ -51,13 +51,18 @@ class RulesTests(unittest.TestCase):
             with self.assertRaises(AppError): validate_png(value)
 
     def test_photo_upload_roundtrip_and_ownership(self):
-        encoded='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII='
+        import base64,io
+        from PIL import Image
+        stream=io.BytesIO();Image.new('RGB',(200,120),'navy').save(stream,format='PNG')
+        encoded=base64.b64encode(stream.getvalue()).decode('ascii')
         with tempfile.TemporaryDirectory() as temp, patch.object(photos,'PHOTO_DIR',Path(temp)), \
              patch.object(photos,'can_access_homestay',return_value={'id':1,'host_id':2}), \
              patch.object(photos,'fetch_one',return_value={'id':1}):
-            photos.upload({'user':{'id':2}}, {'homestayId':1,'imageBase64':encoded})
-            self.assertEqual(photos.get({'homestayId':1})['data']['imageBase64'],encoded)
+            photos.upload({'user':{'id':2,'role':'HOST'}}, {'homestayId':1,'imageBase64':encoded})
+            raw=base64.b64decode(photos.get({'homestayId':1})['data']['imageBase64'])
+            with Image.open(io.BytesIO(raw)) as image:
+                self.assertEqual(image.size,(200,120));self.assertEqual(image.format,'JPEG')
             with self.assertRaises(AppError):
-                photos.upload({'user':{'id':3}}, {'homestayId':1,'imageBase64':encoded})
+                photos.upload({'user':{'id':3,'role':'HOST'}}, {'homestayId':1,'imageBase64':encoded})
 
 if __name__=='__main__': unittest.main()

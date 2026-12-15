@@ -1,7 +1,7 @@
 import socket
 import uuid
 import json
-from common.protocol import encode_message, decode_message
+from common.protocol import encode_message, decode_message, MAX_MESSAGE_BYTES
 
 class TCPClient:
     def __init__(self, host="127.0.0.1", port=6000):
@@ -23,7 +23,7 @@ class TCPClient:
         payload={"request_id":request_id,"action":action,"token":self.token,"data":data or {}}
         self.sock.sendall(encode_message(payload))
         while True:
-            line=self.reader.readline(1024*1024+1)
+            line=self.reader.readline(MAX_MESSAGE_BYTES+1)
             if not line:
                 raise ConnectionError("Server đã ngắt kết nối")
             response=decode_message(line)

@@ -12,6 +12,8 @@ PUBLIC = "PUBLIC"
 ANY = "ANY"
 
 ROUTES = {
+    'LISTING_PHOTO':['HOST','MANAGER','ADMIN'],
+    'ADMIN_LISTING_PENDING':['ADMIN'],'ADMIN_LISTING_APPROVE':['ADMIN'],'ADMIN_LISTING_REJECT':['ADMIN'],
     "HOMESTAY_PHOTO": PUBLIC, "HOST_PHOTO_UPLOAD": ["HOST"],
     "UI_OPTIONS": PUBLIC, "HOST_REPORT_LIST": ["HOST"], "HOMESTAY_PROMOTIONS": ["CUSTOMER"],
     "ADMIN_SCOPE_ASSIGN": ["ADMIN"], "ADMIN_SCOPE_LIST": ["ADMIN"],
@@ -90,6 +92,9 @@ def dispatch(message):
             raise AppError("Bạn không có quyền thực hiện thao tác này")
         ctx = {"user": user,"token":token}
 
+    if action=='LISTING_PHOTO':
+        from server.modules.homestay.photos import review
+        return review(ctx,data)
     if action == "UI_OPTIONS":
         from server.core.lookups import options
         return options(message,data)

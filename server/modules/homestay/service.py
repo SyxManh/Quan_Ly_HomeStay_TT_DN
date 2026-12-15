@@ -78,17 +78,26 @@ def host_create(ctx, data):
     require(data, "title", "address", "district", "pricePerNight", "maxGuests")
     if float(data["pricePerNight"]) <= 0 or int(data["maxGuests"]) < 1:
         raise AppError("Giá/đêm và số khách tối đa phải lớn hơn 0")
-    uid, _ = execute(
-        """INSERT INTO homestays(host_id,title,description,address,district,price_per_night,max_guests,
-           deposit_percent,amenities,nearby_landmarks,status)
-           VALUES(%s,%s,%s,%s,%s,%s,%s,30,%s,%s,'PENDING')""",
-        (ctx["user"]["id"], data["title"], data.get("description",""), data["address"], data["district"],
-         float(data["pricePerNight"]), int(data["maxGuests"]),
-         json.dumps(data.get("amenities", []), ensure_ascii=False),
-         json.dumps(data.get("nearbyLandmarks", []), ensure_ascii=False))
-    )
-    return ok({"homestayId": uid, "status": "PENDING", "depositPercent": 30},
-              "Đã gửi bài đăng, chờ Quản lý duyệt")
+    from server.modules.homestay import photos
+    cover=photos.prepare_image(data['imageBase64']) if data.get('imageBase64') else None
+    saved=None
+    try:
+        with transaction() as (conn,cur):
+            cur.execute(
+                """INSERT INTO homestays(host_id,title,description,address,district,price_per_night,max_guests,
+                   deposit_percent,amenities,nearby_landmarks,status)
+                   VALUES(%s,%s,%s,%s,%s,%s,%s,30,%s,%s,'PENDING')""",
+                (ctx["user"]["id"],data["title"],data.get("description",""),data["address"],data["district"],
+                 float(data["pricePerNight"]),int(data["maxGuests"]),
+                 json.dumps(data.get("amenities",[]),ensure_ascii=False),
+                 json.dumps(data.get("nearbyLandmarks",[]),ensure_ascii=False)))
+            uid=cur.lastrowid
+            if cover:saved=photos.save_cover(uid,cover)
+    except Exception:
+        if saved and saved.exists():saved.unlink()
+        raise
+    return ok({"homestayId": uid, "status": "PENDING", "depositPercent": 30,'coverSaved':cover is not None},
+              "Đã gửi bài đăng, chờ Admin hoặc Quản lý duyệt")
 
 def host_update(ctx, data):
     validate_fields(data)
