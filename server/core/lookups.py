@@ -64,7 +64,7 @@ def options(message, data):
         if field=='code' and target=='MANAGER_PROMO_UPDATE':
             rows=fetch_all('SELECT code AS id,code,discount_percent,expiry_date FROM promotions ORDER BY code')
         elif field=='promoCode' and role=='CUSTOMER':
-            rows=fetch_all("SELECT code AS id,code,discount_percent,expiry_date FROM promotions WHERE is_active=1 AND expiry_date>=CURDATE() AND (usage_limit IS NULL OR usage_limit=0 OR used_count<usage_limit)")
+            rows=fetch_all("SELECT code AS id,code,discount_percent,max_discount,expiry_date FROM promotions WHERE is_active=1 AND expiry_date>=CURDATE() AND (usage_limit IS NULL OR usage_limit=0 OR used_count<usage_limit)")
     elif field=='reviewId' and role=='CUSTOMER':
         rows=fetch_all('SELECT id,booking_id,rating,comment FROM reviews WHERE customer_id=%s',(user['id'],))
     elif field=='taskId' and role=='STAFF':

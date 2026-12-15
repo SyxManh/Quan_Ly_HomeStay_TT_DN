@@ -23,9 +23,9 @@ class ClientView(tk.Tk):
         self.protocol('WM_DELETE_WINDOW',self.close_app)
         apply_theme(self)
         f=self.ui_font
-        self.sidebar=tk.Frame(self,bg=C['nav'],width=246)
+        self.sidebar=tk.Frame(self,bg=C['nav'],width=224)
         self.sidebar.pack(side='left',fill='y'); self.sidebar.pack_propagate(False)
-        brand=tk.Frame(self.sidebar,bg=C['nav'],padx=22,pady=23); brand.pack(fill='x')
+        brand=tk.Frame(self.sidebar,bg=C['nav'],padx=18,pady=16); brand.pack(fill='x')
         tk.Label(brand,text='F5',font=(f,23,'bold'),fg='#e1efb6',bg=C['nav']).pack(side='left')
         names=tk.Frame(brand,bg=C['nav']); names.pack(side='left',padx=10)
         tk.Label(names,text='STAY',font=(f,16,'bold'),fg='white',bg=C['nav']).pack(anchor='w')
@@ -72,7 +72,7 @@ class ClientView(tk.Tk):
         self.port=ttk.Entry(self.connection_panel,width=7); self.port.insert(0,os.getenv('SERVER_PORT','6000')); self.port.pack(side='left',padx=8)
         self.connect_button=ttk.Button(self.connection_panel,text='Kết nối máy chủ',command=self.connect,style='Primary.TButton'); self.connect_button.pack(side='left',padx=6)
         self.disconnect_button=ttk.Button(self.connection_panel,text='Ngắt kết nối',command=self.disconnect); self.disconnect_button.pack(side='left')
-        self.workspace=ttk.Frame(main,padding=(26,14,26,0)); self.workspace.pack(fill='both',expand=True)
+        self.workspace=ttk.Frame(main,padding=(18,10,18,0)); self.workspace.pack(fill='both',expand=True)
         self.hero=ScenicHeader(self.workspace,eyebrow='CHÀO MỪNG ĐẾN F5 STAY',title='Đăng nhập',subtitle='Một không gian cho mọi chuyến đi.')
         self.hero.pack(fill='x',pady=(0,12))
         self.eyebrow=self.hero.eyebrow;self.heading=self.hero.heading;self.subtitle=self.hero.subtitle
@@ -149,6 +149,8 @@ class ClientView(tk.Tk):
         self.nav_layout=[]; self.nodes={}
         session=self.controller.session
         groups=MENUS.get(session.role,[]) if session else [('Bắt đầu', [('Đăng nhập','AUTH_LOGIN',[F('account','Email hoặc số điện thoại'),P('password','Mật khẩu')])]+PUBLIC_MENU)]
+        if session and session.role=='CUSTOMER':
+            groups=sorted(groups,key=lambda g:0 if any(i[1]=='HOMESTAY_SEARCH' for i in g[1]) else 2 if any(i[1]=='AUTH_UPDATE_PROFILE' for i in g[1]) else 1)
         if session: groups=groups+[('Tài khoản',[('Đăng xuất','AUTH_LOGOUT',[])])]
         from client.views.presentation import nav_title
         for group,items in groups:
@@ -164,7 +166,10 @@ class ClientView(tk.Tk):
         self.account_button.configure(text='Tài khoản' if session else 'Đăng nhập')
         self.nav_query.set('')
         if self.nodes:
-            node=next(iter(self.nodes)); self.menu.selection_set(node); self.show_form(self.nodes[node])
+            node=next(iter(self.nodes)); self.menu.selection_set(node)
+            self.menu_rebuilding=True
+            try:self.show_form(self.nodes[node])
+            finally:self.menu_rebuilding=False
 
     def filter_navigation(self):
         if not hasattr(self,'menu'): return

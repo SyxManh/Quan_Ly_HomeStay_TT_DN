@@ -70,6 +70,12 @@ Mọi vai trò đều có **Hồ sơ cá nhân / Đổi mật khẩu**. Phiên t
 
 ## Kiểm tra khi sửa giao diện
 
+Luồng đặt phòng hiện tại: **Khám phá chỗ nghỉ → Đặt phòng ở góc ảnh → chọn ngày, số khách → Xác nhận đặt phòng → Tiếp tục đặt cọc**. Tên phòng được giữ cố định trong cửa sổ riêng; không chọn lại phòng bằng danh sách. Menu **Chọn phòng để đặt** mở danh sách phòng. Khách chưa đăng nhập được đưa về đúng phòng sau đăng nhập.
+
+Bộ lọc tìm phòng gọn một hàng ở cửa sổ đủ rộng; giá nằm trong phần mở rộng. Danh sách không có trường nhập sẽ ẩn khung biểu mẫu trống. Dịch vụ dùng các ô tích, mã giảm giá nằm trong phần tùy chọn của cửa sổ đặt phòng; thanh tạm tính và nút xác nhận luôn cố định phía cuối. Lịch ngày đóng xong trả quyền thao tác về cửa sổ đặt phòng.
+
+Client kiểm tra ngày, sức chứa và khoảng đã đặt khi mở cửa sổ để giúp người dùng sửa nhanh; Server vẫn kiểm tra lại trong transaction khi tạo đơn. Tạm tính có tính giá dịch vụ và mức trần giảm giá; số tiền cuối cùng, tiền cọc lấy từ phản hồi Server. Nút xác nhận bị khóa trong khi gửi và sau khi tạo thành công, tránh bấm lặp. Lỗi nghiệp vụ giữ nguyên phòng/ngày đã nhập để sửa; lỗi phiên xóa dữ liệu và trở về đăng nhập.
+
 ```powershell
 python -B -m unittest discover -s tests -v
 python -B tests/integration_mysql_demo.py --env DUONG_DAN_ENV_KIEM_THU

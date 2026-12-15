@@ -14,6 +14,7 @@ from client.controllers.gui_controller import parse_fields
 from client.views.analytics_view import AnalyticsView
 from client.views.report_export import write_csv
 from common.photo_rules import PHOTO_HELP
+from client.views.booking_dialog import BookingDialog
 
 REPORT_ACTIONS={'HOST_REVENUE','MANAGER_STATS','ADMIN_VIEW_STATS'}
 REFRESH_ACTIONS=REPORT_ACTIONS|{'BOOKING_MY_LIST','HOST_HOMESTAY_LIST','HOST_BOOKING_LIST',
@@ -28,7 +29,7 @@ class ClientView(BaseView):
         self.gallery_rows=[]; self.gallery_columns=0; self._gallery_job=None; self.photo_cache={}; self.search_advanced=False
         self._detail_horizontal=None;self.detail_encoded=None
         self.detail_data=None;self.refresh_snapshot=None;self._refresh_job=None
-        self.pending_booking_id=None;self.detail_photo_action='HOMESTAY_PHOTO'
+        self.pending_booking_id=None;self.pending_booking_room=None;self.booking_dialog=None;self.detail_photo_action='HOMESTAY_PHOTO'
         super().__init__()
         self.filter_toggle=ttk.Button(self.submit.master,text='Lọc theo giá',style='Quiet.TButton',command=self.toggle_price_filters)
         self.export_button=ttk.Button(self.submit.master,text='Xuất CSV',style='Quiet.TButton',command=self.export_current,state='disabled')
@@ -52,12 +53,13 @@ class ClientView(BaseView):
         self.gallery_find=ttk.Entry(self.gallery_toolbar,textvariable=self.gallery_search,width=28)
         self.gallery_find.pack(side='left',fill='x',expand=True,padx=(0,15))
         self.gallery_search.trace_add('write',lambda *_:self.refresh_gallery())
-        self.sort_order=tk.StringVar(value='Tên chỗ nghỉ A → Z')
+        self.sort_order=tk.StringVar(value='Phòng đặt được trước')
         ttk.Label(self.gallery_toolbar,text='Sắp xếp',style='Muted.TLabel').pack(side='left',padx=(0,7))
         self.sort_picker=ttk.Combobox(self.gallery_toolbar,textvariable=self.sort_order,state='readonly',width=23,
-            values=['Tên chỗ nghỉ A → Z','Giá: thấp đến cao','Giá: cao đến thấp'])
+            values=['Phòng đặt được trước','Tên chỗ nghỉ A → Z','Giá: thấp đến cao','Giá: cao đến thấp'])
         self.sort_picker.pack(side='left'); self.sort_picker.bind('<<ComboboxSelected>>',lambda _:self.refresh_gallery())
         ttk.Button(self.gallery_toolbar,text='Đã xem',command=self.toggle_history,style='Quiet.TButton').pack(side='right',padx=(10,0))
+        ttk.Button(self.gallery_toolbar,text='↻',command=self.reload_current,width=3,style='Quiet.TButton').pack(side='right')
         self.bookable_toggle=ttk.Checkbutton(self.gallery_toolbar,text='Chỉ phòng đặt được',variable=self.bookable_only,command=self.refresh_gallery)
         self.bookable_toggle.pack(side='right',padx=8)
         gallerywrap=ttk.Frame(self.gallerytab); gallerywrap.pack(fill='both',expand=True)
@@ -106,7 +108,7 @@ class ClientView(BaseView):
 
     def refresh_readonly(self):
         self._refresh_job=self.after(30000,self.refresh_readonly)
-        if not self.auto_refresh.get() or self.busy or not self.controller.session or not self.refresh_snapshot or not self.current:return
+        if not self.auto_refresh.get() or self.busy or self.booking_dialog or not self.controller.session or not self.refresh_snapshot or not self.current:return
         action,values,payload=self.refresh_snapshot
         if self.current[1]!=action or action not in REFRESH_ACTIONS or self.values()!=values:return
         self.work(lambda:self.controller.request(action,payload),lambda r:self.receive(action,r))
@@ -156,20 +158,30 @@ class ClientView(BaseView):
         return values
 
     def show_form(self,item):
+        if item[1]=='BOOKING_CREATE':
+            self.navigate('HOMESTAY_SEARCH')
+            return
         if self.current:
             self.drafts[self.current[1]]={k:v for k,v in self.values().items() if 'password' not in k.lower()}
         self.current=item; self.inputs={}; self.maps={}; self.field_groups=[]; self._form_columns=None
         action=item[1]; title=nav_title(action,item[0]); self.heading.configure(text=title)
+        compact=action in ('HOMESTAY_SEARCH','HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING') or not item[2]
+        self.hero.configure(height=80 if compact else 102)
+        if compact:self.eyebrow.place_forget()
+        else:self.eyebrow.place(x=20,y=9)
+        self.heading.place(x=18,y=8 if compact else 25)
+        self.heading.configure(font=(self.ui_font,21,'bold'))
+        self.subtitle.place(x=20,y=46 if compact else 67)
         self.eyebrow.configure(text='KHÁM PHÁ ĐÀ NẴNG' if action=='HOMESTAY_SEARCH' else 'KHÔNG GIAN CỦA BẠN')
         subtitles={
-            'HOMESTAY_SEARCH':'Tìm một chỗ nghỉ vừa ý, để chuyến đi thêm trọn vẹn.',
+            'HOMESTAY_SEARCH':'Chọn phòng bạn thích rồi bấm Đặt phòng ngay trên ảnh. Không cần chọn lại trong danh sách.',
             'AUTH_LOGIN':'Chào mừng trở lại. Đăng nhập để tiếp tục chuyến đi của bạn.',
             'AUTH_REGISTER':'Tạo tài khoản Khách hàng. Tạo xong, bạn sẽ chuyển sang Đăng nhập.',
             'AUTH_REGISTER_HOST':'Tạo tài khoản Chủ nhà riêng. Email, số điện thoại và CCCD phải chưa được đăng ký.',
             'BOOKING_CREATE':'Chọn chỗ nghỉ, thời gian lưu trú và dịch vụ bạn cần.',
             'BOOKING_DECLARE_GUESTS':'Khai báo đúng thông tin của từng khách trước ngày nhận phòng.',
             'HOST_HOMESTAY_LIST':'Tất cả chỗ nghỉ, thông tin và lịch đón khách của bạn.',
-            'HOST_HOMESTAY_CREATE':'Thêm thông tin và ảnh bìa. Bài đăng sẽ công khai sau khi Quản lý được phân công duyệt. Hãy gán Quản lý trong mục Quản lý nhân sự.',
+            'HOST_HOMESTAY_CREATE':'Nhập thông tin, chọn ảnh bìa rồi gửi duyệt. Tiếp theo, gán Quản lý trong mục Quản lý nhân sự.',
             'MANAGER_LISTING_PENDING':'Duyệt thông tin, giá và ảnh của chỗ nghỉ được phân công. Nếu chưa thấy bài, Chủ nhà cần gán bạn trong Quản lý nhân sự.',
             'BOOKING_MY_LIST':'Theo dõi lịch trình, thanh toán và trạng thái đặt phòng.',
             'ADMIN_USER_LIST':'Quản lý tài khoản và phân quyền trong một nơi.',
@@ -219,14 +231,14 @@ class ClientView(BaseView):
             elif kind=='csv':helper='Nhiều giá trị: phân cách bằng dấu phẩy.'
             elif kind=='photo':helper=PHOTO_HELP
             elif is_reference(action,key):helper='Chọn theo tên. Danh sách tự tải từ máy chủ.'
-            if helper:ttk.Label(group,text=helper,style='SurfaceMuted.TLabel',font=(self.ui_font,8),wraplength=400).pack(anchor='w',pady=(4,0))
+            if helper and action!='HOMESTAY_SEARCH':ttk.Label(group,text=helper,style='SurfaceMuted.TLabel',font=(self.ui_font,8),wraplength=400).pack(anchor='w',pady=(4,0))
             value=self.drafts.get(action,{}).get(key,'')
             if value and not is_reference(action,key):
                 if isinstance(widget,tk.Text):widget.insert('1.0',value)
                 elif isinstance(widget,ttk.Combobox):widget.set(next((t for t,v in self.maps.get(key,{}).items() if str(v)==str(value)),value))
                 else:widget.insert(0,value)
-        if not item[2]:
-            ttk.Label(self.form,text='Dữ liệu được hiển thị bên dưới. Bấm Tải lại để cập nhật mới nhất.',style='SurfaceMuted.TLabel').grid(sticky='w',pady=3)
+        if item[2]:self.form_shell.pack(fill='x',after=self.hero,pady=(0,8))
+        else:self.form_shell.pack_forget()
         self.submit.configure(text='Tìm chỗ nghỉ' if action=='HOMESTAY_SEARCH' else 'Tải lại danh sách' if not item[2] else title)
         if hasattr(self,'filter_toggle'):
             if action=='HOMESTAY_SEARCH':
@@ -247,21 +259,22 @@ class ClientView(BaseView):
         if action in ('AUTH_REGISTER','AUTH_REGISTER_HOST','AUTH_LOGIN'):
             self.results.pack_forget();self.result_label.pack_forget()
         elif not self.results.winfo_manager():self.results.pack(fill='both',expand=True)
-        if self.ready and self.controller.client:
+        if self.ready and self.controller.client and not getattr(self,'menu_rebuilding',False):
             if any(is_reference(action,f[0]) for f in item[2]):self.load_choices()
             elif self.is_landing(action):self.submit_request()
 
     def reflow_form(self,width):
         width=width if width>100 else 850
         action=self.current[1] if self.current else ''
-        columns=(5 if width>=1140 and self.search_advanced else 3 if width>=740 else 2) if action=='HOMESTAY_SEARCH' else (2 if width>=600 else 1)
+        columns=(5 if width>=1140 and self.search_advanced else 3 if width>=640 else 2) if action=='HOMESTAY_SEARCH' else (2 if width>=600 else 1)
         if not self.field_groups:
             self.canvas.configure(height=28);return
         if self._form_columns==columns:return
         self._form_columns=columns
         for c in range(6):self.form.columnconfigure(c,weight=1 if c<columns else 0,uniform='fields' if c<columns else '')
         row=col=0
-        for group,key in self.field_groups:
+        ordered=sorted(self.field_groups,key=lambda pair:['district','landmark','guests','minPrice','maxPrice'].index(pair[1])) if action=='HOMESTAY_SEARCH' else self.field_groups
+        for group,key in ordered:
             if action=='HOMESTAY_SEARCH' and key in ('minPrice','maxPrice') and not self.search_advanced:
                 group.grid_remove();continue
             wide=key in ('guests','serviceIds') and action!='HOMESTAY_SEARCH'
@@ -284,6 +297,15 @@ class ClientView(BaseView):
         for node,item in self.nodes.items():
             if item[1]==action:
                 self.menu.selection_set(node); self.menu.see(node); self.show_form(item); return
+
+    def toggle(self):
+        super().toggle()
+        if self.booking_dialog and self.booking_dialog.winfo_exists():self.booking_dialog.set_enabled(not self.busy)
+
+    def show_status(self):
+        self.result_label.pack_forget()
+        if self.results.winfo_manager():self.result_label.pack(anchor='w',before=self.results,pady=(2,8))
+        else:self.result_label.pack(anchor='w',pady=(2,8))
 
     def select(self,event=None):
         nodes=self.menu.selection()
@@ -341,11 +363,13 @@ class ClientView(BaseView):
         self.work(lambda:self.controller.request(action,data),lambda r:self.receive(action,r))
 
     def clear_results(self):
+        if self.booking_dialog:
+            self.booking_dialog.destroy();self.booking_dialog=None
         super().clear_results()
         self.maps={}; self.selected={}; self.history={}; self.drafts={}; self.row_data={}; self.list_action=None; self.current=None
         self.gallery_rows=[]; self.photo_cache.clear()
         self.detail_data=None;self.refresh_snapshot=None
-        self.pending_booking_id=None
+        self.pending_booking_id=None;self.pending_booking_room=None
         if self.ready:
             self.detail_actions.pack_forget()
             for child in self.detail_actions.winfo_children():child.destroy()
@@ -368,7 +392,7 @@ class ClientView(BaseView):
                 self.clear_results();self.build_menu();self.navigate('AUTH_LOGIN')
                 self.result_status.set(str(response.get('message','Phiên đã hết hạn. Hãy đăng nhập lại.')))
             self.result_label.configure(foreground=C['error'])
-            self.result_label.pack(anchor='w',after=self.form_shell,pady=(2,9))
+            self.show_status()
             return
         self.result_label.configure(foreground=C['muted'])
         if action in ('AUTH_REGISTER','AUTH_REGISTER_HOST'):
@@ -378,18 +402,18 @@ class ClientView(BaseView):
             kind='Chủ nhà' if action=='AUTH_REGISTER_HOST' else 'Khách hàng'
             self.result_status.set(f'Đã tạo tài khoản {kind}. Email/SĐT đã được điền sẵn; nhập mật khẩu vừa tạo rồi bấm Đăng nhập.')
             self.result_label.configure(foreground=C['green'])
-            self.result_label.pack(anchor='w',after=self.form_shell,pady=(2,9))
+            self.show_status()
             return
         if action=='AUTH_UPDATE_PROFILE' and self.controller.session:
             name=self.controller.session.user.get('fullName','Thành viên')
             self.identity.set(name);self.avatar.configure(text=initials(name))
         if action in ('AUTH_LOGIN','AUTH_LOGOUT'):
-            pending_booking=self.pending_booking_id if action=='AUTH_LOGIN' else None
+            pending_booking=self.pending_booking_room if action=='AUTH_LOGIN' else None
             self.clear_results(); self.build_menu()
             session=self.controller.session
             if session:
                 if session.role=='CUSTOMER' and pending_booking:
-                    self.selected['homestayId']=pending_booking;self.navigate('BOOKING_CREATE')
+                    self.card_book(pending_booking)
                 else:
                     landing={'CUSTOMER':'HOMESTAY_SEARCH','HOST':'HOST_HOMESTAY_LIST','MANAGER':'MANAGER_LISTING_PENDING','RECEPTIONIST':'RECEPTION_PENDING_LIST','STAFF':'STAFF_TASK_LIST','POLICE':'POLICE_LIST','ADMIN':'ADMIN_USER_LIST'}
                     self.navigate(landing[session.role])
@@ -437,7 +461,9 @@ class ClientView(BaseView):
          'serviceId':[('Chỉnh sửa','HOST_SERVICE_UPDATE')],'taskId':[('Tiến độ','STAFF_TASK_UPDATE')]}.get(field,[])
         available={i[1] for i in self.nodes.values()}
         for text,target in actions:
-            if target in available: ttk.Button(self.quick,text=text,command=lambda a=target:self.navigate(a)).pack(side='left',padx=2)
+            if target in available:
+                callback=self.book_selected if target=='BOOKING_CREATE' else lambda a=target:self.navigate(a)
+                ttk.Button(self.quick,text=text,command=callback).pack(side='left',padx=2)
         if action=='HOMESTAY_SEARCH':self.bookable_toggle.pack(side='right',padx=8)
         else:self.bookable_toggle.pack_forget();self.bookable_only.set(False)
         if field=='homestayId': self.render_cards(rows); self.tabs.select(0)
@@ -454,7 +480,7 @@ class ClientView(BaseView):
             pending=sum(r.get('status') in ('PENDING','NEEDS_REVISION') for r in rows)
             if pending:
                 self.result_status.set(f'{pending} chỗ nghỉ đang chờ duyệt/chỉnh sửa. Quản lý được phân công duyệt xong thì Khách hàng mới tìm và đặt được. Nếu chưa gán Quản lý, mở Quản lý nhân sự → Gán nhân sự.')
-                self.result_label.pack(anchor='w',after=self.form_shell,pady=(2,9))
+                self.show_status()
 
     def render_cards(self,rows):
         self.gallery_rows=list(rows)
@@ -483,12 +509,14 @@ class ClientView(BaseView):
         order=self.sort_order.get()
         if order.startswith('Giá:'):
             rows.sort(key=lambda r:(price(r)<=0, price(r) if 'thấp đến cao' in order else -price(r)))
+        elif order=='Phòng đặt được trước':rows.sort(key=lambda r:(price(r)<=0,self.normalized(r.get('title',''))))
         else:rows.sort(key=lambda r:self.normalized(r.get('title','')))
         self.visible_gallery_rows=list(rows)
         for widget in self.cards.winfo_children():widget.destroy()
         for i in range(6):self.cards.columnconfigure(i,weight=1 if i<columns else 0,uniform='rooms' if i<columns else '')
         self.gallery_columns=columns
         self.tabs.tab(0,text=f'Chỗ nghỉ ({len(rows)})')
+        self.card_booking_buttons={}
         if not rows:
             empty=ttk.Frame(self.cards,padding=(30,35)); empty.grid(sticky='ew')
             moderation=self.list_action=='MANAGER_LISTING_PENDING' and not query
@@ -514,6 +542,12 @@ class ClientView(BaseView):
             district=str(row.get('district') or 'Đà Nẵng')
             badge=tk.Label(art,text=district,bg='white',fg=C['ink'],font=(self.ui_font,8,'bold'),padx=9,pady=4)
             badge.place(x=10,y=10)
+            customer=not self.controller.session or self.controller.session.role=='CUSTOMER'
+            if customer:
+                available=price(row)>0 and row.get('status')=='APPROVED'
+                button=ttk.Button(art,text='Đặt phòng' if available else 'Liên hệ báo giá',style='Primary.TButton' if available else 'TButton',
+                                  command=(lambda r=row:self.card_book(r)) if available else (lambda r=row:self.card_detail(r)))
+                button.place(relx=1,x=-9,y=9,anchor='ne');self.card_booking_buttons[row['id']]=button
             if row.get('_photo_count',0)>1:
                 tk.Label(art,text=str(row['_photo_count'])+' ảnh',bg=C['nav'],fg='white',font=(self.ui_font,8),padx=7,pady=3).place(relx=1,rely=1,x=-9,y=-9,anchor='se')
             title=str(row.get('title') or 'Chỗ nghỉ')
@@ -527,8 +561,6 @@ class ClientView(BaseView):
             price_bar=tk.Frame(card,bg='white');price_bar.pack(fill='x',pady=(0,2))
             tk.Label(price_bar,text=display('price_per_night',row.get('price_per_night')),bg='white',fg=C['green'],
                      font=(self.ui_font,15,'bold'),anchor='w').pack(side='left')
-            if has_price and row.get('status')=='APPROVED' and (not self.controller.session or self.controller.session.role=='CUSTOMER'):
-                ttk.Button(price_bar,text='Đặt phòng',style='Primary.TButton',command=lambda r=row:self.card_book(r)).pack(side='right')
             source='Nguồn chính thức:' in str(row.get('description',''))
             note='Giá tham khảo / đêm · Cần xác nhận' if source and has_price else '/ đêm' if has_price else 'Chưa có giá xác nhận · Chưa mở đặt trực tuyến'
             tk.Label(card,text=note,bg='white',fg=C['muted'],font=(self.ui_font,8),anchor='w',wraplength=image_width,justify='left').pack(fill='x',pady=(0,8))
@@ -580,8 +612,17 @@ class ClientView(BaseView):
         if 'price_per_night' in row and float(row.get('price_per_night') or 0)<=0:
             self.card_detail(row);return
         if not self.controller.session:
-            self.pending_booking_id=row['id'];self.go_to_login();return
-        self.selected['homestayId']=row['id']; self.navigate('BOOKING_CREATE')
+            self.pending_booking_id=row['id'];self.pending_booking_room=dict(row);self.go_to_login();return
+        if self.controller.session.role!='CUSTOMER':return
+        if self.booking_dialog and self.booking_dialog.winfo_exists():self.booking_dialog.lift();return
+        self.selected['homestayId']=row['id']
+        self.booking_dialog=BookingDialog(self,row);self.booking_dialog.load()
+
+    def book_selected(self):
+        hid=self.selected.get('homestayId')
+        row=next((r for r in self.gallery_rows if str(r.get('id'))==str(hid)),None)
+        if row:self.card_book(row)
+        else:self.navigate('HOMESTAY_SEARCH')
 
     def moderate_room(self,row,reject=False):
         if self.busy or not self.controller.session or self.controller.session.role!='MANAGER':return

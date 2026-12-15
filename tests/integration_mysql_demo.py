@@ -364,14 +364,25 @@ try:
             assert gui_hid not in {r['id'] for r in app.row_data.values()}
             gui_logout();gui_login('customer@homestay.vn')
             row=next(r for r in app.row_data.values() if r['id']==gui_hid)
-            app.render_detail(row)
-            next(w for w in app.detail_actions.winfo_children() if hasattr(w,'invoke') and w.cget('text')=='Đặt phòng này').invoke();idle()
-            assert app.current[1]=='BOOKING_CREATE' and app.values()['homestayId']==str(gui_hid)
+            gui_service=call(host,'HOST_SERVICE_CREATE',{'homestayId':gui_hid,'serviceName':'GUI laundry','price':50000,'unit':'lượt'})['serviceId']
+            app.card_booking_buttons[gui_hid].invoke();idle()
+            dialog=app.booking_dialog
+            assert dialog.loaded and dialog.room_id==gui_hid and 'homestayId' not in dialog.inputs
             for key,value in {'checkIn':str(date.today()+timedelta(days=15)),
-                              'checkOut':str(date.today()+timedelta(days=16)),'guestCount':'2'}.items():app.inputs[key].insert(0,value)
-            app.submit_request();idle();assert app.detail_data['bookingId']
+                              'checkOut':str(date.today()+timedelta(days=16)),'guestCount':'2'}.items():dialog.vars[key].set(value)
+            dialog.toggle_extras();dialog.service_vars[str(gui_service)].set(True);dialog.vars['promoCode'].set('DANANG10')
+            dialog.confirm.invoke();dialog.confirm.invoke();idle()
+            assert dialog.result['bookingId'] and dialog.result['totalAmount']==360000 and dialog.result['depositAmount']==108000
+            gui_bid=dialog.result['bookingId']
+            admin.commit();cur.execute('SELECT COUNT(*) FROM bookings WHERE homestay_id=%s',(gui_hid,));assert cur.fetchone()[0]==1
+            detail=call(customer,'BOOKING_DETAIL',{'bookingId':gui_bid})
+            assert detail['homestay_id']==gui_hid and len(detail['services'])==1
+            dialog.next_button.invoke();idle()
+            assert app.current[1]=='BOOKING_PAY_DEPOSIT' and app.values()['bookingId']==str(gui_bid)
+            app.inputs['method'].set('VIETQR');app.submit_request();idle()
+            assert call(customer,'BOOKING_DETAIL',{'bookingId':gui_bid})['booking_status']=='PENDING_APPROVAL'
             gui_logout()
-            print('DESKTOP_COVER_APPROVAL_BOOKING_PASS: Host creates with photo and assigns Manager -> Manager reviews and approves -> Customer books exact listing; Admin has no review menu')
+            print('DESKTOP_COVER_APPROVAL_BOOKING_PASS: Host photo -> assigned Manager approval -> Customer card/dialog, dates, services, voucher, one booking, correct deposit and payment; Admin has no review menu')
             print('DESKTOP_MYSQL_PASS: real login, scoped dashboard, CSV export and logout through GUI worker/TCP')
         finally:
             app.controller.disconnect();app.destroy();del app;gc.collect()

@@ -9,6 +9,7 @@ from common.ui_theme import COLORS as C
 class DatePicker(tk.Toplevel):
     def __init__(self, entry):
         super().__init__(entry.winfo_toplevel())
+        self.previous_grab=self.grab_current()
         self.entry = entry
         try: self.selected = date.fromisoformat(entry.get().strip())
         except ValueError: self.selected = date.today()
@@ -52,3 +53,11 @@ class DatePicker(tk.Toplevel):
         self.entry.delete(0,'end'); self.entry.insert(0,value.isoformat())
         self.entry.event_generate('<<DatePicked>>')
         self.destroy()
+
+    def destroy(self):
+        previous=self.previous_grab
+        super().destroy()
+        if previous:
+            try:
+                if previous.winfo_exists():previous.grab_set()
+            except tk.TclError:pass

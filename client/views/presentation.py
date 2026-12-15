@@ -6,7 +6,7 @@ NAV_TITLES = {
  'AUTH_UPDATE_PROFILE':'Hồ sơ cá nhân', 'AUTH_CHANGE_PASSWORD':'Đổi mật khẩu', 'AUTH_LOGOUT':'Đăng xuất',
  'HOMESTAY_SEARCH':'Khám phá chỗ nghỉ', 'HOMESTAY_DETAIL':'Thông tin chỗ nghỉ',
  'HOMESTAY_AVAILABILITY':'Lịch còn trống', 'HOMESTAY_PROMOTIONS':'Ưu đãi đang có',
- 'BOOKING_CREATE':'Đặt phòng mới', 'BOOKING_DECLARE_GUESTS':'Thông tin khách lưu trú',
+ 'BOOKING_CREATE':'Chọn phòng để đặt', 'BOOKING_DECLARE_GUESTS':'Thông tin khách lưu trú',
  'BOOKING_MY_LIST':'Chuyến đi của tôi', 'BOOKING_DETAIL':'Chi tiết đặt phòng', 'BOOKING_CANCEL':'Hủy đặt phòng',
  'BOOKING_PAY_DEPOSIT':'Thanh toán đặt cọc', 'BOOKING_PAY_REMAINING':'Thanh toán còn lại', 'BOOKING_DEBT':'Kiểm tra công nợ',
  'REVIEW_CREATE':'Viết đánh giá', 'REVIEW_UPDATE':'Chỉnh sửa đánh giá', 'REVIEW_MINE':'Đánh giá của tôi',

@@ -26,16 +26,19 @@ class GuidedTests(unittest.TestCase):
                 rows={'homestayId':[{'id':5,'title':'Phòng A'}],'serviceIds':[{'id':8,'service_name':'Giặt ủi','price':50000}],
                       'bookingId':[{'id':9,'title':'Phòng A'}],'promoCode':[]}
                 return {'success':True,'data':rows.get(data['field'],[])}
-            return {'success':True,'data':{'id':5,'title':'Phòng A','services':[{'serviceName':'Giặt ủi'}]}}
+            if action=='HOMESTAY_AVAILABILITY':return {'success':True,'data':{'unavailableRanges':[]}}
+            return {'success':True,'data':{'id':5,'title':'Phòng A','status':'APPROVED','price_per_night':500000,'max_guests':3,
+                                         'services':[{'id':8,'serviceName':'Giặt ủi','price':50000}]}}
         self.app.controller.request=request
         self.app.build_menu(); self.app.navigate('HOMESTAY_SEARCH')
 
     def test_card_booking_prefills_id_and_multi_service_selection(self):
         self.customer(); self.app.card_book({'id':5})
-        self.assertIsInstance(self.app.inputs['homestayId'],ttk.Combobox)
-        self.assertEqual(self.app.values()['homestayId'],'5')
-        self.app.inputs['serviceIds'].selection_set(0)
-        self.assertEqual(self.app.values()['serviceIds'],'8')
+        dialog=self.app.booking_dialog
+        self.assertEqual(dialog.payload()['homestayId'],5)
+        self.assertNotIn('homestayId',dialog.inputs)
+        dialog.service_vars['8'].set(True)
+        self.assertEqual(dialog.payload()['serviceIds'],['8'])
 
     def test_list_survives_details_and_failure_and_navigation(self):
         self.customer(); count=len(self.app.table.get_children())

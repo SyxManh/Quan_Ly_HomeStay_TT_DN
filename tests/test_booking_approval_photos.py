@@ -59,6 +59,8 @@ class BookingApprovalGuiTests(unittest.TestCase):
         self.room={'id':42,'title':'Chỗ nghỉ thử','price_per_night':450000,'status':'APPROVED','max_guests':3}
         self.app.controller.client=Mock()
         def request(action,data):
+            if action=='HOMESTAY_DETAIL':return {'success':True,'data':self.room}
+            if action=='HOMESTAY_AVAILABILITY':return {'success':True,'data':{'unavailableRanges':[]}}
             return {'success':True,'data':[self.room] if action=='UI_OPTIONS' and data['field']=='homestayId' else []}
         self.app.controller.request=Mock(side_effect=request)
 
@@ -73,8 +75,9 @@ class BookingApprovalGuiTests(unittest.TestCase):
         self.role('CUSTOMER');self.app.render_detail(self.room)
         buttons=[w for w in self.app.detail_actions.winfo_children() if hasattr(w,'invoke')]
         next(w for w in buttons if w.cget('text')=='Đặt phòng này').invoke()
-        self.assertEqual(self.app.current[1],'BOOKING_CREATE')
-        self.assertEqual(self.app.values()['homestayId'],'42')
+        self.assertEqual(self.app.booking_dialog.room_id,42)
+        self.assertTrue(self.app.booking_dialog.loaded)
+        self.assertNotIn('homestayId',self.app.booking_dialog.inputs)
         self.assertNotIn('BOOKING_CREATE',[c.args[0] for c in self.app.controller.request.call_args_list])
 
     def test_guest_returns_to_selected_booking_after_login(self):
@@ -82,8 +85,11 @@ class BookingApprovalGuiTests(unittest.TestCase):
         self.assertEqual(self.app.current[1],'AUTH_LOGIN')
         self.app.controller.session=Session('demo',{'role':'CUSTOMER','fullName':'Demo'})
         self.app.receive('AUTH_LOGIN',{'success':True,'data':{}})
-        self.assertEqual(self.app.current[1],'BOOKING_CREATE')
-        self.assertEqual(self.app.values()['homestayId'],'42')
+        self.assertEqual(self.app.booking_dialog.room_id,42)
+        self.assertTrue(self.app.booking_dialog.loaded)
+        self.app.booking_dialog.close()
+        self.assertIsNone(self.app.booking_dialog)
+        self.assertIn('HOMESTAY_SEARCH',[c.args[0] for c in self.app.controller.request.call_args_list])
 
     def test_bookable_filter_excludes_unknown_prices_and_pending_listings(self):
         self.role('CUSTOMER')

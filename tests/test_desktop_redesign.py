@@ -40,6 +40,9 @@ class DesktopRedesignTests(unittest.TestCase):
             for item in items:
                 with self.subTest(role=role, action=item[1]):
                     self.app.navigate(item[1])
+                    if item[1]=='BOOKING_CREATE':
+                        self.assertEqual(self.app.current[1],'HOMESTAY_SEARCH')
+                        continue  # Booking now starts on a selected card, tested in the dialog suite.
                     self.assertEqual(set(self.app.inputs), {f[0] for f in item[2]})
                     for key, original, _, _ in item[2]:
                         opts = choices(item[1], key, original)
@@ -80,33 +83,34 @@ class DesktopRedesignTests(unittest.TestCase):
 
     def test_calendar_rolls_across_year_and_writes_valid_iso_date(self):
         self.role('CUSTOMER')
-        self.app.navigate('BOOKING_CREATE')
-        entry = self.app.inputs['checkIn']
+        self.app.navigate('HOMESTAY_SEARCH')
+        from client.views.booking_dialog import BookingDialog
+        dialog=BookingDialog(self.app,{'id':5,'max_guests':3,'price_per_night':300000})
+        self.app.booking_dialog=dialog
+        dialog.set_enabled(True)
+        entry = dialog.inputs['checkIn'];entry.delete(0,'end')
         entry.insert(0, '2026-12-31')
         picker = DatePicker(entry)
         picker.change(1)
         self.assertEqual((picker.year, picker.month), (2027, 1))
         picker.choose(date(2027, 1, 3))
-        self.app.inputs['checkOut'].insert(0, '2027-01-05')
-        self.app.maps['homestayId'] = {'Phòng demo': '5'}
-        self.app.inputs['homestayId'].set('Phòng demo')
-        self.app.inputs['guestCount'].insert(0, '2')
-        payload = parse_fields(self.app.current[2], self.app.values())
+        self.assertIs(self.app.grab_current(),dialog)
+        dialog.vars['checkOut'].set('2027-01-05');dialog.vars['guestCount'].set('2')
+        payload = dialog.payload()
         self.assertEqual(payload['checkIn'], '2027-01-03')
         self.assertEqual(payload['checkOut'], '2027-01-05')
-        self.assertEqual(payload['homestayId'], '5')
+        self.assertEqual(payload['homestayId'], 5)
 
     def test_busy_request_locks_fields_and_restores_dropdowns(self):
         self.role('CUSTOMER')
-        self.app.navigate('BOOKING_CREATE')
+        self.app.navigate('BOOKING_PAY_DEPOSIT')
         self.app.busy = True
         self.app.toggle()
         self.assertTrue(all(str(w.cget('state')) == 'disabled' for w in self.app.inputs.values()))
         self.app.busy = False
         self.app.toggle()
-        self.assertEqual(str(self.app.inputs['homestayId'].cget('state')), 'readonly')
-        self.assertEqual(str(self.app.inputs['checkIn'].cget('state')), 'normal')
-        self.assertEqual(str(self.app.inputs['serviceIds'].cget('state')), 'normal')
+        self.assertEqual(str(self.app.inputs['bookingId'].cget('state')), 'readonly')
+        self.assertEqual(str(self.app.inputs['method'].cget('state')), 'readonly')
 
     def test_quick_search_sort_and_card_button_keep_correct_room(self):
         rooms = [
@@ -139,15 +143,15 @@ class DesktopRedesignTests(unittest.TestCase):
     def test_failed_action_does_not_discard_results_or_drafts(self):
         self.role('CUSTOMER')
         self.app.receive('HOMESTAY_SEARCH', {'success': True, 'data': [{'id': 1, 'title': 'Demo'}]})
-        self.app.navigate('BOOKING_CREATE')
-        self.app.inputs['checkIn'].insert(0, '2027-01-03')
-        self.app.receive('BOOKING_CREATE', {'success': False, 'message': 'Ngày đã có khách đặt'})
+        self.app.navigate('HOMESTAY_SEARCH')
+        self.app.inputs['district'].insert(0, 'Hải Châu')
+        self.app.receive('HOMESTAY_SEARCH', {'success': False, 'message': 'Không tải được phòng'})
         self.assertEqual(len(self.app.table.get_children()), 1)
-        self.assertEqual(self.app.values()['checkIn'], '2027-01-03')
-        self.assertEqual(self.app.result_status.get(), 'Ngày đã có khách đặt')
+        self.assertEqual(self.app.values()['district'], 'Hải Châu')
+        self.assertEqual(self.app.result_status.get(), 'Không tải được phòng')
         self.app.navigate('BOOKING_MY_LIST')
-        self.app.navigate('BOOKING_CREATE')
-        self.assertEqual(self.app.values()['checkIn'], '2027-01-03')
+        self.app.navigate('HOMESTAY_SEARCH')
+        self.assertEqual(self.app.values()['district'], 'Hải Châu')
 
     def test_cancellation_confirmation_still_required(self):
         self.role('CUSTOMER')
