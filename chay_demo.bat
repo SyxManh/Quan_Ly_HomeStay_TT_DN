@@ -7,7 +7,7 @@ if not exist ".venv\Scripts\python.exe" (
     if errorlevel 1 python -m venv .venv
 )
 if not exist ".venv\Scripts\python.exe" goto failed
-".venv\Scripts\python.exe" -c "import mysql.connector, dotenv" >nul 2>&1
+".venv\Scripts\python.exe" -c "import mysql.connector, dotenv; from PIL import Image" >nul 2>&1
 if errorlevel 1 (
     echo Dang cai thu vien. Lan dau can ket noi Internet...
     ".venv\Scripts\python.exe" -m pip install -r requirements.txt --disable-pip-version-check

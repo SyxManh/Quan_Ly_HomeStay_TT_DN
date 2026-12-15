@@ -4,6 +4,7 @@ import threading
 import logging
 import tkinter as tk
 from tkinter import ttk, messagebox
+from common.ui_theme import COLORS as C, apply_theme, RoundedPanel
 
 class QueueLog(logging.Handler):
     def __init__(self, events):
@@ -13,42 +14,64 @@ class QueueLog(logging.Handler):
 
 class ServerView(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('F5 Homestay • Server'); self.geometry('980x650'); self.minsize(760,480)
-        self.configure(bg='#f3f6f9')
+        super().__init__()
+        self.title('F5 Stay • Máy chủ')
+        self.geometry(f'{min(1180,self.winfo_screenwidth()-70)}x{min(800,self.winfo_screenheight()-80)}'); self.minsize(900,650)
+        self.configure(bg=C['bg'])
         self.events=queue.Queue(); self.server=None; self.busy=False; self.peers=set(); self.requests=0; self.closing=False
         self.protocol('WM_DELETE_WINDOW',self.close_app)
-        style=ttk.Style(self); style.theme_use('clam')
-        style.configure('TFrame',background='#f3f6f9')
-        style.configure('TLabel',background='#f3f6f9',foreground='#243746',font=('Segoe UI',10))
-        style.configure('TButton',padding=(11,7),font=('Segoe UI',10))
-        style.configure('Primary.TButton',background='#176b5b',foreground='white',padding=(13,8),font=('Segoe UI',10,'bold'))
-        style.map('Primary.TButton',background=[('active','#125747'),('disabled','#aebdb9')],foreground=[('disabled','#eef3f2')])
-        style.configure('Danger.TButton',foreground='#9d3e37')
-        style.configure('TEntry',padding=6)
-        style.configure('Treeview',rowheight=30,font=('Segoe UI',10),background='white',fieldbackground='white',foreground='#243746')
-        style.configure('Treeview.Heading',background='#e5edf2',foreground='#29465a',font=('Segoe UI',9,'bold'),padding=7)
-        head=tk.Frame(self,bg='#12304b'); head.pack(fill='x')
-        tk.Label(head,text='F5  |  SERVER HOMESTAY',font=('Segoe UI',23,'bold'),fg='white',bg='#12304b').pack(anchor='w',padx=24,pady=(14,0))
-        tk.Label(head,text='TRUNG TÂM ĐIỀU KHIỂN  •  TCP SOCKET / MYSQL',fg='#b5d8ed',bg='#12304b').pack(anchor='w',padx=25,pady=(3,14))
-        bar=ttk.Frame(self,padding=12); bar.pack(fill='x')
-        ttk.Label(bar,text='Địa chỉ lắng nghe').pack(side='left'); self.host=ttk.Entry(bar,width=17); self.host.insert(0,os.getenv('SERVER_HOST','127.0.0.1')); self.host.pack(side='left',padx=6)
-        ttk.Label(bar,text='Port').pack(side='left'); self.port=ttk.Entry(bar,width=7); self.port.insert(0,os.getenv('SERVER_PORT','6000')); self.port.pack(side='left',padx=6)
-        self.start=ttk.Button(bar,text='Khởi động Server',command=self.start_server,style='Primary.TButton'); self.start.pack(side='left',padx=6)
-        self.stop=ttk.Button(bar,text='Dừng Server',command=self.stop_server,state='disabled',style='Danger.TButton'); self.stop.pack(side='left')
-        self.db=ttk.Button(bar,text='Kiểm tra MySQL',command=self.check_db); self.db.pack(side='right')
-        cards=ttk.Frame(self,padding=(12,0)); cards.pack(fill='x')
-        self.state=tk.StringVar(value='Đã dừng'); self.dbstate=tk.StringVar(value='Chưa kiểm tra'); self.count=tk.StringVar(value='0'); self.total=tk.StringVar(value='0')
-        for i,(label,var) in enumerate([('TRẠNG THÁI SERVER',self.state),('KẾT NỐI MYSQL',self.dbstate),('CLIENT ĐANG KẾT NỐI',self.count),('YÊU CẦU ĐÃ XỬ LÝ',self.total)]):
-            frame=tk.Frame(cards,bg='#e8f0f7',padx=14,pady=12); frame.grid(row=0,column=i,sticky='nsew',padx=4); cards.columnconfigure(i,weight=1)
-            tk.Label(frame,text=label,font=('Segoe UI',9,'bold'),bg='#e8f0f7',fg='#49677c').pack(anchor='w'); tk.Label(frame,textvariable=var,font=('Segoe UI',18,'bold'),bg='#e8f0f7',fg='#12304b').pack(anchor='w')
-        self.endpoint=tk.StringVar(value='TCP socket: chưa khởi động')
-        ttk.Label(self,textvariable=self.endpoint,wraplength=920,padding=12).pack(fill='x')
-        pane=ttk.Panedwindow(self,orient='horizontal'); pane.pack(fill='both',expand=True,padx=12,pady=12)
-        left=ttk.Frame(pane,padding=6); pane.add(left,weight=1); ttk.Label(left,text='CLIENT ĐANG HOẠT ĐỘNG',font=('Segoe UI',11,'bold')).pack(anchor='w',pady=5); self.clients=tk.Listbox(left,font=('Segoe UI',10),bg='white',fg='#29465a',selectbackground='#d6ebe4',selectforeground='#12304b',borderwidth=0,highlightthickness=1,highlightbackground='#d6e0e7'); self.clients.pack(fill='both',expand=True)
-        self.refresh_clients()
-        right=ttk.Frame(pane,padding=6); pane.add(right,weight=3); ttk.Label(right,text='NHẬT KÝ SERVER',font=('Segoe UI',11,'bold')).pack(anchor='w',pady=5); ttk.Button(right,text='Xóa nhật ký hiển thị',command=self.clear_log).pack(anchor='e'); box=ttk.Frame(right); box.pack(fill='both',expand=True); self.log=tk.Text(box,bg='#14283a',fg='#e0edf5',font=('Consolas',10),wrap='word',state='disabled'); self.log.pack(side='left',fill='both',expand=True); sb=ttk.Scrollbar(box,command=self.log.yview); sb.pack(side='right',fill='y'); self.log.configure(yscrollcommand=sb.set)
-        ttk.Label(self,text='TCP/JSON Lines • Nhật ký: nhận → xử lý → trả kết quả; không ghi mật khẩu, token hoặc CCCD',padding=10).pack(fill='x')
-        self.handler=QueueLog(self.events); self.handler.setFormatter(logging.Formatter('%(asctime)s | %(levelname)s | %(message)s')); logging.getLogger().addHandler(self.handler); logging.getLogger().setLevel(logging.INFO)
+        apply_theme(self); f=self.ui_font
+        self.state=tk.StringVar(value='Đã dừng'); self.dbstate=tk.StringVar(value='Chưa kiểm tra')
+        self.count=tk.StringVar(value='0'); self.total=tk.StringVar(value='0')
+        header=tk.Frame(self,bg='white',padx=28,pady=20);header.pack(fill='x')
+        tk.Label(header,text='F5 STAY',bg=C['nav'],fg='#e1efb6',font=(f,14,'bold'),padx=14,pady=10).pack(side='left',padx=(0,18))
+        titles=tk.Frame(header,bg='white');titles.pack(side='left')
+        tk.Label(titles,text='Trung tâm vận hành',font=(f,23,'bold'),bg='white',fg=C['ink']).pack(anchor='w')
+        tk.Label(titles,text='Theo dõi kết nối, dữ liệu và hoạt động của hệ thống lưu trú.',bg='white',fg=C['muted'],font=(f,10)).pack(anchor='w',pady=(4,0))
+        tk.Label(header,text='MÁY CHỦ',bg=C['soft'],fg=C['green'],font=(f,9,'bold'),padx=12,pady=6).pack(side='right')
+        content=ttk.Frame(self,padding=(26,20,26,0));content.pack(fill='both',expand=True)
+        metrics=ttk.Frame(content);metrics.pack(fill='x',pady=(0,16))
+        for i,(caption,var,note) in enumerate([
+            ('TRẠNG THÁI',self.state,'Dịch vụ TCP của ứng dụng'),
+            ('CƠ SỞ DỮ LIỆU',self.dbstate,'Kết nối MySQL'),
+            ('CLIENT TRỰC TUYẾN',self.count,'Phiên đang kết nối'),
+            ('YÊU CẦU ĐÃ XỬ LÝ',self.total,'Trong lần khởi động này')]):
+            surface=RoundedPanel(metrics,padding=16,width=240);surface.grid(row=0,column=i,sticky='nsew',padx=(0,10) if i<3 else 0)
+            metrics.columnconfigure(i,weight=1,uniform='metrics')
+            card=surface.body
+            tk.Label(card,text=caption,font=(f,8,'bold'),bg='white',fg=C['muted'],anchor='w').pack(fill='x')
+            tk.Label(card,textvariable=var,font=(f,18,'bold'),bg='white',fg=C['green'],anchor='w').pack(fill='x',pady=(7,5))
+            tk.Label(card,text=note,font=(f,8),bg='white',fg=C['muted'],anchor='w').pack(fill='x')
+        connection=tk.Frame(content,bg='white',highlightthickness=1,highlightbackground=C['line'],padx=16,pady=13)
+        connection.pack(fill='x')
+        ttk.Label(connection,text='Địa chỉ',style='SurfaceMuted.TLabel').pack(side='left')
+        self.host=ttk.Entry(connection,width=16);self.host.insert(0,os.getenv('SERVER_HOST','127.0.0.1'));self.host.pack(side='left',padx=(8,15))
+        ttk.Label(connection,text='Cổng',style='SurfaceMuted.TLabel').pack(side='left')
+        self.port=ttk.Entry(connection,width=7);self.port.insert(0,os.getenv('SERVER_PORT','6000'));self.port.pack(side='left',padx=8)
+        self.start=ttk.Button(connection,text='Khởi động máy chủ',command=self.start_server,style='Primary.TButton');self.start.pack(side='left',padx=(8,7))
+        self.stop=ttk.Button(connection,text='Dừng máy chủ',command=self.stop_server,state='disabled',style='Danger.TButton');self.stop.pack(side='left')
+        self.db=ttk.Button(connection,text='Kiểm tra MySQL',command=self.check_db);self.db.pack(side='right')
+        self.endpoint=tk.StringVar(value='Máy chủ chưa khởi động. Client sẽ kết nối theo địa chỉ và cổng được thiết lập ở trên.')
+        ttk.Label(content,textvariable=self.endpoint,style='Muted.TLabel',wraplength=1050).pack(fill='x',pady=(10,14))
+        pane=ttk.Panedwindow(content,orient='horizontal');pane.pack(fill='both',expand=True)
+        left=ttk.Frame(pane,style='Surface.TFrame',padding=16);pane.add(left,weight=1)
+        ttk.Label(left,text='Thiết bị đang kết nối',style='Surface.TLabel',font=(f,12,'bold')).pack(anchor='w',pady=(0,4))
+        ttk.Label(left,text='Các phiên làm việc với máy chủ',style='SurfaceMuted.TLabel',font=(f,8)).pack(anchor='w',pady=(0,15))
+        self.clients=tk.Listbox(left,font=(f,10),bg='white',fg=C['text'],selectbackground=C['soft'],
+            selectforeground=C['ink'],relief='flat',highlightthickness=0,width=25)
+        self.clients.pack(fill='both',expand=True);self.refresh_clients()
+        right=ttk.Frame(pane,style='Surface.TFrame',padding=16);pane.add(right,weight=3)
+        toolbar=ttk.Frame(right,style='Surface.TFrame');toolbar.pack(fill='x',pady=(0,10))
+        ttk.Label(toolbar,text='Nhật ký hoạt động',style='Surface.TLabel',font=(f,12,'bold')).pack(side='left')
+        ttk.Button(toolbar,text='Xóa hiển thị',command=self.clear_log,style='Quiet.TButton').pack(side='right')
+        box=ttk.Frame(right,style='Surface.TFrame');box.pack(fill='both',expand=True)
+        self.log=tk.Text(box,bg='#183b32',fg='#d3e8d6',font=('Consolas',10),wrap='word',state='disabled',
+            relief='flat',padx=14,pady=12,spacing3=4,highlightthickness=0)
+        self.log.pack(side='left',fill='both',expand=True)
+        sb=ttk.Scrollbar(box,command=self.log.yview);sb.pack(side='right',fill='y');self.log.configure(yscrollcommand=sb.set)
+        ttk.Label(self,text='F5 Stay  ·  TCP / JSON Lines  ·  Nhật ký không ghi mật khẩu, token hoặc CCCD',style='Muted.TLabel',padding=(28,12),font=(f,9)).pack(fill='x')
+        self.handler=QueueLog(self.events);self.handler.setFormatter(logging.Formatter('%(asctime)s | %(levelname)s | %(message)s'))
+        logging.getLogger().addHandler(self.handler);logging.getLogger().setLevel(logging.INFO)
         self.after(80,self.poll)
 
     def update_buttons(self):

@@ -1,6 +1,59 @@
 import json
 import re
 
+NAV_TITLES = {
+ 'AUTH_LOGIN':'Đăng nhập', 'AUTH_REGISTER':'Tạo tài khoản khách', 'AUTH_REGISTER_HOST':'Đăng ký chủ nhà',
+ 'AUTH_UPDATE_PROFILE':'Hồ sơ cá nhân', 'AUTH_CHANGE_PASSWORD':'Đổi mật khẩu', 'AUTH_LOGOUT':'Đăng xuất',
+ 'HOMESTAY_SEARCH':'Khám phá chỗ nghỉ', 'HOMESTAY_DETAIL':'Thông tin chỗ nghỉ',
+ 'HOMESTAY_AVAILABILITY':'Lịch còn trống', 'HOMESTAY_PROMOTIONS':'Ưu đãi đang có',
+ 'BOOKING_CREATE':'Đặt phòng mới', 'BOOKING_DECLARE_GUESTS':'Thông tin khách lưu trú',
+ 'BOOKING_MY_LIST':'Chuyến đi của tôi', 'BOOKING_DETAIL':'Chi tiết đặt phòng', 'BOOKING_CANCEL':'Hủy đặt phòng',
+ 'BOOKING_PAY_DEPOSIT':'Thanh toán đặt cọc', 'BOOKING_PAY_REMAINING':'Thanh toán còn lại', 'BOOKING_DEBT':'Kiểm tra công nợ',
+ 'REVIEW_CREATE':'Viết đánh giá', 'REVIEW_UPDATE':'Chỉnh sửa đánh giá', 'REVIEW_MINE':'Đánh giá của tôi',
+ 'HOST_HOMESTAY_CREATE':'Thêm chỗ nghỉ', 'HOST_HOMESTAY_UPDATE':'Chỉnh sửa chỗ nghỉ',
+ 'HOST_HOMESTAY_LIST':'Chỗ nghỉ của tôi', 'HOST_CALENDAR_VIEW':'Lịch đặt phòng', 'HOST_CALENDAR_ADJUST':'Đóng / mở lịch',
+ 'HOST_BOOKING_LIST':'Danh sách đặt phòng', 'HOST_BOOKING_GUESTS':'Danh sách khách', 'HOST_REVENUE':'Doanh thu',
+ 'HOST_SERVICE_CREATE':'Thêm dịch vụ', 'HOST_SERVICE_LIST':'Dịch vụ tại chỗ nghỉ', 'HOST_SERVICE_UPDATE':'Chỉnh sửa dịch vụ',
+ 'HOST_STAFF_ASSIGN':'Phân công nhân sự', 'HOST_STAFF_LIST':'Nhân sự phụ trách', 'HOST_PHOTO_UPLOAD':'Cập nhật ảnh bìa',
+ 'HOST_REPORT_LIST':'Báo cáo nhận được',
+ 'MANAGER_LISTING_PENDING':'Bài đăng chờ duyệt', 'MANAGER_LISTING_APPROVE':'Duyệt bài đăng',
+ 'MANAGER_LISTING_REJECT':'Yêu cầu chỉnh sửa', 'MANAGER_TODAY_GUESTS':'Khách đến / đi hôm nay',
+ 'MANAGER_TASK_ASSIGN':'Giao việc cho nhân viên', 'MANAGER_TASK_LIST':'Danh sách công việc',
+ 'MANAGER_ROOM_CHECK':'Kiểm tra phòng', 'MANAGER_INCIDENT_RECORD':'Ghi nhận sự cố', 'MANAGER_INCIDENT_LIST':'Danh sách sự cố',
+ 'MANAGER_INCIDENT_RESOLVE':'Xử lý sự cố', 'MANAGER_REPORT_SEND':'Gửi báo cáo chủ nhà',
+ 'MANAGER_PROMO_LIST':'Danh sách ưu đãi', 'MANAGER_PROMO_CREATE':'Tạo mã ưu đãi', 'MANAGER_PROMO_UPDATE':'Cập nhật mã ưu đãi',
+ 'MANAGER_STATS':'Tổng quan hoạt động', 'MANAGER_FINANCE_VIEW':'Giao dịch thanh toán',
+ 'MANAGER_FINANCE_RECONCILE':'Đối soát giao dịch', 'MANAGER_COMMISSION':'Hoa hồng và chi trả',
+ 'RECEPTION_PENDING_LIST':'Đơn chờ xác nhận', 'RECEPTION_BOOKING_APPROVE':'Duyệt đặt phòng', 'RECEPTION_BOOKING_REJECT':'Từ chối đặt phòng',
+ 'RECEPTION_CHECKIN':'Nhận phòng', 'RECEPTION_COLLECT_REMAINING':'Thu tiền tại quầy', 'RECEPTION_STAYING_LIST':'Khách đang lưu trú',
+ 'RECEPTION_DECLARE_RESIDENCE':'Khai báo tạm trú', 'RECEPTION_DECLARE_ABSENCE':'Khai báo tạm vắng',
+ 'RECEPTION_DECLARATION_LIST':'Hồ sơ lưu trú', 'RECEPTION_DECLARATION_SUPPLEMENT':'Bổ sung hồ sơ', 'RECEPTION_CHECKOUT':'Trả phòng',
+ 'STAFF_TASK_LIST':'Công việc của tôi', 'STAFF_TASK_DETAIL':'Chi tiết công việc', 'STAFF_TASK_UPDATE':'Cập nhật tiến độ',
+ 'STAFF_INCIDENT_REPORT':'Báo cáo hư hỏng', 'SERVICE_REQUEST_CREATE':'Yêu cầu dịch vụ',
+ 'SERVICE_REQUEST_LIST':'Các yêu cầu dịch vụ', 'SERVICE_REQUEST_UPDATE':'Xử lý yêu cầu dịch vụ',
+ 'POLICE_LIST':'Hồ sơ trong khu vực', 'POLICE_DETAIL':'Chi tiết hồ sơ', 'POLICE_RECEIVE':'Tiếp nhận hồ sơ',
+ 'POLICE_REQUEST_MORE':'Yêu cầu bổ sung', 'POLICE_LOOKUP_CCCD':'Tra cứu khách lưu trú', 'POLICE_STATS':'Thống kê lưu trú',
+ 'ADMIN_USER_LIST':'Quản lý tài khoản', 'ADMIN_USER_CREATE':'Tạo tài khoản quản lý', 'ADMIN_USER_LOCK':'Khóa tài khoản',
+ 'ADMIN_USER_UNLOCK':'Mở khóa tài khoản', 'ADMIN_USER_SET_ROLE':'Thay đổi vai trò',
+ 'ADMIN_SCOPE_ASSIGN':'Phân công khu vực', 'ADMIN_SCOPE_LIST':'Phạm vi phụ trách', 'ADMIN_VIEW_STATS':'Tổng quan hệ thống',
+ 'ADMIN_VIEW_PROMOTIONS':'Chương trình ưu đãi', 'ADMIN_VIEW_FINANCE':'Tài chính hệ thống', 'ADMIN_VIEW_COMMISSION':'Hoa hồng toàn hệ thống',
+}
+
+
+def nav_title(action, fallback=''):
+    return NAV_TITLES.get(action, fallback or action)
+
+
+def choice_title(key, value):
+    from client.controllers.app_controller import ROLE_NAMES
+    if key=='role': return ROLE_NAMES.get(value,value)
+    fixed={'true':'Có','false':'Không','CASH':'Tiền mặt','TRANSFER':'Chuyển khoản',
+           'ONLINE':'Thanh toán trực tuyến','AT_COUNTER':'Thanh toán tại quầy',
+           'ASSIGN':'Phân công','REMOVE':'Gỡ phân công','CLOSE':'Tạm ngưng','OPEN':'Mở nhận khách',
+           'TAM_TRU':'Tạm trú','TAM_VANG':'Tạm vắng','CLEANING':'Dọn phòng','SERVICE':'Dịch vụ',
+           'COMPLAINT':'Phản ánh','ROOM_CHANGE':'Đổi phòng','DAMAGE':'Hư hỏng'}
+    return fixed.get(value,STATES.get(value,value))
+
 LABELS = {
  'id':'Mã','title':'Tên Homestay','homestay':'Homestay','address':'Địa chỉ','district':'Khu vực',
  'price_per_night':'Giá mỗi đêm','price':'Giá','max_guests':'Sức chứa','description':'Mô tả',

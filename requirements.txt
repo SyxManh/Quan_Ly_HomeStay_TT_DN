@@ -1,6 +1,7 @@
 # TCP desktop application
 mysql-connector-python>=9.0.0
 python-dotenv>=1.0.1
+Pillow>=10.4.0
 
 # Existing preview on main (not the TCP application)
 Flask>=3.0,<4

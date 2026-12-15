@@ -2,51 +2,93 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import math
+import base64
+import io
+import json
+from common.ui_theme import COLORS as C, RoundedPanel
+from client.views.date_picker import DatePicker
 from client.views.gui_view import ClientView as BaseView
-from client.views.presentation import label,display,choices,is_reference,entity_field,option_label,detail_text
+from client.views.presentation import label,display,choices,is_reference,entity_field,option_label,detail_text,nav_title,choice_title
 from client.controllers.gui_controller import parse_fields
 
 
 class ClientView(BaseView):
     def __init__(self):
-        self.maps={}; self.selected={}; self.history={}; self.drafts={}; self.row_data={}; self.list_action=None; self.ready=False
+        self.maps={}; self.selected={}; self.history={}; self.drafts={}; self.row_data={}
+        self.list_action=None; self.ready=False; self.field_groups=[]; self._form_columns=None
+        self.gallery_rows=[]; self.gallery_columns=0; self._gallery_job=None; self.photo_cache={}; self.search_advanced=False
         super().__init__()
-        self.canvas.master.pack_configure(fill='x',expand=False)
-        self.title('F5 Stay • Khám phá & lưu trú')
-        self.geometry(f'{min(1280,self.winfo_screenwidth()-50)}x{min(820,self.winfo_screenheight()-80)}'); self.minsize(1000,680)
-        for frame in self.winfo_children():
-            for widget in frame.winfo_children():
-                if isinstance(widget,tk.Label) and widget.cget('text')=='CLIENT DESKTOP  /  TCP SOCKET  /  MYSQL':
-                    widget.configure(text='Khám phá chỗ nghỉ · Chọn dịch vụ · Quản lý chuyến đi')
-        self.tabs.tab(0,text='Danh sách'); self.tabs.tab(1,text='Thông tin chi tiết')
-        self.output.configure(font=('Segoe UI',11),padx=18,pady=14,bg='white',relief='flat')
-        self.historybar=ttk.Frame(self.tabs.master)
-        self.historybar.pack(fill='x',before=self.tabs,pady=5)
-        ttk.Label(self.historybar,text='Danh sách đã xem:').pack(side='left')
-        self.history_picker=ttk.Combobox(self.historybar,state='readonly',width=45); self.history_picker.pack(side='left',padx=8)
-        self.history_picker.bind('<<ComboboxSelected>>',self.restore_history)
-        self.reload=ttk.Button(self.historybar,text='Tải lại lựa chọn',command=self.load_choices); self.reload.pack(side='right')
-        self.quick=ttk.Frame(self.tabs.master); self.quick.pack(fill='x',before=self.tabs,pady=4)
-        self.gallerytab=ttk.Frame(self.tabs); self.tabs.insert(0,self.gallerytab,text='Khám phá Homestay')
-        self.gallery=tk.Canvas(self.gallerytab,bg='#edf3ee',highlightthickness=0); self.gallery.pack(side='left',fill='both',expand=True)
-        scroll=ttk.Scrollbar(self.gallerytab,command=self.gallery.yview); scroll.pack(side='right',fill='y'); self.gallery.configure(yscrollcommand=scroll.set)
-        self.cards=ttk.Frame(self.gallery); win=self.gallery.create_window((0,0),window=self.cards,anchor='nw')
+        self.filter_toggle=ttk.Button(self.submit.master,text='Lọc theo giá',style='Quiet.TButton',command=self.toggle_price_filters)
+        self.historybar=ttk.Frame(self.results)
+        self.historybar.pack(fill='x',before=self.tabs,pady=(0,7))
+        ttk.Label(self.historybar,text='Đã xem',style='Muted.TLabel',font=(self.ui_font,9)).pack(side='left',padx=(0,9))
+        self.history_picker=ttk.Combobox(self.historybar,state='readonly',width=32)
+        self.history_picker.pack(side='left'); self.history_picker.bind('<<ComboboxSelected>>',self.restore_history)
+        self.reload=ttk.Button(self.historybar,text='↻  Tải lại',command=self.reload_current,style='Quiet.TButton')
+        self.reload.pack(side='right')
+        self.quick=ttk.Frame(self.results); self.quick.pack(fill='x',before=self.tabs,pady=(0,6))
+        self.gallerytab=ttk.Frame(self.tabs); self.tabs.insert(0,self.gallerytab,text='Chỗ nghỉ')
+        self.gallery_toolbar=ttk.Frame(self.gallerytab,padding=(0,12,0,8)); self.gallery_toolbar.pack(fill='x')
+        self.gallery_search=tk.StringVar()
+        ttk.Label(self.gallery_toolbar,text='Tìm nhanh',style='Muted.TLabel').pack(side='left',padx=(0,8))
+        self.gallery_find=ttk.Entry(self.gallery_toolbar,textvariable=self.gallery_search,width=28)
+        self.gallery_find.pack(side='left',fill='x',expand=True,padx=(0,15))
+        self.gallery_search.trace_add('write',lambda *_:self.refresh_gallery())
+        self.sort_order=tk.StringVar(value='Tên chỗ nghỉ A → Z')
+        ttk.Label(self.gallery_toolbar,text='Sắp xếp',style='Muted.TLabel').pack(side='left',padx=(0,7))
+        self.sort_picker=ttk.Combobox(self.gallery_toolbar,textvariable=self.sort_order,state='readonly',width=23,
+            values=['Tên chỗ nghỉ A → Z','Giá: thấp đến cao','Giá: cao đến thấp'])
+        self.sort_picker.pack(side='left'); self.sort_picker.bind('<<ComboboxSelected>>',lambda _:self.refresh_gallery())
+        ttk.Button(self.gallery_toolbar,text='Đã xem',command=self.toggle_history,style='Quiet.TButton').pack(side='right',padx=(10,0))
+        gallerywrap=ttk.Frame(self.gallerytab); gallerywrap.pack(fill='both',expand=True)
+        self.gallery=tk.Canvas(gallerywrap,bg=C['bg'],highlightthickness=0)
+        self.gallery.pack(side='left',fill='both',expand=True)
+        scroll=ttk.Scrollbar(gallerywrap,command=self.gallery.yview); scroll.pack(side='right',fill='y')
+        self.gallery.configure(yscrollcommand=scroll.set)
+        self.cards=ttk.Frame(self.gallery); self.cards_window=self.gallery.create_window((0,0),window=self.cards,anchor='nw')
         self.cards.bind('<Configure>',lambda _:self.gallery.configure(scrollregion=self.gallery.bbox('all')))
-        self.gallery.bind('<Configure>',lambda e:self.gallery.itemconfigure(win,width=e.width))
+        self.gallery.bind('<Configure>',self.gallery_resized)
         self.table.bind('<<TreeviewSelect>>',self.pick_row); self.table.bind('<Double-1>',self.open_selected)
-        self.table.configure(selectmode='browse'); self.ready=True
-        self.photo_label=ttk.Label(self.output.master)
-        self.photo_label.pack(side='top',before=self.output)
-        self.photo_controls=ttk.Frame(self.output.master)
-        self.photo_controls.pack(side='top',before=self.output)
-        self.photo_prev=ttk.Button(self.photo_controls,text='‹ Ảnh trước',command=lambda:self.load_photo_page(-1))
+        self.table.configure(selectmode='browse')
+        self.photo_label=ttk.Label(self.output.master,style='Surface.TLabel',anchor='center')
+        self.photo_label.pack(side='top',fill='x',before=self.output)
+        self.photo_controls=ttk.Frame(self.output.master,style='Surface.TFrame',padding=(20,7))
+        self.photo_controls.pack(side='top',fill='x',before=self.output)
+        self.photo_prev=ttk.Button(self.photo_controls,text='‹  Ảnh trước',command=lambda:self.load_photo_page(-1))
         self.photo_prev.pack(side='left')
-        self.photo_caption=ttk.Label(self.photo_controls,text='')
-        self.photo_caption.pack(side='left',padx=12)
-        self.photo_next=ttk.Button(self.photo_controls,text='Ảnh tiếp ›',command=lambda:self.load_photo_page(1))
+        self.photo_caption=ttk.Label(self.photo_controls,text='',style='SurfaceMuted.TLabel')
+        self.photo_caption.pack(side='left',padx=15)
+        self.photo_next=ttk.Button(self.photo_controls,text='Ảnh tiếp  ›',command=lambda:self.load_photo_page(1))
         self.photo_next.pack(side='left')
         self.detail_photo_id=None; self.detail_photo_index=0; self.detail_photo_count=0
-        self.show_photo_page({})
+        self.show_photo_page({}); self.ready=True
+        self.bind('<MouseWheel>',self.scroll_at_pointer,add='+')
+        self.bind('<Button-4>',self.scroll_at_pointer,add='+')
+        self.bind('<Button-5>',self.scroll_at_pointer,add='+')
+
+    def reload_current(self):
+        if not self.current or self.busy:return
+        if any(is_reference(self.current[1],f[0]) for f in self.current[2]):self.load_choices()
+        else:self.submit_request()
+
+    def toggle_price_filters(self):
+        self.search_advanced=not self.search_advanced;self._form_columns=None
+        self.filter_toggle.configure(text='Ẩn bộ lọc giá' if self.search_advanced else 'Lọc theo giá')
+        self.reflow_form(self.canvas.winfo_width())
+
+    def toggle_history(self):
+        if self.historybar.winfo_manager():self.historybar.pack_forget()
+        else:self.historybar.pack(fill='x',before=self.tabs,pady=(0,7))
+
+    def scroll_at_pointer(self,event):
+        widget=self.winfo_containing(event.x_root,event.y_root)
+        while widget is not None:
+            if widget in (self.gallery,self.menu,self.canvas,self.output):
+                direction=-1 if getattr(event,'num',None)==4 else 1 if getattr(event,'num',None)==5 else (-1 if event.delta>0 else 1)
+                widget.yview_scroll(direction*3,'units')
+                return 'break'
+            if isinstance(widget,(tk.Listbox,ttk.Treeview)) and widget is not self.menu:return
+            widget=getattr(widget,'master',None)
 
     def values(self):
         values={}
@@ -61,44 +103,108 @@ class ClientView(BaseView):
     def show_form(self,item):
         if self.current:
             self.drafts[self.current[1]]={k:v for k,v in self.values().items() if 'password' not in k.lower()}
-        self.current=item; self.heading.configure(text=item[0]); self.inputs={}; self.maps={}
-        for w in self.form.winfo_children(): w.destroy()
-        self.form.columnconfigure(1,weight=1); self.form.columnconfigure(3,weight=0)
-        action=item[1]
-        compact=action=='HOMESTAY_SEARCH'
-        if compact: self.form.columnconfigure(3,weight=1)
-        for i,(key,title,kind,optional) in enumerate(item[2]):
-            title={'homestayId':'Homestay','bookingId':'Đơn đặt phòng','serviceId':'Dịch vụ',
-                   'serviceIds':'Dịch vụ bổ sung (chọn nhiều)','requestId':'Yêu cầu dịch vụ','declarationId':'Hồ sơ lưu trú',
-                   'reviewId':'Đánh giá','taskId':'Nhiệm vụ','incidentId':'Sự cố','userId':'Tài khoản'}.get(key,title)
-            row,col=(i//2,(i%2)*2) if compact else (i,0)
-            ttk.Label(self.form,text=title+('' if optional else ' *'),wraplength=150 if compact else 235).grid(row=row,column=col,sticky='nw',padx=(0,12),pady=5)
-            opts=choices(action,key,title)
-            if key=='serviceIds': w=tk.Listbox(self.form,height=3,selectmode='multiple',exportselection=False)
+        self.current=item; self.inputs={}; self.maps={}; self.field_groups=[]; self._form_columns=None
+        action=item[1]; title=nav_title(action,item[0]); self.heading.configure(text=title)
+        self.eyebrow.configure(text='KHÁM PHÁ ĐÀ NẴNG' if action=='HOMESTAY_SEARCH' else 'KHÔNG GIAN CỦA BẠN')
+        subtitles={
+            'HOMESTAY_SEARCH':'Tìm một chỗ nghỉ vừa ý, để chuyến đi thêm trọn vẹn.',
+            'AUTH_LOGIN':'Chào mừng trở lại. Đăng nhập để tiếp tục chuyến đi của bạn.',
+            'BOOKING_CREATE':'Chọn chỗ nghỉ, thời gian lưu trú và dịch vụ bạn cần.',
+            'BOOKING_DECLARE_GUESTS':'Khai báo đúng thông tin của từng khách trước ngày nhận phòng.',
+            'HOST_HOMESTAY_LIST':'Tất cả chỗ nghỉ, thông tin và lịch đón khách của bạn.',
+            'BOOKING_MY_LIST':'Theo dõi lịch trình, thanh toán và trạng thái đặt phòng.',
+            'ADMIN_USER_LIST':'Quản lý tài khoản và phân quyền trong một nơi.',
+            'RECEPTION_PENDING_LIST':'Kiểm tra đơn chờ và chuẩn bị trải nghiệm đón khách.',
+            'STAFF_TASK_LIST':'Theo dõi công việc được giao và cập nhật tiến độ.',
+            'POLICE_LIST':'Theo dõi hồ sơ lưu trú trong phạm vi được phân công.',
+        }
+        self.subtitle.configure(text=subtitles.get(action,'Chọn thông tin bên dưới để thực hiện. Danh sách đã xem luôn được giữ lại.'))
+        for w in self.form.winfo_children():w.destroy()
+        for col in range(6):self.form.columnconfigure(col,weight=0,minsize=0)
+        date_keys={'checkIn','checkOut','startDate','endDate','from','to','expiryDate','date'}
+        for key,original,kind,optional in item[2]:
+            group=ttk.Frame(self.form,style='Surface.TFrame'); self.field_groups.append((group,key))
+            caption={'homestayId':'Chỗ nghỉ','bookingId':'Đơn đặt phòng','serviceId':'Dịch vụ',
+                     'serviceIds':'Dịch vụ bổ sung · chọn nhiều','requestId':'Yêu cầu dịch vụ','declarationId':'Hồ sơ lưu trú',
+                     'reviewId':'Đánh giá','taskId':'Công việc','incidentId':'Sự cố','userId':'Tài khoản',
+                     'minPrice':'Giá từ (đ/đêm)','maxPrice':'Giá đến (đ/đêm)','guests':'Số khách' if kind!='guests' else 'Khách lưu trú',
+                     'district':'Khu vực','landmark':'Gần địa danh'}.get(key,original)
+            ttk.Label(group,text=caption+('' if optional else ' *'),style='Surface.TLabel',font=(self.ui_font,9,'bold')).pack(anchor='w',pady=(0,5))
+            field=ttk.Frame(group,style='Surface.TFrame'); field.pack(fill='x')
+            opts=choices(action,key,original)
+            if key=='serviceIds':
+                widget=tk.Listbox(field,height=3,selectmode='multiple',exportselection=False,bg='white',fg=C['text'],
+                    selectbackground=C['soft'],selectforeground=C['ink'],relief='flat',highlightthickness=1,highlightbackground=C['line'],font=(self.ui_font,10))
             elif opts or is_reference(action,key):
-                w=ttk.Combobox(self.form,state='readonly',values=([''] if optional else [])+opts)
-                if key in ('homestayId','bookingId'): w.bind('<<ComboboxSelected>>',self.parent_changed)
+                mapping={choice_title(key,v):v for v in opts}
+                if opts:self.maps[key]=mapping
+                widget=ttk.Combobox(field,state='readonly',values=([''] if optional else [])+list(mapping),width=20)
+                if key in ('homestayId','bookingId'):widget.bind('<<ComboboxSelected>>',self.parent_changed)
             elif kind=='guests':
-                w=tk.Text(self.form,height=3,font=('Segoe UI',10)); ttk.Label(self.form,text='Mỗi dòng: Họ tên | CCCD').grid(row=i,column=2)
-            else: w=ttk.Entry(self.form,show='*' if kind=='password' else '')
-            w.grid(row=row,column=col+1,sticky='ew',pady=5,padx=(0,10) if compact else 0); self.inputs[key]=w
-            if kind=='photo': ttk.Button(self.form,text='Chọn ảnh…',command=lambda widget=w:self.choose_photo(widget)).grid(row=i,column=2,padx=6)
+                widget=tk.Text(field,height=3,font=(self.ui_font,10),bg='white',fg=C['ink'],relief='flat',
+                    highlightthickness=1,highlightbackground=C['line'],padx=10,pady=6)
+            else:widget=ttk.Entry(field,show='*' if kind=='password' else '',width=20)
+            widget.pack(side='left',fill='x',expand=True); self.inputs[key]=widget
+            if kind=='photo':ttk.Button(field,text='Chọn ảnh',command=lambda w=widget:self.choose_photo(w)).pack(side='right',padx=(6,0))
+            if key in date_keys:ttk.Button(field,text='Lịch',command=lambda w=widget:DatePicker(w) if not self.busy else None,width=4).pack(side='right',padx=(5,0))
+            helper=''
+            if kind=='guests':helper='Mỗi dòng: Họ tên | CCCD · Nhập đủ số khách trong đơn.'
+            elif key in date_keys:helper='Định dạng YYYY-MM-DD hoặc chọn trong lịch.'
+            elif kind=='csv':helper='Nhiều giá trị: phân cách bằng dấu phẩy.'
+            elif kind=='photo':helper='Ảnh PNG tối đa 180 KB, tối đa 2048 × 2048.'
+            elif is_reference(action,key):helper='Chọn theo tên. Danh sách tự tải từ máy chủ.'
+            if helper:ttk.Label(group,text=helper,style='SurfaceMuted.TLabel',font=(self.ui_font,8),wraplength=400).pack(anchor='w',pady=(4,0))
             value=self.drafts.get(action,{}).get(key,'')
             if value and not is_reference(action,key):
-                if isinstance(w,tk.Text): w.insert('1.0',value)
-                elif isinstance(w,ttk.Combobox): w.set(value)
-                else: w.insert(0,value)
-        if not item[2]: ttk.Label(self.form,text='Bấm để tải dữ liệu mới nhất. Danh sách trước vẫn được giữ.').grid(sticky='w')
-        self.submit.configure(text=item[0]); self.canvas.configure(height=min(210,max(50,((len(item[2])+1)//2 if compact else len(item[2]))*36))); self.canvas.yview_moveto(0)
+                if isinstance(widget,tk.Text):widget.insert('1.0',value)
+                elif isinstance(widget,ttk.Combobox):widget.set(next((t for t,v in self.maps.get(key,{}).items() if str(v)==str(value)),value))
+                else:widget.insert(0,value)
+        if not item[2]:
+            ttk.Label(self.form,text='Dữ liệu được hiển thị bên dưới. Bấm Tải lại để cập nhật mới nhất.',style='SurfaceMuted.TLabel').grid(sticky='w',pady=3)
+        self.submit.configure(text='Tìm chỗ nghỉ' if action=='HOMESTAY_SEARCH' else 'Tải lại danh sách' if not item[2] else title)
+        if hasattr(self,'filter_toggle'):
+            if action=='HOMESTAY_SEARCH':
+                if any(self.inputs[k].get() for k in ('minPrice','maxPrice')):self.search_advanced=True
+                self.filter_toggle.configure(text='Ẩn bộ lọc giá' if self.search_advanced else 'Lọc theo giá')
+                self.filter_toggle.pack(side='right')
+            else:self.filter_toggle.pack_forget()
+        self.form_hint.configure(text='Có thể để trống bộ lọc để xem tất cả chỗ nghỉ.' if action=='HOMESTAY_SEARCH' else 'Các trường có dấu * là bắt buộc.' if item[2] else '')
+        self.reflow_form(self.canvas.winfo_width())
+        self.canvas.yview_moveto(0)
         if self.ready and self.controller.client:
-            if any(is_reference(action,f[0]) for f in item[2]): self.load_choices()
-            elif self.is_landing(action): self.submit_request()
+            if any(is_reference(action,f[0]) for f in item[2]):self.load_choices()
+            elif self.is_landing(action):self.submit_request()
+
+    def reflow_form(self,width):
+        width=width if width>100 else 850
+        action=self.current[1] if self.current else ''
+        columns=(5 if width>=1140 and self.search_advanced else 3 if width>=740 else 2) if action=='HOMESTAY_SEARCH' else (2 if width>=600 else 1)
+        if not self.field_groups:
+            self.canvas.configure(height=28);return
+        if self._form_columns==columns:return
+        self._form_columns=columns
+        for c in range(6):self.form.columnconfigure(c,weight=1 if c<columns else 0,uniform='fields' if c<columns else '')
+        row=col=0
+        for group,key in self.field_groups:
+            if action=='HOMESTAY_SEARCH' and key in ('minPrice','maxPrice') and not self.search_advanced:
+                group.grid_remove();continue
+            wide=key in ('guests','serviceIds') and action!='HOMESTAY_SEARCH'
+            if wide and col:row+=1;col=0
+            group.grid(row=row,column=col,columnspan=columns if wide else 1,sticky='new',padx=(0,12),pady=(5,8))
+            if wide:row+=1;col=0
+            else:
+                col+=1
+                if col>=columns:row+=1;col=0
+        self.form.update_idletasks()
+        self.canvas.configure(height=min(260,max(66,self.form.winfo_reqheight()+5)))
+        self.canvas.configure(scrollregion=self.canvas.bbox('all'))
 
     def is_landing(self,action):
         return action in ('HOMESTAY_SEARCH','HOST_HOMESTAY_LIST','BOOKING_MY_LIST','RECEPTION_PENDING_LIST','MANAGER_LISTING_PENDING','STAFF_TASK_LIST','POLICE_LIST','ADMIN_USER_LIST','HOMESTAY_PROMOTIONS','HOST_REPORT_LIST')
 
     def navigate(self,action):
         if self.busy: return
+        if self.nav_query.get():self.nav_query.set('')
         for node,item in self.nodes.items():
             if item[1]==action:
                 self.menu.selection_set(node); self.menu.see(node); self.show_form(item); return
@@ -156,7 +262,9 @@ class ClientView(BaseView):
     def clear_results(self):
         super().clear_results()
         self.maps={}; self.selected={}; self.history={}; self.drafts={}; self.row_data={}; self.list_action=None; self.current=None
+        self.gallery_rows=[]; self.photo_cache.clear()
         if self.ready:
+            self.gallery_search.set('')
             self.photo_label.configure(image=''); self.photo_label.image=None
             if hasattr(self,'photo_controls'):
                 self.detail_photo_id=None
@@ -166,8 +274,12 @@ class ClientView(BaseView):
                 for w in panel.winfo_children(): w.destroy()
 
     def receive(self,action,response):
-        self.result_status.set(('Thành công: ' if response.get('success') else 'Không thực hiện được: ')+str(response.get('message','')))
-        if not response.get('success'): return
+        self.result_status.set(str(response.get('message') or ('Đã cập nhật.' if response.get('success') else 'Không thực hiện được.')))
+        if not response.get('success'):
+            self.result_label.configure(foreground=C['error'])
+            self.result_label.pack(anchor='w',before=self.results,pady=(2,9))
+            return
+        self.result_label.configure(foreground=C['muted'])
         if action in ('AUTH_LOGIN','AUTH_LOGOUT'):
             self.clear_results(); self.build_menu()
             session=self.controller.session
@@ -177,6 +289,7 @@ class ClientView(BaseView):
             return
         data=response.get('data')
         if isinstance(data,list):
+            self.result_label.pack_forget()
             self.history[action]=data
             names={i[1]:i[0] for i in self.nodes.values()}
             self.history_actions={names.get(a,a):a for a in self.history}
@@ -194,10 +307,10 @@ class ClientView(BaseView):
         keys=list(dict.fromkeys(k for r in rows for k,v in r.items() if not isinstance(v,(list,dict)) and k not in ('password_hash','token','_photo','_photo_count')))
         self.table['columns']=keys
         for key in keys: self.table.heading(key,text=label(key)); self.table.column(key,width=220 if key in ('title','homestay','description','content') else 145,stretch=False)
-        for row in rows:
-            node=self.table.insert('','end',values=[display(k,row.get(k)) for k in keys]); self.row_data[node]=row
+        for index,row in enumerate(rows):
+            node=self.table.insert('','end',values=[display(k,row.get(k)) for k in keys],tags=('even',) if index%2 else ()); self.row_data[node]=row
         for w in self.quick.winfo_children(): w.destroy()
-        ttk.Label(self.quick,text=f'{len(rows)} kết quả · Bấm dòng để chọn').pack(side='left',padx=(0,10))
+        ttk.Label(self.quick,text=f'{len(rows)} kết quả  ·  Chọn một dòng để thao tác',style='Muted.TLabel').pack(side='left',padx=(0,10))
         field=entity_field(action)
         actions={'homestayId':[('Chi tiết','HOMESTAY_DETAIL'),('Đặt phòng','BOOKING_CREATE'),('Sửa','HOST_HOMESTAY_UPDATE'),('Duyệt','MANAGER_LISTING_APPROVE')],
          'bookingId':[('Chi tiết','BOOKING_DETAIL'),('Cọc','BOOKING_PAY_DEPOSIT'),('Duyệt','RECEPTION_BOOKING_APPROVE'),('Check-in','RECEPTION_CHECKIN'),('Thu tiền','RECEPTION_COLLECT_REMAINING'),('Check-out','RECEPTION_CHECKOUT')],
@@ -208,37 +321,95 @@ class ClientView(BaseView):
             if target in available: ttk.Button(self.quick,text=text,command=lambda a=target:self.navigate(a)).pack(side='left',padx=2)
         if field=='homestayId': self.render_cards(rows); self.tabs.select(0)
         else: self.tabs.select(1)
+        if action=='HOMESTAY_SEARCH':
+            self.historybar.pack_forget();self.quick.pack_forget()
+        else:
+            self.historybar.pack(fill='x',before=self.tabs,pady=(0,7))
+            self.quick.pack(fill='x',before=self.tabs,pady=(0,6))
         for title,a in getattr(self,'history_actions',{}).items():
             if a==action: self.history_picker.set(title)
         if not rows: self.result_status.set('Không có kết quả trong phạm vi hoặc bộ lọc hiện tại.')
 
     def render_cards(self,rows):
-        for w in self.cards.winfo_children(): w.destroy()
+        self.gallery_rows=list(rows)
+        self.refresh_gallery()
+
+    def gallery_resized(self,event):
+        self.gallery.itemconfigure(self.cards_window,width=event.width)
+        if self._gallery_job:self.after_cancel(self._gallery_job)
+        self._gallery_job=self.after(140,self.refresh_gallery)
+
+    def refresh_gallery(self):
+        if not hasattr(self,'cards'):return
+        if self._gallery_job:
+            self.after_cancel(self._gallery_job)
+        self._gallery_job=None
+        width=self.gallery.winfo_width()
+        width=width if width>100 else 900
+        columns=3 if width>=1050 else 2 if width>=640 else 1
+        card_width=max(240,(width-18*columns)//columns)
+        query=self.normalized(self.gallery_search.get().strip())
+        rows=[r for r in self.gallery_rows if not query or query in self.normalized(str(r.get('title',''))+' '+str(r.get('address','')))]
+        def price(row):
+            try:return float(row.get('price_per_night') or 0)
+            except (ValueError,TypeError):return 0
+        order=self.sort_order.get()
+        if order.startswith('Giá:'):
+            rows.sort(key=lambda r:(price(r)<=0, price(r) if 'thấp đến cao' in order else -price(r)))
+        else:rows.sort(key=lambda r:self.normalized(r.get('title','')))
+        for widget in self.cards.winfo_children():widget.destroy()
+        for i in range(6):self.cards.columnconfigure(i,weight=1 if i<columns else 0,uniform='rooms' if i<columns else '')
+        self.gallery_columns=columns
+        self.tabs.tab(0,text=f'Chỗ nghỉ ({len(rows)})')
+        if not rows:
+            empty=ttk.Frame(self.cards,padding=(30,35)); empty.grid(sticky='ew')
+            ttk.Label(empty,text='Chưa có chỗ nghỉ phù hợp',font=(self.ui_font,17,'bold'),foreground=C['ink']).pack(anchor='w')
+            ttk.Label(empty,text='Thử điều chỉnh bộ lọc hoặc xóa từ khóa tìm nhanh.',style='Muted.TLabel').pack(anchor='w',pady=8)
+            if query:ttk.Button(empty,text='Xóa tìm nhanh',command=lambda:self.gallery_search.set('')).pack(anchor='w',pady=8)
+            return
         for i,row in enumerate(rows):
-            card=tk.Frame(self.cards,bg='white',padx=16,pady=14,highlightbackground='#dce5df',highlightthickness=1)
-            card.grid(row=i//2,column=i%2,sticky='nsew',padx=7,pady=7); self.cards.columnconfigure(i%2,weight=1)
-            art=tk.Canvas(card,height=72,bg=['#dcece1','#e5e9f3','#f3eadb'][i%3],highlightthickness=0); art.pack(fill='x')
-            art.create_polygon(22,42,55,14,88,42,fill='#587e6b',outline=''); art.create_rectangle(31,41,79,69,fill='#faf6eb',outline=''); art.create_rectangle(50,49,62,69,fill='#bba57c',outline='')
-            art.create_text(110,36,anchor='w',text='CHƯA CÓ ẢNH · MINH HỌA',fill='#416252',font=('Segoe UI',10,'bold'))
+            panel=RoundedPanel(self.cards,padding=14,width=card_width)
+            panel.grid(row=i//columns,column=i%columns,sticky='nsew',padx=(0,12),pady=(0,14))
+            card=panel.body; image_width=max(200,card_width-28); image_height=160 if columns>=2 else 220
+            art=tk.Canvas(card,height=image_height,bg=C['soft'],highlightthickness=0)
+            art.pack(fill='x')
             if row.get('_photo'):
                 try:
-                    img=self.cover_image(row['_photo'],340,170); art.configure(height=170)
-                    art.delete('all'); art.create_image(0,0,image=img,anchor='nw'); art.image=img
-                except tk.TclError: pass
-            tk.Label(card,text=row.get('title','Homestay'),bg='white',fg='#173e35',font=('Segoe UI',13,'bold'),wraplength=340,anchor='w').pack(fill='x',pady=(10,4))
-            tk.Label(card,text=str(row.get('district',''))+' · '+str(row.get('address','')),bg='white',fg='#62756b',wraplength=340,justify='left',anchor='w').pack(fill='x')
-            price_text=display('price_per_night',row.get('price_per_night'))
-            if float(row.get('price_per_night') or 0)>0 and 'Nguồn chính thức:' in str(row.get('description','')):
-                price_text='Tham khảo: '+price_text
-            tk.Label(card,text=price_text+(' / đêm' if float(row.get('price_per_night') or 0)>0 else ''),bg='white',fg='#166b58',font=('Segoe UI',14,'bold'),anchor='w').pack(fill='x',pady=6)
-            if 'Nguồn chính thức:' in str(row.get('description','')):
-                tk.Label(card,text='Thông tin tham khảo · Chưa đồng bộ tồn phòng',bg='white',fg='#62756b',font=('Segoe UI',9),anchor='w').pack(fill='x')
-            tk.Label(card,text=f"Tối đa {row.get('max_guests','—')} khách · {display('status',row.get('status'))}",bg='white',anchor='w').pack(fill='x')
-            buttons=ttk.Frame(card); buttons.pack(fill='x',pady=(10,0))
-            ttk.Button(buttons,text='Xem chi tiết',command=lambda r=row:self.card_detail(r)).pack(side='left')
-            if self.controller.session and self.controller.session.role=='CUSTOMER':
-                priced=float(row.get('price_per_night') or 0)>0
-                ttk.Button(buttons,text='Đặt phòng' if priced else 'Xem liên hệ',command=(lambda r=row:self.card_book(r)) if priced else (lambda r=row:self.card_detail(r))).pack(side='right')
+                    img=self.cover_image(row['_photo'],image_width,image_height)
+                    art.create_image(0,0,image=img,anchor='nw');art.image=img
+                except (tk.TclError,ValueError,OSError):
+                    art.create_text(22,image_height//2,text='Ảnh chưa tải được',anchor='w',fill=C['muted'])
+            else:
+                art.create_text(22,image_height//2-10,text='Chỗ nghỉ của bạn',anchor='w',fill=C['green'],font=(self.ui_font,15,'bold'))
+                art.create_text(22,image_height//2+18,text='Cơ sở chưa cung cấp ảnh',anchor='w',fill=C['muted'],font=(self.ui_font,9))
+            district=str(row.get('district') or 'Đà Nẵng')
+            badge=tk.Label(art,text=district,bg='white',fg=C['ink'],font=(self.ui_font,8,'bold'),padx=9,pady=4)
+            badge.place(x=10,y=10)
+            if row.get('_photo_count',0)>1:
+                tk.Label(art,text=str(row['_photo_count'])+' ảnh',bg=C['nav'],fg='white',font=(self.ui_font,8),padx=7,pady=3).place(relx=1,rely=1,x=-9,y=-9,anchor='se')
+            title=str(row.get('title') or 'Chỗ nghỉ')
+            parts=title.split(' · ',1)
+            tk.Label(card,text=parts[0],bg='white',fg=C['ink'],font=(self.ui_font,13,'bold'),
+                     wraplength=image_width,anchor='w',justify='left').pack(fill='x',pady=(10,3))
+            if len(parts)>1:
+                tk.Label(card,text=parts[1],bg='white',fg=C['muted'],font=(self.ui_font,9),wraplength=image_width,
+                         anchor='w',justify='left').pack(fill='x',pady=(0,5))
+            has_price=price(row)>0
+            tk.Label(card,text=display('price_per_night',row.get('price_per_night')),bg='white',fg=C['green'],
+                     font=(self.ui_font,15,'bold'),anchor='w').pack(fill='x',pady=(0,2))
+            source='Nguồn chính thức:' in str(row.get('description',''))
+            note='Giá tham khảo / đêm · Cần xác nhận' if source and has_price else '/ đêm' if has_price else 'Liên hệ cơ sở để nhận báo giá'
+            tk.Label(card,text=note,bg='white',fg=C['muted'],font=(self.ui_font,8),anchor='w').pack(fill='x',pady=(0,8))
+            tk.Label(card,text=str(row.get('address','')),bg='white',fg=C['muted'],font=(self.ui_font,9),
+                     wraplength=image_width,justify='left',anchor='w').pack(fill='x',pady=(0,4))
+            meta=f"Tối đa {row.get('max_guests','—')} khách"
+            if self.controller.session and self.controller.session.role!='CUSTOMER':meta+='  ·  '+display('status',row.get('status'))
+            tk.Label(card,text=meta,bg='white',fg='#59735d',font=(self.ui_font,9),anchor='w').pack(fill='x')
+            tk.Frame(card,bg=C['line'],height=1).pack(fill='x',pady=8)
+            buttons=ttk.Frame(card,style='Surface.TFrame');buttons.pack(fill='x')
+            ttk.Button(buttons,text='Xem phòng  →',command=lambda r=row:self.card_detail(r)).pack(side='left',fill='x',expand=True)
+            if self.controller.session and self.controller.session.role=='CUSTOMER' and has_price:
+                ttk.Button(buttons,text='Đặt phòng',style='Primary.TButton',command=lambda r=row:self.card_book(r)).pack(side='right',padx=(7,0))
 
     def pick_row(self,event=None):
         if self.busy: return
@@ -281,29 +452,37 @@ class ClientView(BaseView):
             self.photo_label.configure(image=''); self.photo_label.image=None
             if isinstance(data,dict) and data.get('_photo'):
                 try:
-                    img=self.cover_image(data['_photo'],500,190); self.photo_label.configure(image=img); self.photo_label.image=img
-                except tk.TclError: pass
+                    img=self.cover_image(data['_photo'],680,250,crop=False); self.photo_label.configure(image=img); self.photo_label.image=img
+                except (tk.TclError,ValueError,OSError): pass
             if hasattr(self,'photo_controls'):
                 self.detail_photo_id=data.get('id') if isinstance(data,dict) and data.get('_photo') else None
                 self.detail_photo_index=0
                 self.detail_photo_count=data.get('_photo_count',1) if self.detail_photo_id else 0
                 self.show_photo_page({'photoCount':self.detail_photo_count,'photoIndex':0})
         self.output.configure(state='normal'); self.output.delete('1.0','end')
-        self.output.insert('1.0','\n'.join(detail_text(data)) if data is not None else 'Không có dữ liệu bổ sung.'); self.output.configure(state='disabled')
+        self.output.insert('1.0','\n'.join(detail_text(data)) if data is not None else 'Không có dữ liệu bổ sung.')
+        for index,line in enumerate(self.output.get('1.0','end').splitlines(),1):
+            if line.strip() and line.strip().isupper():self.output.tag_add('section',f'{index}.0',f'{index}.end')
+        self.output.configure(state='disabled')
         if focus: self.tabs.select(2)
 
     def show_photo_page(self,payload):
         encoded=payload.get('imageBase64')
         if encoded:
             try:
-                img=self.cover_image(encoded,680,300)
+                img=self.cover_image(encoded,680,250,crop=False)
                 self.photo_label.configure(image=img); self.photo_label.image=img
-            except tk.TclError: pass
+            except (tk.TclError,ValueError,OSError): pass
         self.detail_photo_index=payload.get('photoIndex',0)
         self.detail_photo_count=payload.get('photoCount',0)
         self.photo_caption.configure(text=f'Ảnh {self.detail_photo_index+1}/{self.detail_photo_count}' if self.detail_photo_count else '')
         self.photo_prev.configure(state='normal' if self.detail_photo_index>0 else 'disabled')
         self.photo_next.configure(state='normal' if self.detail_photo_index+1<self.detail_photo_count else 'disabled')
+        if self.detail_photo_count:
+            self.photo_label.pack(side='top',fill='x',before=self.output)
+            self.photo_controls.pack(side='top',fill='x',before=self.output)
+        else:
+            self.photo_label.pack_forget();self.photo_controls.pack_forget()
 
     def load_photo_page(self,step):
         if self.busy or not self.detail_photo_id: return
@@ -314,10 +493,31 @@ class ClientView(BaseView):
             else: messagebox.showerror('Ảnh phòng',response.get('message','Không tải được ảnh'))
         self.work(lambda:self.controller.request('HOMESTAY_PHOTO',{'homestayId':self.detail_photo_id,'photoIndex':index}),receive)
 
-    def cover_image(self,encoded,width,height):
-        img=tk.PhotoImage(data=encoded)
-        factor=max(1,math.ceil(img.width()/width),math.ceil(img.height()/height))
-        return img.subsample(factor,factor)
+    def cover_image(self,encoded,width,height,crop=True):
+        key=(hash(encoded),int(width),int(height),crop)
+        if key in self.photo_cache:return self.photo_cache[key]
+        try:
+            from PIL import Image, ImageOps, ImageTk, ImageDraw
+            raw=base64.b64decode(encoded)
+            source=Image.open(io.BytesIO(raw)).convert('RGB')
+            if crop:picture=ImageOps.fit(source,(int(width),int(height)),method=Image.Resampling.LANCZOS)
+            else:picture=ImageOps.pad(source,(int(width),int(height)),method=Image.Resampling.LANCZOS,color='white')
+            mask=Image.new('L',picture.size,0);ImageDraw.Draw(mask).rounded_rectangle((0,0,width-1,height-1),radius=10,fill=255)
+            picture=picture.convert('RGBA');picture.putalpha(mask)
+            img=ImageTk.PhotoImage(picture,master=self)
+        except ImportError:
+            img=tk.PhotoImage(data=encoded,master=self)
+            factor=max(1,math.ceil(img.width()/width),math.ceil(img.height()/height))
+            img=img.subsample(factor,factor)
+        if len(self.photo_cache)>160:self.photo_cache.clear()
+        self.photo_cache[key]=img
+        return img
+
+    def destroy(self):
+        if self._gallery_job:
+            try:self.after_cancel(self._gallery_job)
+            except tk.TclError:pass
+        super().destroy()
 
     def choose_photo(self,widget):
         filename=filedialog.askopenfilename(title='Ảnh bìa Homestay',filetypes=[('Ảnh PNG','*.png')])

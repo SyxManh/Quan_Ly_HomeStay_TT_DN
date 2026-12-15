@@ -2,7 +2,7 @@ name: Homestay integration
 
 on:
   push:
-    branches: [main, codex/integrate-homestay-members]
+    branches: [main, codex/integrate-homestay-members, codex/redesign-homestay-desktop]
   pull_request:
 
 permissions:

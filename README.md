@@ -24,6 +24,10 @@ Tài khoản demo dùng chung mật khẩu **123456**:
 
 Admin phân công Quản lý/Công an qua **Phạm vi phụ trách**; Chủ nhà phân công Lễ tân/Nhân viên/Quản lý qua chức năng nhân sự. Database demo không tự gán Công an vào mọi cơ sở. Phòng chưa có báo giá xác nhận hiển thị **Liên hệ báo giá** và không thể đặt với giá 0. Thanh toán VNPAY/VIETQR là mô phỏng của đồ án.
 
+## Giao diện desktop mới
+
+Client và Server dùng giao diện xanh ngọc thống nhất, thẻ phòng có ảnh, bố cục tự điều chỉnh theo chiều rộng cửa sổ và bảng dữ liệu đầy đủ. Nhấn **Ctrl+F** để tìm chức năng, dùng **Lịch** để chọn ngày, mở **Lọc theo giá** khi cần. Tìm nhanh và sắp xếp trên thẻ phòng không làm mất danh sách hoặc dữ liệu đang nhập. [Hướng dẫn giao diện](docs/GIAO_DIEN_DESKTOP.md) giải thích thao tác cho từng vai trò.
+
 ## Dùng MySQL đã cấu hình
 
 Chạy setup.bat, sao chép .env.example thành .env, cấu hình tài khoản MySQL và chạy database/schema.sql. Sau đó:
