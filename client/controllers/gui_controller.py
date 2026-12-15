@@ -31,12 +31,15 @@ class GuiController:
             raise ConnectionError('Hãy kết nối Server trước.')
         try:
             response = self.client.send(action, data)
-            if response.get('success') and action in ('HOMESTAY_SEARCH','HOMESTAY_DETAIL','HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING'):
+            if response.get('success') and action in ('HOMESTAY_SEARCH','HOMESTAY_DETAIL','HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING','BOOKING_MY_LIST','BOOKING_DETAIL'):
                 rows=response['data'] if isinstance(response.get('data'),list) else [response.get('data')]
                 for row in rows:
                     if isinstance(row,dict) and row.get('id'):
-                        photo_action='LISTING_PHOTO' if action in ('HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING') else 'HOMESTAY_PHOTO'
-                        photo=self.client.send(photo_action,{'homestayId':row['id'],'thumbnail':True})
+                        booked=action in ('BOOKING_MY_LIST','BOOKING_DETAIL')
+                        photo_action='BOOKING_ROOM_PHOTO' if booked else 'LISTING_PHOTO' if action in ('HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING') else 'HOMESTAY_PHOTO'
+                        photo=self.client.send(photo_action,{'bookingId' if booked else 'homestayId':row['id'],'thumbnail':True})
+                        if photo.get('code') in ('SESSION_EXPIRED','SESSION_REVOKED'):
+                            response=photo;break
                         if photo.get('success') and photo.get('data',{}).get('imageBase64'):
                             row['_photo']=photo['data']['imageBase64']
                             row['_photo_count']=photo['data'].get('photoCount',1)

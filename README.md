@@ -28,6 +28,10 @@ Admin phân công Quản lý/Công an qua **Phạm vi phụ trách**; Chủ nhà
 
 **Đặt trực tiếp trên phòng:** mở **Khám phá chỗ nghỉ**, bấm **Đặt phòng** ở góc phải ảnh của phòng muốn chọn. Cửa sổ riêng giữ đúng tên phòng, chỉ cần chọn ngày nhận/trả, số khách; có thể tích dịch vụ và nhập/chọn mã giảm giá. Phần tạm tính và nút **Xác nhận đặt phòng** luôn ở cuối cửa sổ. Tạo đơn xong, bấm **Tiếp tục đặt cọc**; mã đơn được chọn sẵn. Menu **Chọn phòng để đặt** dẫn về danh sách thẻ phòng, không yêu cầu chọn lại phòng trong combobox. Khách chưa đăng nhập quay về cửa sổ của đúng phòng sau khi đăng nhập.
 
+**Xem lại phòng đã đặt:** vào **Chuyến đi của tôi** để thấy thẻ ảnh từng đơn, ngày ở và tổng tiền. Bấm **Xem phòng** để mở ảnh, địa chỉ, mô tả và tiện ích; **Chi tiết đơn** xem giá/ngày/dịch vụ đã ghi nhận trong đơn. Tạo đơn xong cũng có ngay nút **Xem phòng đã đặt**. Khách chỉ xem được đơn của mình, kể cả khi bài đăng đã ngừng công khai. Ảnh/mô tả là thông tin hiện tại của phòng, không phải bản chụp tại thời điểm đặt; số tiền và ngày ở lấy từ đơn đã lưu.
+
+Nếu đặt nhầm, chọn **Đặt nhầm? Hủy đơn** hoặc **Hủy đơn** trên thẻ chuyến đi. Ứng dụng hiện đúng tên phòng, ngày ở và tiền hoàn cọc dự kiến để xác nhận. Chưa cọc thì không phát sinh hoàn tiền; đã cọc và còn ít nhất 2 ngày trước ngày nhận thì hoàn cọc, dưới 2 ngày không hoàn cọc theo giả định của báo cáo. Server tính lại trong transaction; đơn đang lưu trú/đã kết thúc không được hủy. Sau đó Khách có thể chọn và đặt lại phòng khác.
+
 Mặc định danh sách ưu tiên phòng có giá; các phòng chưa có giá vẫn hiển thị **Liên hệ báo giá**. Chọn **Chỉ phòng đặt được** để lọc các phòng đã duyệt, có giá. Ảnh lớn được Server kiểm tra, xoay đúng chiều và tối ưu cạnh dài tối đa 2048 px trước khi lưu; giao thức TCP hỗ trợ thông điệp tối đa 16 MB. Ảnh bài đăng chưa duyệt chỉ Chủ nhà sở hữu hoặc Quản lý được phân công xem được.
 
 ## Giao diện desktop mới

@@ -80,6 +80,7 @@ class BookingDialog(tk.Toplevel):
         self.cancel=ttk.Button(actions,text='Quay lại chọn phòng',command=self.close);self.cancel.pack(side='left')
         self.confirm=ttk.Button(actions,text='Xác nhận đặt phòng',style='Primary.TButton',command=self.submit);self.confirm.pack(side='right')
         self.next_button=ttk.Button(actions,text='Tiếp tục đặt cọc',style='Primary.TButton',command=self.pay_deposit)
+        self.view_room_button=ttk.Button(actions,text='Xem phòng đã đặt',command=self.view_booked_room)
         for value in self.vars.values():value.trace_add('write',lambda *_:self.update_estimate())
         self.update_estimate();self.set_enabled(False)
         self.grab_set();self.inputs['checkIn'].focus_set()
@@ -100,6 +101,7 @@ class BookingDialog(tk.Toplevel):
         self.confirm.configure(state='normal' if enabled and self.loaded and not self.saving and not self.result else 'disabled')
         self.cancel.configure(state='normal' if enabled else 'disabled')
         self.next_button.configure(state='normal' if enabled else 'disabled')
+        self.view_room_button.configure(state='normal' if enabled else 'disabled')
 
     def load(self):
         hid=self.room_id
@@ -196,6 +198,7 @@ class BookingDialog(tk.Toplevel):
             self.message.set(response.get('message','Chưa tạo được đơn.'));self.message_label.configure(foreground=C['error']);self.set_enabled(True);return
         self.result=response['data'];self.set_enabled(True);self.confirm.pack_forget();self.extra_button.configure(state='disabled')
         self.next_button.pack(side='right');self.cancel.configure(text='Xem chuyến đi của tôi',command=self.view_bookings)
+        self.view_room_button.pack(side='left',padx=(10,0))
         self.estimate.set('Đã tạo đơn #'+str(self.result['bookingId'])+' · '+display('amount',self.result['totalAmount']))
         self.deposit.set('Cần đặt cọc: '+display('amount',self.result['depositAmount']))
         self.message.set('Đặt phòng thành công. Tiếp tục đặt cọc để gửi đơn cho Lễ tân duyệt.');self.message_label.configure(foreground=C['green'])
@@ -209,6 +212,11 @@ class BookingDialog(tk.Toplevel):
     def view_bookings(self):
         if self.app.busy:return
         self.destroy();self.app.booking_dialog=None;self.app.navigate('BOOKING_MY_LIST')
+
+    def view_booked_room(self):
+        if not self.result or self.app.busy:return
+        bid=self.result['bookingId'];self.destroy();self.app.booking_dialog=None
+        self.app.open_booked_room(bid)
 
     def close(self):
         if self.app.busy:return

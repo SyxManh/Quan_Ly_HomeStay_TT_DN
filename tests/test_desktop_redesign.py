@@ -158,11 +158,14 @@ class DesktopRedesignTests(unittest.TestCase):
         self.app.navigate('BOOKING_CANCEL')
         self.app.maps['bookingId'] = {'Đơn demo': '7'}
         self.app.inputs['bookingId'].set('Đơn demo')
-        self.app.work = Mock()
+        self.app.work = lambda fn,cb:cb(fn())
+        self.app.controller.request=Mock(return_value={'success':True,'data':{
+            'id':7,'check_in':'2027-01-03','check_out':'2027-01-05','room':{'title':'Phòng demo'},
+            'cancellation':{'allowed':True,'refundAmount':0,'policy':'Quy tắc hủy'}}})
         with patch('client.views.guided_view.messagebox.askyesno', return_value=False) as confirm:
             self.app.submit_request()
         confirm.assert_called_once()
-        self.app.work.assert_not_called()
+        self.app.controller.request.assert_called_once_with('BOOKING_DETAIL',{'bookingId':'7'})
 
     def test_detail_keeps_information_visible_when_photo_layout_changes(self):
         encoded='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII='

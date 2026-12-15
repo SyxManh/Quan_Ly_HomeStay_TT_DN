@@ -283,7 +283,22 @@ try:
         assert image.format=='JPEG' and max(image.size)<=2048
     booked=call(customer,'BOOKING_CREATE',{'homestayId':listing_id,'checkIn':str(date.today()+timedelta(days=5)),
         'checkOut':str(date.today()+timedelta(days=7)),'guestCount':2})
-    assert call(customer,'BOOKING_DETAIL',{'bookingId':booked['bookingId']})['homestay_id']==listing_id
+    own=call(customer,'BOOKING_DETAIL',{'bookingId':booked['bookingId']})
+    assert own['homestay_id']==listing_id and own['room']['id']==listing_id and own['cancellation']['allowed']
+    assert call(customer,'BOOKING_ROOM_PHOTO',{'bookingId':booked['bookingId'],'homestayId':999999})['imageBase64']
+    other_registration={'fullName':'Review scope test','email':'review-scope@example.test','phone':'0900077777','cccd':'000000007777','password':'review-test-123'}
+    call(customer,'AUTH_REGISTER',other_registration)
+    other=TCPClient(*server.server_address);other.connect();clients.append(other)
+    other.token=call(other,'AUTH_LOGIN',{'account':other_registration['email'],'password':other_registration['password']})['token']
+    call(other,'BOOKING_DETAIL',{'bookingId':booked['bookingId']},False)
+    call(other,'BOOKING_ROOM_PHOTO',{'bookingId':booked['bookingId']},False)
+    call(root,'BOOKING_ROOM_PHOTO',{'bookingId':booked['bookingId']},False)
+    admin.commit();cur.execute("UPDATE homestays SET status='NEEDS_REVISION' WHERE id=%s",(listing_id,));admin.commit()
+    call(customer,'HOMESTAY_DETAIL',{'homestayId':listing_id},False)
+    call(customer,'HOMESTAY_PHOTO',{'homestayId':listing_id},False)
+    assert call(customer,'BOOKING_DETAIL',{'bookingId':booked['bookingId']})['room']['title']==payload['title']
+    assert call(customer,'BOOKING_ROOM_PHOTO',{'bookingId':booked['bookingId']})['imageBase64']
+    admin.commit();cur.execute("UPDATE homestays SET status='APPROVED' WHERE id=%s",(listing_id,));admin.commit()
     call(host,'HOST_HOMESTAY_CREATE',{**payload,'title':'Bad image must not create a row','imageBase64':'aGVsbG8='},False)
     admin.commit();cur.execute("SELECT COUNT(*) FROM homestays WHERE title='Bad image must not create a row'");assert cur.fetchone()[0]==0
     print('COVER_APPROVAL_BOOKING_PASS: >1 MB cover, assigned Manager approve/reject/resubmit, Admin forbidden, Customer books chosen listing')
@@ -381,7 +396,29 @@ try:
             assert app.current[1]=='BOOKING_PAY_DEPOSIT' and app.values()['bookingId']==str(gui_bid)
             app.inputs['method'].set('VIETQR');app.submit_request();idle()
             assert call(customer,'BOOKING_DETAIL',{'bookingId':gui_bid})['booking_status']=='PENDING_APPROVAL'
+            app.navigate('BOOKING_MY_LIST');idle()
+            assert app.trip_buttons[gui_bid]['room'] and next(r for r in app.gallery_rows if r['id']==gui_bid).get('_photo')
+            additional=cover_store.PHOTO_DIR/str(gui_hid);additional.mkdir()
+            Image.new('RGB',(6,4),'green').save(additional/'02.png')
+            app.trip_buttons[gui_bid]['room'].invoke();idle()
+            assert app.detail_data['id']==gui_hid and app.booked_room_context['id']==gui_bid
+            assert app.detail_photo_action=='BOOKING_ROOM_PHOTO' and app.detail_photo_count==2
+            app.photo_next.invoke();idle();assert app.detail_photo_index==1
+            next(w for w in app.detail_actions.winfo_children() if hasattr(w,'invoke') and w.cget('text')=='Về chi tiết đơn').invoke();idle()
+            assert app.detail_data['id']==gui_bid and float(app.detail_data['total_amount'])==360000
+            next(w for w in app.detail_actions.winfo_children() if hasattr(w,'invoke') and w.cget('text')=='Đặt nhầm? Hủy đơn').invoke();idle()
+            assert app.values()['bookingId']==str(gui_bid)
+            with patch('client.views.guided_view.messagebox.askyesno',return_value=False) as confirm:app.submit_request();idle()
+            assert '108.000' in confirm.call_args.args[1]
+            assert call(customer,'BOOKING_DETAIL',{'bookingId':gui_bid})['booking_status']=='PENDING_APPROVAL'
+            with patch('client.views.guided_view.messagebox.askyesno',return_value=True):app.submit_request();idle()
+            assert app.current[1]=='BOOKING_MY_LIST' and 'cancel' not in app.trip_buttons[gui_bid]
+            app.trip_buttons[gui_bid]['room'].invoke();idle();assert app.detail_data['id']==gui_hid
+            admin.commit();cur.execute("SELECT COUNT(*),SUM(amount) FROM payments WHERE booking_id=%s AND payment_type='REFUND' AND status='SUCCESS'",(gui_bid,))
+            count,refund=cur.fetchone();assert count==1 and float(refund)==108000
+            call(customer,'BOOKING_CANCEL',{'bookingId':gui_bid},False)
             gui_logout()
+            print('BOOKED_ROOM_REVIEW_PASS: own trip photos, correct room/order, private gallery after unpublish, wrong customer denied, cancellation confirmation and one correct refund')
             print('DESKTOP_COVER_APPROVAL_BOOKING_PASS: Host photo -> assigned Manager approval -> Customer card/dialog, dates, services, voucher, one booking, correct deposit and payment; Admin has no review menu')
             print('DESKTOP_MYSQL_PASS: real login, scoped dashboard, CSV export and logout through GUI worker/TCP')
         finally:

@@ -26,6 +26,8 @@ Tài khoản cũ có email gõ thiếu `@` vẫn được giữ; có thể đăn
 - Bật **Chỉ phòng đặt được** để ẩn phòng chưa có giá hoặc chưa được duyệt. Dòng “Chưa mở đặt trực tuyến” cho biết phòng còn cần liên hệ báo giá; hệ thống không tự đặt giá cho các phòng lấy từ web.
 - Các ngày có nút **Lịch** hoặc **Chọn ngày**; có thể chọn trong lịch hoặc nhập `YYYY-MM-DD`. Dịch vụ bổ sung trong cửa sổ đặt phòng dùng các ô tích, cho phép chọn nhiều mục.
 - Theo dõi đơn trong **Chuyến đi của tôi**, chọn một dòng rồi dùng chức năng thanh toán, khai báo khách hoặc xem chi tiết. Thanh toán của đồ án là mô phỏng.
+- **Chuyến đi của tôi** có thẻ ảnh cho từng đơn. **Xem phòng** mở ảnh, tiện ích, địa chỉ của đúng phòng; **Chi tiết đơn** mở ngày ở, giá và dịch vụ của đúng đơn. Trong cửa sổ tạo đơn thành công có **Xem phòng đã đặt**; từ trang phòng đã đặt có **Về chi tiết đơn**. Khách đã đặt vẫn xem được ảnh khi bài ngừng công khai; người khác không được phép dùng mã đơn để xem.
+- **Đặt nhầm? Hủy đơn** điền sẵn đúng đơn. Trước khi hủy có bước đọc lại thông tin và xác nhận tên phòng, ngày ở, tiền hoàn cọc dự kiến. Bấm Không giữ nguyên đơn; bấm Có mới gửi yêu cầu hủy. Kết quả hoàn tiền thực tế hiển thị sau khi xử lý; đơn đã hủy vẫn xem lại được ảnh phòng. Ảnh/mô tả là dữ liệu hiện tại, còn số tiền và ngày ở là dữ liệu đã lưu của đơn.
 
 ## Các vai trò
 

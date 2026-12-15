@@ -55,6 +55,7 @@ def choice_title(key, value):
     return fixed.get(value,STATES.get(value,value))
 
 LABELS = {
+ 'room':'Phòng đã đặt (thông tin hiện tại)','cancellation':'Điều kiện hủy đơn','allowed':'Có thể hủy','policy':'Quy tắc hủy',
  'host_name':'Chủ nhà','coverSaved':'Đã lưu ảnh bìa',
  'totalRevenue':'Thu ròng (đ)','deposits':'Đã thu cọc (đ)','remaining':'Đã thu còn lại (đ)','refunds':'Đã hoàn (đ)',
  'totalBookings':'Tổng đơn trong kỳ','assignedHomestays':'Chỗ nghỉ trong phạm vi','approvedHomestays':'Chỗ nghỉ đã duyệt',
@@ -95,6 +96,7 @@ STATES={'WAITING_DEPOSIT':'Chờ đặt cọc','PENDING_APPROVAL':'Chờ duyệt
 def label(key): return LABELS.get(key,re.sub(r'([a-z])([A-Z])',r'\1 \2',key).replace('_',' ').capitalize())
 def display(key,value):
     if value is None: return '—'
+    if key=='allowed':return 'Được phép' if value else 'Không được phép'
     if key=='price_per_night' and str(value) not in ('','None'):
         try:
             if float(value)<=0: return 'Liên hệ báo giá'

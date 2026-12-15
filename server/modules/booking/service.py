@@ -1,4 +1,5 @@
 import re
+import json
 from datetime import date
 from server.database.connection import fetch_one, fetch_all, execute, transaction
 from server.core.errors import AppError, require, ok
@@ -129,19 +130,44 @@ def declare_guests(ctx, data):
     return ok(data["guests"],"Đã lưu thông tin khách khai báo")
 
 def my_list(ctx):
-    return ok(fetch_all("""SELECT b.id,h.title AS homestay,b.check_in,b.check_out,b.guest_count,
-        b.total_amount,b.booking_status,b.payment_status FROM bookings b
+    return ok(fetch_all("""SELECT b.id,b.homestay_id,h.title AS homestay,h.address,h.district,b.check_in,b.check_out,b.guest_count,
+        b.total_amount,b.deposit_amount,b.booking_status,b.payment_status FROM bookings b
         JOIN homestays h ON h.id=b.homestay_id WHERE b.customer_id=%s ORDER BY b.created_at DESC""",
         (ctx["user"]["id"],)))
 
 def detail(ctx,data):
     require(data,"bookingId")
     b = _my_booking(ctx,data["bookingId"])
+    room=fetch_one('SELECT id,title,address,district,description,amenities,nearby_landmarks,max_guests,price_per_night,status FROM homestays WHERE id=%s',(b['homestay_id'],))
+    if room:
+        for field in ('amenities','nearby_landmarks'):
+            try:room[field]=json.loads(room.get(field) or '[]')
+            except (ValueError,TypeError):room[field]=room.get(field) or []
+    b['room']=room
+    b['cancellation']=cancellation_terms(b)
     b["guests"] = fetch_all("SELECT full_name,cccd FROM booking_guests WHERE booking_id=%s",(b["id"],))
     b["services"] = fetch_all("SELECT * FROM booking_services WHERE booking_id=%s",(b["id"],))
     b["serviceRequests"] = fetch_all("SELECT * FROM service_requests WHERE booking_id=%s",(b["id"],))
     b["payments"] = fetch_all("SELECT * FROM payments WHERE booking_id=%s ORDER BY created_at",(b["id"],))
     return ok(b)
+
+
+def room_photo(ctx,data):
+    require(data,'bookingId')
+    b=_my_booking(ctx,data['bookingId'])
+    from server.modules.homestay.photos import _read
+    # An owned booking authorizes review even if the listing is no longer public.
+    return _read(b['homestay_id'],data)
+
+
+def cancellation_terms(b):
+    allowed=b['booking_status'] in ('WAITING_DEPOSIT','PENDING_APPROVAL','APPROVED')
+    refund=0
+    if allowed and b['payment_status']!='UNPAID':
+        days_before=(date.fromisoformat(str(b['check_in'])[:10])-date.today()).days
+        if days_before>=2:refund=float(b['deposit_amount'])
+    return {'allowed':allowed,'refundAmount':refund,
+            'policy':'Chưa đặt cọc: hủy không phát sinh hoàn tiền. Đã đặt cọc: hoàn cọc nếu còn ít nhất 2 ngày trước ngày nhận; dưới 2 ngày không hoàn cọc. Đơn đang lưu trú hoặc đã kết thúc không thể hủy.'}
 
 def cancel(ctx,data):
     require(data,"bookingId")
@@ -149,12 +175,10 @@ def cancel(ctx,data):
     with transaction() as (conn,cur):
         cur.execute("SELECT * FROM bookings WHERE id=%s FOR UPDATE", (b["id"],))
         b = cur.fetchone()
-        if b["booking_status"] not in ("WAITING_DEPOSIT","PENDING_APPROVAL","APPROVED"):
+        terms=cancellation_terms(b)
+        if not terms['allowed']:
             raise AppError("Đơn không thể hủy ở trạng thái hiện tại")
-        refund = 0
-        if b["payment_status"] != "UNPAID":
-            days_before = (date.fromisoformat(str(b["check_in"])[:10]) - date.today()).days
-            refund = float(b["deposit_amount"]) if days_before >= 2 else 0
+        refund=terms['refundAmount']
         cur.execute("UPDATE bookings SET booking_status='CANCELLED',cancel_reason=%s,refund_amount=%s WHERE id=%s",
                     (data.get("reason") or "Khách hủy",refund,b["id"]))
         release_promotion(cur, b)

@@ -4,6 +4,11 @@ Mỗi action được gửi qua TCP bằng JSON Lines. Server xác thực token 
 
 Các route bổ sung cho luồng tạo phòng kèm ảnh và duyệt:
 
+- `BOOKING_MY_LIST` trả thêm `homestay_id`, địa chỉ/khu vực và tiền cọc để hiển thị thẻ chuyến đi.
+- `BOOKING_DETAIL` chỉ trả đơn của chính Customer, kèm `room` (thông tin hiện tại kể cả bài không công khai) và `cancellation` (`allowed`, `refundAmount` dự kiến, `policy`). Giá, ngày và dịch vụ của đơn không lấy lại từ giá phòng hiện tại.
+- `BOOKING_ROOM_PHOTO`: chỉ Customer sở hữu đơn; nhận `bookingId`, `photoIndex`, tùy chọn `thumbnail: true`. Homestay được suy ra từ đơn đã kiểm tra quyền, bỏ qua `homestayId` do Client gửi. Được đọc cả khi bài không còn APPROVED; không thay quyền của `HOMESTAY_PHOTO` công khai hoặc `LISTING_PHOTO` cho Chủ nhà/Quản lý.
+- `BOOKING_CANCEL` giữ quy tắc hiện có của báo cáo: chỉ hủy trước lưu trú, hoàn cọc khi còn ít nhất 2 ngày; tính lại quyền/trạng thái và khoản hoàn dưới khóa dòng trong transaction. Preview không phải cam kết số tiền nếu trạng thái đã thay đổi.
+
 - `MANAGER_LISTING_PENDING`, `MANAGER_LISTING_APPROVE`, `MANAGER_LISTING_REJECT`: chỉ Quản lý được phân công; xem bài PENDING và duyệt hoặc yêu cầu sửa kèm lý do. Approve/Reject dùng `homestayId`, Reject cần `reason`. Admin không có route duyệt bài; gọi route của Quản lý cũng bị từ chối tại Server.
 - `LISTING_PHOTO`: Chủ nhà sở hữu hoặc Quản lý được phân công; xem ảnh kể cả bài chưa duyệt. `HOMESTAY_PHOTO` vẫn công khai nhưng chỉ cho bài đã duyệt. Hai route nhận `homestayId`, `photoIndex` và tùy chọn `thumbnail: true`.
 - `HOST_HOMESTAY_CREATE`: có thể gửi thêm `imageBase64` (ảnh JPG/PNG/WebP tối đa 10 MB). `HOST_PHOTO_UPLOAD` đổi ảnh sau khi tạo, cùng giới hạn và kiểm tra quyền sở hữu.

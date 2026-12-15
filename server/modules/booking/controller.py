@@ -7,6 +7,7 @@ def handle(action,ctx,data):
         "BOOKING_DECLARE_GUESTS":lambda:service.declare_guests(ctx,data),
         "BOOKING_MY_LIST":lambda:service.my_list(ctx),
         "BOOKING_DETAIL":lambda:service.detail(ctx,data),
+        "BOOKING_ROOM_PHOTO":lambda:service.room_photo(ctx,data),
         "BOOKING_CANCEL":lambda:service.cancel(ctx,data),
         "REVIEW_CREATE":lambda:service.review_create(ctx,data),
         "REVIEW_UPDATE":lambda:service.review_update(ctx,data),

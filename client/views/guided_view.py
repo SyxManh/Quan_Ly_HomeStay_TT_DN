@@ -28,7 +28,7 @@ class ClientView(BaseView):
         self.list_action=None; self.ready=False; self.field_groups=[]; self._form_columns=None
         self.gallery_rows=[]; self.gallery_columns=0; self._gallery_job=None; self.photo_cache={}; self.search_advanced=False
         self._detail_horizontal=None;self.detail_encoded=None
-        self.detail_data=None;self.refresh_snapshot=None;self._refresh_job=None
+        self.detail_data=None;self.refresh_snapshot=None;self._refresh_job=None;self.booked_room_context=None;self.trip_notice=''
         self.pending_booking_id=None;self.pending_booking_room=None;self.booking_dialog=None;self.detail_photo_action='HOMESTAY_PHOTO'
         super().__init__()
         self.filter_toggle=ttk.Button(self.submit.master,text='Lọc theo giá',style='Quiet.TButton',command=self.toggle_price_filters)
@@ -111,6 +111,7 @@ class ClientView(BaseView):
         if not self.auto_refresh.get() or self.busy or self.booking_dialog or not self.controller.session or not self.refresh_snapshot or not self.current:return
         action,values,payload=self.refresh_snapshot
         if self.current[1]!=action or action not in REFRESH_ACTIONS or self.values()!=values:return
+        if action=='BOOKING_MY_LIST' and self.tabs.select()!=str(self.gallerytab):return
         self.work(lambda:self.controller.request(action,payload),lambda r:self.receive(action,r))
 
     def export_current(self):
@@ -165,6 +166,7 @@ class ClientView(BaseView):
             self.drafts[self.current[1]]={k:v for k,v in self.values().items() if 'password' not in k.lower()}
         self.current=item; self.inputs={}; self.maps={}; self.field_groups=[]; self._form_columns=None
         action=item[1]; title=nav_title(action,item[0]); self.heading.configure(text=title)
+        if action!='BOOKING_MY_LIST':self.trip_notice=''
         compact=action in ('HOMESTAY_SEARCH','HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING') or not item[2]
         self.hero.configure(height=80 if compact else 102)
         if compact:self.eyebrow.place_forget()
@@ -357,10 +359,26 @@ class ClientView(BaseView):
         _,action,fields=self.current
         try: data=parse_fields(fields,self.values())
         except ValueError as e: messagebox.showerror('Dữ liệu chưa hợp lệ',str(e)); return
-        if action in ('BOOKING_CANCEL','RECEPTION_BOOKING_REJECT','RECEPTION_CHECKOUT','ADMIN_USER_LOCK','ADMIN_USER_SET_ROLE','ADMIN_SCOPE_ASSIGN','MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT'):
+        if action=='BOOKING_CANCEL':
+            self.work(lambda:self.controller.request('BOOKING_DETAIL',{'bookingId':data['bookingId']}),lambda r:self.confirm_booking_cancel(data,r))
+            return
+        if action in ('RECEPTION_BOOKING_REJECT','RECEPTION_CHECKOUT','ADMIN_USER_LOCK','ADMIN_USER_SET_ROLE','ADMIN_SCOPE_ASSIGN','MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT'):
             if not messagebox.askyesno('Xác nhận',self.current[0]+' với mục đã chọn?'): return
         if action in REFRESH_ACTIONS:self.refresh_snapshot=(action,self.values(),dict(data))
         self.work(lambda:self.controller.request(action,data),lambda r:self.receive(action,r))
+
+    def confirm_booking_cancel(self,data,response):
+        if not response.get('success'):self.receive('BOOKING_DETAIL',response);return
+        booking=response['data'];terms=booking.get('cancellation',{})
+        if not terms.get('allowed'):
+            self.result_status.set('Đơn không còn ở trạng thái cho phép hủy.');self.show_status();return
+        room=booking.get('room') or {}
+        text=(f"Hủy đơn #{booking['id']} · {room.get('title','Chỗ nghỉ đã đặt')}?\n"
+              f"Ngày ở: {booking['check_in']} → {booking['check_out']}\n\n"
+              'Hoàn cọc dự kiến: '+display('amount',terms['refundAmount'])+'\n'+terms['policy']+
+              '\n\nSố tiền thực tế được kiểm tra lại khi hủy. Bạn có chắc muốn hủy đơn này?')
+        if messagebox.askyesno('Xác nhận hủy phòng đã đặt',text):
+            self.work(lambda:self.controller.request('BOOKING_CANCEL',data),lambda r:self.receive('BOOKING_CANCEL',r))
 
     def clear_results(self):
         if self.booking_dialog:
@@ -369,6 +387,7 @@ class ClientView(BaseView):
         self.maps={}; self.selected={}; self.history={}; self.drafts={}; self.row_data={}; self.list_action=None; self.current=None
         self.gallery_rows=[]; self.photo_cache.clear()
         self.detail_data=None;self.refresh_snapshot=None
+        self.booked_room_context=None;self.trip_notice=''
         self.pending_booking_id=None;self.pending_booking_room=None
         if self.ready:
             self.detail_actions.pack_forget()
@@ -420,6 +439,9 @@ class ClientView(BaseView):
             return
         if action=='HOST_HOMESTAY_CREATE':
             self.navigate('HOST_HOMESTAY_LIST');self.drafts.pop(action,None);return
+        if action=='BOOKING_CANCEL':
+            self.trip_notice=str(response.get('message','Đã hủy đơn.'))
+            self.selected.pop('bookingId',None);self.drafts.pop(action,None);self.navigate('BOOKING_MY_LIST');return
         if action in ('MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT'):
             self.selected.pop('homestayId',None)
             self.navigate('MANAGER_LISTING_PENDING')
@@ -466,7 +488,11 @@ class ClientView(BaseView):
                 ttk.Button(self.quick,text=text,command=callback).pack(side='left',padx=2)
         if action=='HOMESTAY_SEARCH':self.bookable_toggle.pack(side='right',padx=8)
         else:self.bookable_toggle.pack_forget();self.bookable_only.set(False)
-        if field=='homestayId': self.render_cards(rows); self.tabs.select(0)
+        room_sorts=['Phòng đặt được trước','Tên chỗ nghỉ A → Z','Giá: thấp đến cao','Giá: cao đến thấp']
+        sort_values=['Đơn mới nhất','Ngày nhận phòng gần nhất'] if action=='BOOKING_MY_LIST' else room_sorts
+        self.sort_picker.configure(values=sort_values)
+        if self.sort_order.get() not in sort_values:self.sort_order.set(sort_values[0])
+        if field=='homestayId' or action=='BOOKING_MY_LIST': self.render_cards(rows); self.tabs.select(0)
         else: self.tabs.select(1)
         if action=='HOMESTAY_SEARCH':
             self.historybar.pack_forget();self.quick.pack_forget()
@@ -476,6 +502,8 @@ class ClientView(BaseView):
         for title,a in getattr(self,'history_actions',{}).items():
             if a==action: self.history_picker.set(title)
         if not rows: self.result_status.set('Không có kết quả trong phạm vi hoặc bộ lọc hiện tại.')
+        if action=='BOOKING_MY_LIST' and self.trip_notice:
+            self.result_status.set(self.trip_notice);self.show_status()
         if action=='HOST_HOMESTAY_LIST':
             pending=sum(r.get('status') in ('PENDING','NEEDS_REVISION') for r in rows)
             if pending:
@@ -501,13 +529,16 @@ class ClientView(BaseView):
         columns=3 if width>=1050 else 2 if width>=640 else 1
         card_width=max(240,(width-18*columns)//columns)
         query=self.normalized(self.gallery_search.get().strip())
-        rows=[r for r in self.gallery_rows if not query or query in self.normalized(str(r.get('title',''))+' '+str(r.get('address','')))]
+        trips=self.list_action=='BOOKING_MY_LIST'
+        rows=[r for r in self.gallery_rows if not query or query in self.normalized(str(r.get('homestay' if trips else 'title',''))+' '+str(r.get('address','')))]
         def price(row):
             try:return float(row.get('price_per_night') or 0)
             except (ValueError,TypeError):return 0
         if self.bookable_only.get():rows=[r for r in rows if price(r)>0 and r.get('status')=='APPROVED']
         order=self.sort_order.get()
-        if order.startswith('Giá:'):
+        if trips:
+            rows.sort(key=lambda r:(str(r.get('check_in','')),r['id']) if order=='Ngày nhận phòng gần nhất' else -int(r['id']))
+        elif order.startswith('Giá:'):
             rows.sort(key=lambda r:(price(r)<=0, price(r) if 'thấp đến cao' in order else -price(r)))
         elif order=='Phòng đặt được trước':rows.sort(key=lambda r:(price(r)<=0,self.normalized(r.get('title',''))))
         else:rows.sort(key=lambda r:self.normalized(r.get('title','')))
@@ -515,13 +546,14 @@ class ClientView(BaseView):
         for widget in self.cards.winfo_children():widget.destroy()
         for i in range(6):self.cards.columnconfigure(i,weight=1 if i<columns else 0,uniform='rooms' if i<columns else '')
         self.gallery_columns=columns
-        self.tabs.tab(0,text=f'Chỗ nghỉ ({len(rows)})')
-        self.card_booking_buttons={}
+        self.tabs.tab(0,text=('Chuyến đi' if trips else 'Chỗ nghỉ')+f' ({len(rows)})')
+        self.card_booking_buttons={};self.trip_buttons={}
         if not rows:
             empty=ttk.Frame(self.cards,padding=(30,35)); empty.grid(sticky='ew')
             moderation=self.list_action=='MANAGER_LISTING_PENDING' and not query
-            ttk.Label(empty,text='Không có bài đăng chờ duyệt' if moderation else 'Chưa có chỗ nghỉ phù hợp',font=(self.ui_font,17,'bold'),foreground=C['ink']).pack(anchor='w')
-            ttk.Label(empty,text='Chỉ bài PENDING của chỗ nghỉ được phân công xuất hiện tại đây. Chủ nhà gán Quản lý trong Quản lý nhân sự → Gán nhân sự.' if moderation else 'Thử điều chỉnh bộ lọc hoặc xóa từ khóa tìm nhanh.',style='Muted.TLabel').pack(anchor='w',pady=8)
+            ttk.Label(empty,text='Bạn chưa có chuyến đi nào' if trips else 'Không có bài đăng chờ duyệt' if moderation else 'Chưa có chỗ nghỉ phù hợp',font=(self.ui_font,17,'bold'),foreground=C['ink']).pack(anchor='w')
+            ttk.Label(empty,text='Chọn chỗ nghỉ để bắt đầu chuyến đi. Đơn đã đặt sẽ xuất hiện ở đây cùng ảnh phòng.' if trips and not query else 'Chỉ bài PENDING của chỗ nghỉ được phân công xuất hiện tại đây. Chủ nhà gán Quản lý trong Quản lý nhân sự → Gán nhân sự.' if moderation else 'Thử điều chỉnh bộ lọc hoặc xóa từ khóa tìm nhanh.',style='Muted.TLabel').pack(anchor='w',pady=8)
+            if trips and not query:ttk.Button(empty,text='Tìm phòng',command=lambda:self.navigate('HOMESTAY_SEARCH'),style='Primary.TButton').pack(anchor='w',pady=8)
             if query:ttk.Button(empty,text='Xóa tìm nhanh',command=lambda:self.gallery_search.set('')).pack(anchor='w',pady=8)
             return
         for i,row in enumerate(rows):
@@ -540,17 +572,20 @@ class ClientView(BaseView):
                 art.create_text(22,image_height//2-10,text='Chỗ nghỉ của bạn',anchor='w',fill=C['green'],font=(self.ui_font,15,'bold'))
                 art.create_text(22,image_height//2+18,text='Cơ sở chưa cung cấp ảnh',anchor='w',fill=C['muted'],font=(self.ui_font,9))
             district=str(row.get('district') or 'Đà Nẵng')
-            badge=tk.Label(art,text=district,bg='white',fg=C['ink'],font=(self.ui_font,8,'bold'),padx=9,pady=4)
+            badge=tk.Label(art,text=display('booking_status',row.get('booking_status')) if trips else district,bg='white',fg=C['ink'],font=(self.ui_font,8,'bold'),padx=9,pady=4)
             badge.place(x=10,y=10)
             customer=not self.controller.session or self.controller.session.role=='CUSTOMER'
-            if customer:
+            if trips:
+                button=ttk.Button(art,text='Xem phòng',command=lambda bid=row['id']:self.open_booked_room(bid),style='Primary.TButton')
+                button.place(relx=1,x=-9,y=9,anchor='ne');self.trip_buttons[row['id']]={'room':button}
+            elif customer:
                 available=price(row)>0 and row.get('status')=='APPROVED'
                 button=ttk.Button(art,text='Đặt phòng' if available else 'Liên hệ báo giá',style='Primary.TButton' if available else 'TButton',
                                   command=(lambda r=row:self.card_book(r)) if available else (lambda r=row:self.card_detail(r)))
                 button.place(relx=1,x=-9,y=9,anchor='ne');self.card_booking_buttons[row['id']]=button
             if row.get('_photo_count',0)>1:
                 tk.Label(art,text=str(row['_photo_count'])+' ảnh',bg=C['nav'],fg='white',font=(self.ui_font,8),padx=7,pady=3).place(relx=1,rely=1,x=-9,y=-9,anchor='se')
-            title=str(row.get('title') or 'Chỗ nghỉ')
+            title=str(row.get('homestay' if trips else 'title') or 'Chỗ nghỉ')
             parts=title.split(' · ',1)
             tk.Label(card,text=parts[0],bg='white',fg=C['ink'],font=(self.ui_font,13,'bold'),
                      wraplength=image_width,anchor='w',justify='left').pack(fill='x',pady=(10,3))
@@ -559,19 +594,27 @@ class ClientView(BaseView):
                          anchor='w',justify='left').pack(fill='x',pady=(0,5))
             has_price=price(row)>0
             price_bar=tk.Frame(card,bg='white');price_bar.pack(fill='x',pady=(0,2))
-            tk.Label(price_bar,text=display('price_per_night',row.get('price_per_night')),bg='white',fg=C['green'],
+            tk.Label(price_bar,text=display('total_amount',row.get('total_amount')) if trips else display('price_per_night',row.get('price_per_night')),bg='white',fg=C['green'],
                      font=(self.ui_font,15,'bold'),anchor='w').pack(side='left')
             source='Nguồn chính thức:' in str(row.get('description',''))
             note='Giá tham khảo / đêm · Cần xác nhận' if source and has_price else '/ đêm' if has_price else 'Chưa có giá xác nhận · Chưa mở đặt trực tuyến'
+            if trips:note=f"Đơn #{row['id']} · {row.get('check_in','')} → {row.get('check_out','')}"
             tk.Label(card,text=note,bg='white',fg=C['muted'],font=(self.ui_font,8),anchor='w',wraplength=image_width,justify='left').pack(fill='x',pady=(0,8))
             tk.Label(card,text=str(row.get('address','')),bg='white',fg=C['muted'],font=(self.ui_font,9),
                      wraplength=image_width,justify='left',anchor='w').pack(fill='x',pady=(0,4))
             meta=f"Tối đa {row.get('max_guests','—')} khách"
+            if trips:meta=f"{row.get('guest_count','—')} khách · "+display('payment_status',row.get('payment_status'))
             if self.controller.session and self.controller.session.role!='CUSTOMER':meta+='  ·  '+display('status',row.get('status'))
             tk.Label(card,text=meta,bg='white',fg='#59735d',font=(self.ui_font,9),anchor='w').pack(fill='x')
             tk.Frame(card,bg=C['line'],height=1).pack(fill='x',pady=8)
             buttons=ttk.Frame(card,style='Surface.TFrame');buttons.pack(fill='x')
-            ttk.Button(buttons,text='Xem phòng  →',command=lambda r=row:self.card_detail(r)).pack(side='left',fill='x',expand=True)
+            if trips:
+                button=ttk.Button(buttons,text='Chi tiết đơn',command=lambda bid=row['id']:self.open_booking_detail(bid))
+                button.pack(side='left',fill='x',expand=True);self.trip_buttons[row['id']]['detail']=button
+                if row.get('booking_status') in ('WAITING_DEPOSIT','PENDING_APPROVAL','APPROVED'):
+                    button=ttk.Button(buttons,text='Hủy đơn',style='Danger.TButton',command=lambda bid=row['id']:self.cancel_selected_booking(bid))
+                    button.pack(side='right',padx=(5,0));self.trip_buttons[row['id']]['cancel']=button
+            else:ttk.Button(buttons,text='Xem phòng  →',command=lambda r=row:self.card_detail(r)).pack(side='left',fill='x',expand=True)
             if self.controller.session and self.controller.session.role=='MANAGER' and row.get('status')=='PENDING':
                 ttk.Button(buttons,text='Duyệt',style='Primary.TButton',command=lambda r=row:self.moderate_room(r)).pack(side='right',padx=(7,0))
 
@@ -607,6 +650,30 @@ class ClientView(BaseView):
         if row.get('status')!='APPROVED': self.render_detail(row); return
         self.work(lambda:self.controller.request('HOMESTAY_DETAIL',{'homestayId':row['id']}),lambda r:self.receive('HOMESTAY_DETAIL',r))
 
+    def open_booking_detail(self,booking_id):
+        if self.busy:return
+        self.selected['bookingId']=booking_id
+        self.work(lambda:self.controller.request('BOOKING_DETAIL',{'bookingId':booking_id}),lambda r:self.receive('BOOKING_DETAIL',r))
+
+    def open_booked_room(self,booking_id):
+        if self.busy:return
+        self.selected['bookingId']=booking_id
+        def received(response):
+            if not response.get('success'):self.receive('BOOKING_DETAIL',response);return
+            booking=response['data'];room=booking.get('room')
+            if not room:
+                self.result_status.set('Không còn thông tin phòng. Bạn vẫn có thể xem thông tin và xử lý đơn đã đặt.');self.show_status()
+                self.render_detail(booking);return
+            room={**room,'_photo':booking.get('_photo'),'_photo_count':booking.get('_photo_count',0)}
+            self.form_shell.pack_forget()
+            self.render_detail(room,booking_context=booking)
+        self.work(lambda:self.controller.request('BOOKING_DETAIL',{'bookingId':booking_id}),received)
+
+    def cancel_selected_booking(self,booking_id):
+        if self.busy:return
+        self.selected['bookingId']=booking_id
+        self.navigate('BOOKING_CANCEL')
+
     def card_book(self,row):
         if self.busy: return
         if 'price_per_night' in row and float(row.get('price_per_night') or 0)<=0:
@@ -630,8 +697,9 @@ class ClientView(BaseView):
         self.selected['homestayId']=row['id']
         self.navigate('MANAGER_LISTING_REJECT' if reject else 'MANAGER_LISTING_APPROVE')
 
-    def render_detail(self,data,focus=True):
+    def render_detail(self,data,focus=True,booking_context=None):
         self.detail_data=data
+        self.booked_room_context=booking_context
         self.render_detail_actions(data)
         if hasattr(self,'photo_label'):
             self.photo_label.configure(image=''); self.photo_label.image=None
@@ -641,8 +709,10 @@ class ClientView(BaseView):
                     self.detail_encoded=data['_photo'];self.paint_detail_photo()
                 except (tk.TclError,ValueError,OSError): pass
             if hasattr(self,'photo_controls'):
-                self.detail_photo_id=data.get('id') if isinstance(data,dict) and data.get('_photo') else None
-                self.detail_photo_action='LISTING_PHOTO' if isinstance(data,dict) and data.get('status') in ('PENDING','NEEDS_REVISION') else 'HOMESTAY_PHOTO'
+                booked=booking_context or (data if isinstance(data,dict) and data.get('homestay_id') and 'booking_status' in data else None)
+                self.detail_photo_id=(booked['id'] if booked else data.get('id')) if isinstance(data,dict) and data.get('_photo') else None
+                self.detail_photo_field='bookingId' if booked else 'homestayId'
+                self.detail_photo_action='BOOKING_ROOM_PHOTO' if booked else 'LISTING_PHOTO' if isinstance(data,dict) and data.get('status') in ('PENDING','NEEDS_REVISION') else 'HOMESTAY_PHOTO'
                 self.detail_photo_index=0
                 self.detail_photo_count=data.get('_photo_count',1) if self.detail_photo_id else 0
                 self.show_photo_page({'photoCount':self.detail_photo_count,'photoIndex':0})
@@ -661,6 +731,19 @@ class ClientView(BaseView):
     def render_detail_actions(self,data):
         for child in self.detail_actions.winfo_children():child.destroy()
         self.detail_actions.pack_forget()
+        booking=self.booked_room_context or (data if isinstance(data,dict) and data.get('homestay_id') and 'booking_status' in data else None)
+        if booking and self.controller.session and self.controller.session.role=='CUSTOMER':
+            self.detail_actions.pack(fill='x',before=self.detail_split)
+            bid=booking['id']
+            if self.booked_room_context:
+                ttk.Label(self.detail_actions,text=f'Phòng của đơn #{bid} · Ảnh/thông tin hiện tại; giá và lịch ở theo đơn.',style='SurfaceMuted.TLabel',wraplength=390).pack(side='left',fill='x',expand=True)
+                ttk.Button(self.detail_actions,text='Về chi tiết đơn',command=lambda:self.open_booking_detail(bid)).pack(side='right')
+            else:
+                ttk.Label(self.detail_actions,text=f'Đơn #{bid} · '+display('booking_status',booking['booking_status']),style='SurfaceMuted.TLabel',wraplength=300).pack(side='left',fill='x',expand=True)
+                ttk.Button(self.detail_actions,text='Xem phòng đã đặt',style='Primary.TButton',command=lambda:self.open_booked_room(bid)).pack(side='right')
+            if booking['booking_status'] in ('WAITING_DEPOSIT','PENDING_APPROVAL','APPROVED'):
+                ttk.Button(self.detail_actions,text='Đặt nhầm? Hủy đơn',style='Danger.TButton',command=lambda:self.cancel_selected_booking(bid)).pack(side='right',padx=6)
+            return
         if not isinstance(data,dict) or 'price_per_night' not in data or not data.get('id'):return
         self.detail_actions.pack(fill='x',before=self.detail_split)
         status=data.get('status');session=self.controller.session
@@ -723,8 +806,9 @@ class ClientView(BaseView):
         if not 0<=index<self.detail_photo_count: return
         def receive(response):
             if response.get('success'): self.show_photo_page(response['data'])
+            elif response.get('code') in ('SESSION_EXPIRED','SESSION_REVOKED'):self.receive(self.detail_photo_action,response)
             else: messagebox.showerror('Ảnh phòng',response.get('message','Không tải được ảnh'))
-        self.work(lambda:self.controller.request(self.detail_photo_action,{'homestayId':self.detail_photo_id,'photoIndex':index}),receive)
+        self.work(lambda:self.controller.request(self.detail_photo_action,{self.detail_photo_field:self.detail_photo_id,'photoIndex':index}),receive)
 
     def cover_image(self,encoded,width,height,crop=True):
         key=(hash(encoded),int(width),int(height),crop)
