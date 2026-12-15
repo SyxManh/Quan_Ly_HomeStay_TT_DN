@@ -1,4 +1,6 @@
 import json
+import re
+import unicodedata
 from common.form_rules import validate_fields
 from server.database.connection import fetch_one, fetch_all, execute, transaction
 from server.core.errors import AppError, require, ok
@@ -10,21 +12,36 @@ def _decode_list(value):
     except Exception:
         return []
 
+def _location_pattern(value):
+    text=unicodedata.normalize('NFC',' '.join(str(value).split())).casefold()
+    text=re.sub(r'^(?:(?:quận|quan|q\.?|thành phố|thanh pho|tp\.?|đường|duong|đ\.|d\.|phố|pho)\s+)+','',text)
+    text=text.replace('đ','d')
+    return '%'+text.replace('!','!!').replace('%','!%').replace('_','!_')+'%'
+
+
+def _location_condition(columns):
+    # Schema is utf8mb4. Explicit collation ignores accents/case; Đ needs folding separately.
+    return '('+' OR '.join("REPLACE(REPLACE("+column+",'Đ','D'),'đ','d') COLLATE utf8mb4_unicode_ci LIKE %s ESCAPE '!'"
+                           for column in columns)+')'
+
+
 def search(data):
     sql = "SELECT * FROM homestays WHERE status='APPROVED'"
     args = []
     if data.get('minPrice') or data.get('maxPrice'):
         sql += ' AND price_per_night>0'
-    if data.get("district"):
-        sql += " AND district=%s"; args.append(data["district"])
+    if str(data.get('district') or '').strip():
+        sql += ' AND '+_location_condition(('district','address'))
+        args.extend([_location_pattern(data['district'])]*2)
     if data.get("guests"):
         sql += " AND max_guests>=%s"; args.append(int(data["guests"]))
     if data.get("minPrice"):
         sql += " AND price_per_night>=%s"; args.append(float(data["minPrice"]))
     if data.get("maxPrice"):
         sql += " AND price_per_night<=%s"; args.append(float(data["maxPrice"]))
-    if data.get("landmark"):
-        sql += " AND nearby_landmarks LIKE %s"; args.append("%" + str(data["landmark"]) + "%")
+    if str(data.get('landmark') or '').strip():
+        sql += ' AND '+_location_condition(('nearby_landmarks','address'))
+        args.extend([_location_pattern(data['landmark'])]*2)
     rows = fetch_all(sql + " ORDER BY created_at DESC", tuple(args))
     execute("UPDATE app_meta SET meta_value=meta_value+1 WHERE meta_key='visits'")
     return ok(rows)

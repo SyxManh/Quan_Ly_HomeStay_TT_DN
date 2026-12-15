@@ -5,6 +5,9 @@ Chạy `BAT_DAU_TAI_DAY.bat` sau khi giải nén toàn bộ ZIP. Giữ cửa s�
 ## Tìm và đặt chỗ nghỉ
 
 - Chọn **Khám phá chỗ nghỉ** trong thanh bên. Khu vực, số khách, địa danh và bộ lọc giá được gửi đến máy chủ khi bấm **Tìm chỗ nghỉ**. Để trống để xem toàn bộ danh mục trong phạm vi được phép.
+- **Khu vực / thành phố:** nhập `Hải Châu`, `Đà Nẵng` hoặc không dấu như `hai chau`, `da nang`. Tìm khớp một phần trong khu vực và địa chỉ đã lưu.
+- **Địa danh / tên đường:** nhập `Cầu Rồng`, `Chợ Hàn`, `Bạch Đằng`, `Nguyễn Văn Linh` hoặc không dấu. Tìm trong danh sách địa danh và địa chỉ; không tính khoảng cách thực tế trên bản đồ.
+- Các bộ lọc kết hợp bằng điều kiện **đồng thời**. Ví dụ đã chọn Hải Châu thì địa danh/tên đường cũng phải khớp chính phòng đó. Xóa các ô còn lại nếu muốn thử từng bộ lọc; lọc giá sẽ bỏ qua phòng chưa có báo giá.
 - Bấm **Lọc theo giá** để mở mức giá từ/đến. Thu gọn bộ lọc vẫn giữ các giá trị đã nhập; trở lại trang tìm kiếm sẽ mở lại bộ lọc đang có giá trị.
 - **Tìm nhanh** lọc theo tên hoặc địa chỉ trong kết quả vừa tải; có thể gõ không dấu. Xóa ô này để xem lại tất cả kết quả. Sắp xếp theo tên hoặc giá; phòng cần liên hệ báo giá luôn ở cuối khi sắp theo giá.
 - Bấm **Xem phòng** để đọc thông tin, nguồn và ghi chú giá. Dùng **Ảnh trước / Ảnh tiếp** để xem toàn bộ ảnh của phòng; ảnh chi tiết giữ nguyên khung hình.

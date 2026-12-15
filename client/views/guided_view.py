@@ -167,7 +167,7 @@ class ClientView(BaseView):
                      'serviceIds':'Dịch vụ bổ sung · chọn nhiều','requestId':'Yêu cầu dịch vụ','declarationId':'Hồ sơ lưu trú',
                      'reviewId':'Đánh giá','taskId':'Công việc','incidentId':'Sự cố','userId':'Tài khoản',
                      'minPrice':'Giá từ (đ/đêm)','maxPrice':'Giá đến (đ/đêm)','guests':'Số khách' if kind!='guests' else 'Khách lưu trú',
-                     'district':'Khu vực','landmark':'Gần địa danh'}.get(key,original)
+                     'district':'Khu vực / thành phố','landmark':'Địa danh / tên đường'}.get(key,original)
             ttk.Label(group,text=caption+('' if optional else ' *'),style='Surface.TLabel',font=(self.ui_font,9,'bold')).pack(anchor='w',pady=(0,5))
             field=ttk.Frame(group,style='Surface.TFrame'); field.pack(fill='x')
             opts=choices(action,key,original)
@@ -188,6 +188,8 @@ class ClientView(BaseView):
             if key in date_keys:ttk.Button(field,text='Lịch',command=lambda w=widget:DatePicker(w) if not self.busy else None,width=4).pack(side='right',padx=(5,0))
             helper=''
             if kind=='guests':helper='Mỗi dòng: Họ tên | CCCD · Nhập đủ số khách trong đơn.'
+            elif action=='HOMESTAY_SEARCH' and key=='district':helper='VD: Hải Châu, Đà Nẵng hoặc hai chau.'
+            elif action=='HOMESTAY_SEARCH' and key=='landmark':helper='VD: Cầu Rồng, Chợ Hàn, Bạch Đằng · Có thể gõ không dấu.'
             elif key in date_keys:helper='Định dạng YYYY-MM-DD hoặc chọn trong lịch.'
             elif kind=='csv':helper='Nhiều giá trị: phân cách bằng dấu phẩy.'
             elif kind=='photo':helper='Ảnh PNG tối đa 180 KB, tối đa 2048 × 2048.'
@@ -207,7 +209,7 @@ class ClientView(BaseView):
                 self.filter_toggle.configure(text='Ẩn bộ lọc giá' if self.search_advanced else 'Lọc theo giá')
                 self.filter_toggle.pack(side='right')
             else:self.filter_toggle.pack_forget()
-        self.form_hint.configure(text='Có thể để trống bộ lọc để xem tất cả chỗ nghỉ.' if action=='HOMESTAY_SEARCH' else 'Các trường có dấu * là bắt buộc.' if item[2] else '')
+        self.form_hint.configure(text='Các bộ lọc kết hợp với nhau. Để trống để xem tất cả.' if action=='HOMESTAY_SEARCH' else 'Các trường có dấu * là bắt buộc.' if item[2] else '')
         self.reflow_form(self.canvas.winfo_width())
         self.canvas.yview_moveto(0)
         if self.ready and self.controller.client:

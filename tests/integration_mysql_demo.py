@@ -262,6 +262,22 @@ try:
             print('DESKTOP_MYSQL_PASS: real login, scoped dashboard, CSV export and logout through GUI worker/TCP')
         finally:
             app.controller.disconnect();app.destroy();del app;gc.collect()
+    # A dedicated location row verifies MySQL collation and literal LIKE patterns in CI.
+    admin.commit()
+    cur.execute("SELECT id FROM users WHERE email='host@homestay.vn'")
+    owner=cur.fetchone()[0]
+    cur.execute("""INSERT INTO homestays(host_id,title,address,district,price_per_night,max_guests,nearby_landmarks,status)
+        VALUES(%s,'Location regression','123 Bạch Đằng, Hải Châu, Đà Nẵng','Hải Châu',500000,4,%s,'APPROVED')""",
+        (owner,'["Chợ Hàn","Cầu Rồng"]'))
+    search_id=cur.lastrowid;admin.commit()
+    for query in ({'district':'Đà Nẵng'},{'district':'da nang'},{'district':'Quận Hải Châu'},
+                  {'landmark':'Bạch Đằng'},{'landmark':'bach dang'},{'landmark':'đường Bạch Đằng'},
+                  {'landmark':'cau rong'},{'district':'da nang','landmark':'cho han'}):
+        assert search_id in {r['id'] for r in call(customer,'HOMESTAY_SEARCH',query)},query
+    assert not call(customer,'HOMESTAY_SEARCH',{'landmark':'%'})
+    assert not call(customer,'HOMESTAY_SEARCH',{'district':"' OR 1=1 --"})
+    assert search_id not in {r['id'] for r in call(customer,'HOMESTAY_SEARCH',{'district':'Thanh Khê','landmark':'Bạch Đằng'})}
+    print('LOCATION_SEARCH_PASS: city, district, street, accents, prefixes and literal wildcard inputs')
     print('CONCURRENCY_PASS: 2 clients, 1 booking and 1 deposit; scoped/date-filtered reports and session revocation passed')
     print(f'MYSQL_TCP_INTEGRATION_PASS: {checks} action assertions plus ledger and scope assertions')
 finally:

@@ -42,6 +42,24 @@ def main():
         client.connect()
         response = client.send('HOMESTAY_SEARCH', {})
         assert response['success'] and len(response['data']) == 54
+        # Search the actual bundled data, including Vietnamese Đ and ordinary street prefixes.
+        def search(data):
+            response=client.send('HOMESTAY_SEARCH',data)
+            assert response['success'],response
+            return response['data']
+        for area in ('Hải Châu','hai chau','Quận Hải Châu','Đà Nẵng','da nang','TP. Đà Nẵng','  Đà   Nẵng  '):
+            assert len(search({'district':area}))==54,area
+        for query,address in (('Bạch Đằng','Bạch Đằng'),('bach dang','Bạch Đằng'),('đường Bạch Đằng','Bạch Đằng'),
+                              ('Nguyễn Văn Linh','Nguyễn Văn Linh'),('nguyen van linh','Nguyễn Văn Linh')):
+            expected=sum(address in room['address'] or any(address in v for v in room['nearby_landmarks']) for room in catalog['rooms'])
+            rows=search({'landmark':query})
+            assert len(rows)==expected and expected>0,(query,len(rows),expected)
+        expected=sum('Cầu Rồng' in room['nearby_landmarks'] for room in catalog['rooms'])
+        assert len(search({'landmark':'cau rong'}))==expected>0
+        assert not search({'district':'Thanh Khê','landmark':'Bạch Đằng'})
+        assert not search({'landmark':'%'}), 'A literal percent sign must not match every room'
+        assert not search({'district':"' OR 1=1 --"})
+        print('LOCATION_SEARCH_PASS: city/district/street/landmark; accents, prefixes, literal wildcards and combined filters')
         for room in catalog['rooms']:
             hid = links[room['source_key']]
             for index, photo in enumerate(room['images']):
