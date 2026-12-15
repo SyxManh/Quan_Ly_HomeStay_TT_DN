@@ -92,14 +92,15 @@ def finance_view(ctx,data):
     if data.get("to"): sql+=" AND DATE(p.created_at)<=%s"; args.append(data["to"])
     rows=fetch_all(sql+" ORDER BY p.created_at DESC",tuple(args))
     totals={}
-    for r in rows: totals[r["payment_type"]]=totals.get(r["payment_type"],0)+float(r["amount"])
+    for r in rows:
+        if r['status']=='SUCCESS':totals[r["payment_type"]]=totals.get(r["payment_type"],0)+float(r["amount"])
     return ok({"payments":rows,"deposits":totals.get("DEPOSIT",0),"remaining":totals.get("REMAINING",0),
-               "refunds":totals.get("REFUND",0),"unreconciled":sum(1 for r in rows if not r["reconciled"])})
+               "refunds":totals.get("REFUND",0),"unreconciled":sum(1 for r in rows if not r["reconciled"] and r['status']=='SUCCESS')})
 
 def reconcile(ctx,data):
     from server.core.scope import scope_clause
     scope,args=scope_clause(ctx,"b.homestay_id")
-    sql="UPDATE payments p JOIN bookings b ON b.id=p.booking_id SET p.reconciled=1 WHERE p.reconciled=0 AND "+scope
+    sql="UPDATE payments p JOIN bookings b ON b.id=p.booking_id SET p.reconciled=1 WHERE p.status='SUCCESS' AND p.reconciled=0 AND "+scope
     if data.get("from"): sql+=" AND DATE(p.created_at)>=%s"; args.append(data["from"])
     if data.get("to"): sql+=" AND DATE(p.created_at)<=%s"; args.append(data["to"])
     with transaction() as (conn,cur):

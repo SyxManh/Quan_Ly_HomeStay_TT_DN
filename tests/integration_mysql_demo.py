@@ -15,7 +15,7 @@ import mysql.connector
 from dotenv import load_dotenv
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-args=argparse.ArgumentParser(); args.add_argument('--env',required=True); args=args.parse_args()
+args=argparse.ArgumentParser(); args.add_argument('--env',required=True);args.add_argument('--gui',action='store_true');args=args.parse_args()
 load_dotenv(args.env)
 db_name='homestay_test_'+uuid.uuid4().hex[:12]
 assert re.fullmatch(r'homestay_test_[a-f0-9]{12}',db_name)
@@ -155,6 +155,114 @@ try:
     assert float(call(customer,'BOOKING_DETAIL',{'bookingId':full_bid})['remaining_amount'])==0
     call(customer,'REVIEW_CREATE',{'bookingId':full_bid,'rating':5,'comment':'Integration test'})
     assert call(customer,'HOMESTAY_DETAIL',{'homestayId':full})['averageRating']==5
+
+    # Two TCP clients race for the same dates, then for the same deposit.
+    from concurrent.futures import ThreadPoolExecutor
+    racers=[]
+    for _ in range(2):
+        racer=TCPClient(*server.server_address);racer.connect();racer.token=customer.token
+        racers.append(racer);clients.append(racer)
+    race_date=date.today()+timedelta(days=40)
+    race_data={'homestayId':full,'checkIn':str(race_date),'checkOut':str(race_date+timedelta(days=2)),'guestCount':1}
+    def race(action,data):
+        barrier=threading.Barrier(2)
+        def send(client):
+            barrier.wait(timeout=5)
+            return client.send(action,data)
+        with ThreadPoolExecutor(max_workers=2) as pool:return list(pool.map(send,racers))
+    responses=race('BOOKING_CREATE',race_data);checks+=2
+    assert sum(bool(r['success']) for r in responses)==1,responses
+    race_bid=next(r['data']['bookingId'] for r in responses if r['success'])
+    admin.commit();cur.execute('SELECT COUNT(*) FROM bookings WHERE homestay_id=%s AND check_in=%s',(full,str(race_date)))
+    assert cur.fetchone()[0]==1
+    responses=race('BOOKING_PAY_DEPOSIT',{'bookingId':race_bid,'method':'VIETQR'});checks+=2
+    assert sum(bool(r['success']) for r in responses)==1,responses
+    admin.commit();cur.execute("SELECT COUNT(*) FROM payments WHERE booking_id=%s AND payment_type='DEPOSIT'",(race_bid,))
+    assert cur.fetchone()[0]==1
+    call(customer,'BOOKING_CANCEL',{'bookingId':race_bid})
+
+    # Charts and exports must reflect scoped, successful ledger entries and exact date filters.
+    admin.commit()
+    cur.execute("SELECT SUM(CASE WHEN payment_type='REFUND' THEN -amount ELSE amount END) FROM payments WHERE booking_id=%s AND status='SUCCESS'",(full_bid,))
+    net=float(cur.fetchone()[0])
+    cur.execute("INSERT INTO payments(booking_id,payment_type,method,amount,status,created_at) VALUES(%s,'REMAINING','ONLINE',99999999,'FAILED','2000-01-01')",(full_bid,));admin.commit()
+    period={'from':str(date.today()),'to':str(date.today())}
+    report=call(manager,'MANAGER_STATS',period)
+    assert report['totalRevenue']==net and sum(r['netRevenue'] for r in report['monthlyRevenue'])==net
+    assert len(report['monthlyRevenue'])==12
+    assert sum(r['count'] for r in report['bookingStatuses'])==report['totalBookings']
+    empty_period=call(manager,'MANAGER_STATS',{'from':'2000-01-01','to':'2000-01-01'})
+    assert empty_period['totalBookings']==0 and empty_period['totalRevenue']==0
+    finance=call(manager,'MANAGER_FINANCE_VIEW')
+    assert finance['deposits']+finance['remaining']-finance['refunds']==net
+    assert any(p['status']=='FAILED' for p in finance['payments'])
+    assert call(host,'HOST_REVENUE',period)['totalRevenue']>=net
+    assert call(root,'ADMIN_VIEW_STATS',period)['totalRevenue']>=net
+    call(staff,'ADMIN_VIEW_STATS',{},False)
+
+    # Password changes revoke other clients; lock/unlock or role changes never resurrect an old token.
+    account={'fullName':'Session test','email':'session-test@example.test','phone':'0900099999','cccd':'000000008888','password':'test-old-123'}
+    uid=call(customer,'AUTH_REGISTER',account)['id']
+    sessions=[]
+    for _ in range(2):
+        client=TCPClient(*server.server_address);client.connect();clients.append(client);sessions.append(client)
+        client.token=call(client,'AUTH_LOGIN',{'account':account['email'],'password':account['password']})['token']
+    one,two=sessions
+    call(one,'AUTH_CHANGE_PASSWORD',{'oldPassword':account['password'],'newPassword':'test-new-123'})
+    call(one,'BOOKING_MY_LIST')
+    denied=two.send('BOOKING_MY_LIST',{});checks+=1
+    assert not denied['success'] and denied['code']=='SESSION_EXPIRED'
+    call(root,'ADMIN_USER_LOCK',{'userId':uid})
+    call(root,'ADMIN_USER_UNLOCK',{'userId':uid})
+    call(one,'BOOKING_MY_LIST',{},False)
+    one.token=call(one,'AUTH_LOGIN',{'account':account['email'],'password':'test-new-123'})['token']
+    call(root,'ADMIN_USER_SET_ROLE',{'userId':uid,'role':'HOST'})
+    call(one,'BOOKING_MY_LIST',{},False)
+    login=call(one,'AUTH_LOGIN',{'account':account['email'],'password':'test-new-123'})
+    one.token=login['token'];assert login['user']['role']=='HOST'
+    assert call(one,'HOST_HOMESTAY_LIST')==[]
+    from server.core import security
+    security._sessions[one.token]['expires_at']=0
+    denied=one.send('HOST_HOMESTAY_LIST',{});checks+=1
+    assert not denied['success'] and denied['code']=='SESSION_EXPIRED'
+    admin.commit();cur.execute("SELECT id FROM users WHERE role='ADMIN' AND status='ACTIVE'")
+    admins=cur.fetchall();assert len(admins)==1
+    call(root,'ADMIN_USER_SET_ROLE',{'userId':admins[0][0],'role':'CUSTOMER'},False)
+
+    if args.gui:
+        # Exercise the actual desktop controller + worker queue + TCP + MySQL together.
+        import time,gc,tempfile,csv
+        from unittest.mock import patch
+        from client.views.guided_view import ClientView
+        app=ClientView();app.withdraw()
+        def idle():
+            deadline=time.monotonic()+20
+            while app.busy:
+                assert time.monotonic()<deadline,'Desktop request timed out'
+                app.update();time.sleep(.01)
+            app.update()
+        try:
+            app.controller.connect(*server.server_address);app.connected()
+            app.inputs['account'].insert(0,'host@homestay.vn');app.inputs['password'].insert(0,'123456')
+            app.submit_request();idle()
+            assert app.controller.session.role=='HOST'
+            app.navigate('HOST_REVENUE')
+            for key in ('from','to'):app.inputs[key].insert(0,str(date.today()))
+            app.submit_request();idle()
+            assert app.tabs.select()==str(app.analytics)
+            assert app.analytics.data['totalRevenue']>=net
+            with tempfile.TemporaryDirectory() as folder:
+                report_path=str(Path(folder)/'report.csv')
+                with patch('client.views.guided_view.filedialog.asksaveasfilename',return_value=report_path),\
+                     patch('client.views.guided_view.messagebox.showinfo'):
+                    app.export_current()
+                with open(report_path,encoding='utf-8-sig',newline='') as stream:assert len(list(csv.reader(stream)))>12
+            app.navigate('AUTH_LOGOUT');app.submit_request();idle()
+            assert app.controller.session is None and app.analytics.data is None
+            print('DESKTOP_MYSQL_PASS: real login, scoped dashboard, CSV export and logout through GUI worker/TCP')
+        finally:
+            app.controller.disconnect();app.destroy();del app;gc.collect()
+    print('CONCURRENCY_PASS: 2 clients, 1 booking and 1 deposit; scoped/date-filtered reports and session revocation passed')
     print(f'MYSQL_TCP_INTEGRATION_PASS: {checks} action assertions plus ledger and scope assertions')
 finally:
     for client in clients: client.close()

@@ -5,11 +5,19 @@ import math
 import base64
 import io
 import json
-from common.ui_theme import COLORS as C, RoundedPanel
+from datetime import datetime
+from common.ui_theme import COLORS as C, RoundedPanel, initials
 from client.views.date_picker import DatePicker
 from client.views.gui_view import ClientView as BaseView
 from client.views.presentation import label,display,choices,is_reference,entity_field,option_label,detail_text,nav_title,choice_title
 from client.controllers.gui_controller import parse_fields
+from client.views.analytics_view import AnalyticsView
+from client.views.report_export import write_csv
+
+REPORT_ACTIONS={'HOST_REVENUE','MANAGER_STATS','ADMIN_VIEW_STATS'}
+REFRESH_ACTIONS=REPORT_ACTIONS|{'BOOKING_MY_LIST','HOST_HOMESTAY_LIST','HOST_BOOKING_LIST',
+    'RECEPTION_PENDING_LIST','RECEPTION_STAYING_LIST','STAFF_TASK_LIST','MANAGER_LISTING_PENDING',
+    'MANAGER_TASK_LIST','MANAGER_INCIDENT_LIST','POLICE_LIST','SERVICE_REQUEST_LIST'}
 
 
 class ClientView(BaseView):
@@ -18,8 +26,11 @@ class ClientView(BaseView):
         self.list_action=None; self.ready=False; self.field_groups=[]; self._form_columns=None
         self.gallery_rows=[]; self.gallery_columns=0; self._gallery_job=None; self.photo_cache={}; self.search_advanced=False
         self._detail_horizontal=None;self.detail_encoded=None
+        self.detail_data=None;self.refresh_snapshot=None;self._refresh_job=None
         super().__init__()
         self.filter_toggle=ttk.Button(self.submit.master,text='Lọc theo giá',style='Quiet.TButton',command=self.toggle_price_filters)
+        self.export_button=ttk.Button(self.submit.master,text='Xuất CSV',style='Quiet.TButton',command=self.export_current,state='disabled')
+        self.export_button.pack(side='right',padx=(8,0))
         self.historybar=ttk.Frame(self.results)
         self.historybar.pack(fill='x',before=self.tabs,pady=(0,7))
         ttk.Label(self.historybar,text='Đã xem',style='Muted.TLabel',font=(self.ui_font,9)).pack(side='left',padx=(0,9))
@@ -27,6 +38,8 @@ class ClientView(BaseView):
         self.history_picker.pack(side='left'); self.history_picker.bind('<<ComboboxSelected>>',self.restore_history)
         self.reload=ttk.Button(self.historybar,text='↻  Tải lại',command=self.reload_current,style='Quiet.TButton')
         self.reload.pack(side='right')
+        self.auto_refresh=tk.BooleanVar(value=True)
+        ttk.Checkbutton(self.historybar,text='Tự cập nhật 30s',variable=self.auto_refresh).pack(side='right',padx=12)
         self.quick=ttk.Frame(self.results); self.quick.pack(fill='x',before=self.tabs,pady=(0,6))
         self.gallerytab=ttk.Frame(self.tabs); self.tabs.insert(0,self.gallerytab,text='Chỗ nghỉ')
         self.gallery_toolbar=ttk.Frame(self.gallerytab,padding=(0,12,0,8)); self.gallery_toolbar.pack(fill='x')
@@ -63,15 +76,39 @@ class ClientView(BaseView):
         self.photo_next.pack(side='left')
         self.detail_photo_id=None; self.detail_photo_index=0; self.detail_photo_count=0
         self.detail_split.bind('<Configure>',self.detail_resized)
+        self.analytics=AnalyticsView(self.tabs);self.tabs.add(self.analytics,text='Tổng quan',state='hidden')
         self.show_photo_page({}); self.ready=True
+        self._refresh_job=self.after(30000,self.refresh_readonly)
         self.bind('<MouseWheel>',self.scroll_at_pointer,add='+')
         self.bind('<Button-4>',self.scroll_at_pointer,add='+')
         self.bind('<Button-5>',self.scroll_at_pointer,add='+')
 
     def reload_current(self):
         if not self.current or self.busy:return
-        if any(is_reference(self.current[1],f[0]) for f in self.current[2]):self.load_choices()
+        if any(is_reference(self.current[1],f[0]) for f in self.current[2]):self.load_choices(then_submit=True)
         else:self.submit_request()
+
+    def refresh_readonly(self):
+        self._refresh_job=self.after(30000,self.refresh_readonly)
+        if not self.auto_refresh.get() or self.busy or not self.controller.session or not self.refresh_snapshot or not self.current:return
+        action,values,payload=self.refresh_snapshot
+        if self.current[1]!=action or action not in REFRESH_ACTIONS or self.values()!=values:return
+        self.work(lambda:self.controller.request(action,payload),lambda r:self.receive(action,r))
+
+    def export_current(self):
+        if self.busy:return
+        tab=self.tabs.select()
+        data=self.analytics.data if tab==str(self.analytics) else self.detail_data if tab==str(self.detail_tab) else list(self.row_data.values())
+        if tab==str(self.gallerytab):data=getattr(self,'visible_gallery_rows',self.gallery_rows)
+        if data is None or data==[]:
+            messagebox.showinfo('Xuất báo cáo','Chưa có dữ liệu trong trang đang xem.');return
+        path=filedialog.asksaveasfilename(title='Xuất dữ liệu trang đang xem',defaultextension='.csv',
+            initialfile='F5_'+datetime.now().strftime('%Y%m%d_%H%M%S')+'.csv',filetypes=[('CSV cho Excel','*.csv')])
+        if not path:return
+        try:
+            n=write_csv(path,data)
+            messagebox.showinfo('Đã xuất CSV',f'Đã lưu {n} dòng dữ liệu. Tệp dùng UTF-8 và mở được trong Excel.')
+        except (OSError,ValueError) as exc:messagebox.showerror('Không xuất được CSV',str(exc))
 
     def toggle_price_filters(self):
         self.search_advanced=not self.search_advanced;self._form_columns=None
@@ -85,7 +122,7 @@ class ClientView(BaseView):
     def scroll_at_pointer(self,event):
         widget=self.winfo_containing(event.x_root,event.y_root)
         while widget is not None:
-            if widget in (self.gallery,self.menu,self.canvas,self.output):
+            if widget in (self.gallery,self.menu,self.canvas,self.output,self.analytics.canvas):
                 direction=-1 if getattr(event,'num',None)==4 else 1 if getattr(event,'num',None)==5 else (-1 if event.delta>0 else 1)
                 widget.yview_scroll(direction*3,'units')
                 return 'break'
@@ -225,7 +262,7 @@ class ClientView(BaseView):
             elif w: w.set('')
         self.load_choices()
 
-    def load_choices(self):
+    def load_choices(self,then_submit=False):
         if self.busy or not self.current or not self.controller.client: return
         action=self.current[1]; keys=[f[0] for f in self.current[2] if is_reference(action,f[0])]
         wanted={**self.drafts.get(action,{}),**{k:str(v) for k,v in self.selected.items()},**{k:v for k,v in self.values().items() if v}}
@@ -233,10 +270,13 @@ class ClientView(BaseView):
             result={}
             for key in keys:
                 r=self.controller.request('UI_OPTIONS',{'targetAction':action,'field':key,'homestayId':wanted.get('homestayId'),'bookingId':wanted.get('bookingId')})
+                if r.get('code') in ('SESSION_EXPIRED','SESSION_REVOKED'):return {'_auth_error':r}
                 if not r.get('success'): raise ValueError(r.get('message','Không tải được lựa chọn'))
                 result[key]=r.get('data') or []
             return result
         def loaded(result):
+            if '_auth_error' in result:
+                self.receive('UI_OPTIONS',result['_auth_error']);return
             for key,rows in result.items():
                 w=self.inputs[key]; mapping={option_label(row):str(row['id']) for row in rows}; self.maps[key]=mapping
                 matches=set(str(wanted.get(key,'')).split(','))
@@ -250,6 +290,7 @@ class ClientView(BaseView):
                     w.configure(values=([''] if optional else [])+list(mapping))
                     w.set(next((text for text,value in mapping.items() if value in matches),''))
             self.result_status.set('Chọn theo tên. Dịch vụ được lọc theo Homestay hoặc đơn đã chọn.')
+            if then_submit:self.submit_request()
         self.work(fetch,loaded)
 
     def submit_request(self):
@@ -259,13 +300,16 @@ class ClientView(BaseView):
         except ValueError as e: messagebox.showerror('Dữ liệu chưa hợp lệ',str(e)); return
         if action in ('BOOKING_CANCEL','RECEPTION_BOOKING_REJECT','RECEPTION_CHECKOUT','ADMIN_USER_LOCK','ADMIN_USER_SET_ROLE','ADMIN_SCOPE_ASSIGN'):
             if not messagebox.askyesno('Xác nhận',self.current[0]+' với mục đã chọn?'): return
+        if action in REFRESH_ACTIONS:self.refresh_snapshot=(action,self.values(),dict(data))
         self.work(lambda:self.controller.request(action,data),lambda r:self.receive(action,r))
 
     def clear_results(self):
         super().clear_results()
         self.maps={}; self.selected={}; self.history={}; self.drafts={}; self.row_data={}; self.list_action=None; self.current=None
         self.gallery_rows=[]; self.photo_cache.clear()
+        self.detail_data=None;self.refresh_snapshot=None
         if self.ready:
+            self.analytics.clear();self.tabs.tab(self.analytics,state='hidden');self.export_button.configure(state='disabled')
             self.gallery_search.set('')
             self.photo_label.configure(image=''); self.photo_label.image=None
             self.detail_encoded=None
@@ -279,10 +323,16 @@ class ClientView(BaseView):
     def receive(self,action,response):
         self.result_status.set(str(response.get('message') or ('Đã cập nhật.' if response.get('success') else 'Không thực hiện được.')))
         if not response.get('success'):
+            if response.get('code') in ('SESSION_EXPIRED','SESSION_REVOKED'):
+                self.clear_results();self.build_menu();self.navigate('AUTH_LOGIN')
+                self.result_status.set(str(response.get('message','Phiên đã hết hạn. Hãy đăng nhập lại.')))
             self.result_label.configure(foreground=C['error'])
             self.result_label.pack(anchor='w',before=self.results,pady=(2,9))
             return
         self.result_label.configure(foreground=C['muted'])
+        if action=='AUTH_UPDATE_PROFILE' and self.controller.session:
+            name=self.controller.session.user.get('fullName','Thành viên')
+            self.identity.set(name);self.avatar.configure(text=initials(name))
         if action in ('AUTH_LOGIN','AUTH_LOGOUT'):
             self.clear_results(); self.build_menu()
             session=self.controller.session
@@ -291,6 +341,12 @@ class ClientView(BaseView):
                 self.navigate(landing[session.role])
             return
         data=response.get('data')
+        if data is not None:self.export_button.configure(state='normal')
+        if action in REPORT_ACTIONS and isinstance(data,dict):
+            self.render_detail(data,False)
+            self.analytics.render(data);self.tabs.tab(self.analytics,state='normal');self.tabs.select(self.analytics)
+            self.quick.pack_forget();self.historybar.pack(fill='x',before=self.tabs,pady=(0,7));self.result_label.pack_forget()
+            return
         if isinstance(data,list):
             self.result_label.pack_forget()
             self.history[action]=data
@@ -360,6 +416,7 @@ class ClientView(BaseView):
         if order.startswith('Giá:'):
             rows.sort(key=lambda r:(price(r)<=0, price(r) if 'thấp đến cao' in order else -price(r)))
         else:rows.sort(key=lambda r:self.normalized(r.get('title','')))
+        self.visible_gallery_rows=list(rows)
         for widget in self.cards.winfo_children():widget.destroy()
         for i in range(6):self.cards.columnconfigure(i,weight=1 if i<columns else 0,uniform='rooms' if i<columns else '')
         self.gallery_columns=columns
@@ -451,6 +508,7 @@ class ClientView(BaseView):
         self.selected['homestayId']=row['id']; self.navigate('BOOKING_CREATE')
 
     def render_detail(self,data,focus=True):
+        self.detail_data=data
         if hasattr(self,'photo_label'):
             self.photo_label.configure(image=''); self.photo_label.image=None
             self.detail_encoded=None
@@ -546,6 +604,9 @@ class ClientView(BaseView):
         return img
 
     def destroy(self):
+        if self._refresh_job:
+            try:self.after_cancel(self._refresh_job)
+            except tk.TclError:pass
         if self._gallery_job:
             try:self.after_cancel(self._gallery_job)
             except tk.TclError:pass

@@ -2,7 +2,7 @@ name: Homestay integration
 
 on:
   push:
-    branches: [main, codex/integrate-homestay-members, codex/redesign-homestay-desktop]
+    branches: [main, 'codex/**']
   pull_request:
 
 permissions:
@@ -44,4 +44,4 @@ jobs:
           DB_PASSWORD: homestay_ci_only
         run: |
           printf '# Credentials supplied through the CI environment\n' > /tmp/homestay-ci.env
-          python -B tests/integration_mysql_demo.py --env /tmp/homestay-ci.env
+          xvfb-run -a python -B tests/integration_mysql_demo.py --env /tmp/homestay-ci.env --gui

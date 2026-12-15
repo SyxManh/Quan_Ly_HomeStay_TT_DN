@@ -102,7 +102,7 @@ class ClientView(tk.Tk):
         self.table.configure(yscrollcommand=sy.set,xscrollcommand=sx.set)
         tab.rowconfigure(0,weight=1); tab.columnconfigure(0,weight=1)
         self.table.tag_configure('even',background='#f8faf6')
-        raw=ttk.Frame(self.tabs,style='Surface.TFrame'); self.tabs.add(raw,text='Thông tin chi tiết')
+        raw=ttk.Frame(self.tabs,style='Surface.TFrame'); self.tabs.add(raw,text='Thông tin chi tiết');self.detail_tab=raw
         self.detail_split=ttk.Frame(raw,style='Surface.TFrame'); self.detail_split.pack(fill='both',expand=True)
         self.detail_media=ttk.Frame(self.detail_split,style='Surface.TFrame',width=400,height=280)
         self.detail_media.pack_propagate(False)

@@ -58,7 +58,8 @@ class ClientHandler(socketserver.StreamRequestHandler):
                     result = dispatch(message)
                     response = {"request_id": request_id, **result}
                 except (AppError, ValueError) as exc:
-                    response = {"request_id": request_id, "success": False, "message": str(exc), "data": None}
+                    response = {"request_id": request_id, "success": False, "message": str(exc),
+                                "code":getattr(exc,'code','INVALID_REQUEST'),"data": None}
                 except Exception as exc:
                     # Do not log exception values: DB errors can contain personal data.
                     logging.error("Xử lý thất bại | client=%s | action=%s | loại lỗi=%s", peer, action, type(exc).__name__)

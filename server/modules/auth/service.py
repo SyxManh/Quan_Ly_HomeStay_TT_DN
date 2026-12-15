@@ -1,7 +1,7 @@
 import re
 from server.database.connection import fetch_one, execute
 from server.core.errors import AppError, require, ok
-from server.core.security import hash_password, verify_password, issue_token, revoke_token
+from server.core.security import hash_password, verify_password, issue_token, revoke_token, revoke_user_tokens
 from server.modules.common import public_user
 
 def _valid_phone(phone):
@@ -69,4 +69,5 @@ def change_password(ctx, data):
         raise AppError("Mật khẩu mới tối thiểu 6 ký tự")
     execute("UPDATE users SET password_hash=%s WHERE id=%s",
             (hash_password(str(data["newPassword"])), ctx["user"]["id"]))
-    return ok(None, "Đã đổi mật khẩu")
+    revoke_user_tokens(ctx['user']['id'],keep_token=ctx.get('token'))
+    return ok(None, "Đã đổi mật khẩu và đăng xuất các phiên khác")

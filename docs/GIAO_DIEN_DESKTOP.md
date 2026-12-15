@@ -34,6 +34,16 @@ Bấm trạng thái kết nối ở góc trên để mở địa chỉ/cổng ho
 
 Cửa sổ Server có trạng thái TCP, MySQL, số Client và số yêu cầu thực tế; các nút khởi động, dừng, kiểm tra MySQL và xóa phần nhật ký đang hiển thị. Xóa hiển thị không xóa dữ liệu nghiệp vụ.
 
+## Dashboard, xuất dữ liệu và phiên
+
+Chủ nhà dùng **Doanh thu**, Quản lý dùng **Tổng quan hoạt động**, Admin dùng **Tổng quan hệ thống**. Chọn ngày rồi gửi yêu cầu để xem thu ròng, cọc, thu còn lại và hoàn tiền. Biểu đồ hiển thị tối đa 12 tháng kết thúc ở ngày đến; tất cả số đều áp dụng phạm vi Server và chỉ tính giao dịch thành công. Có thể mở lại tab **Thông tin chi tiết** để đối chiếu dữ liệu.
+
+**Xuất CSV** xuất đúng tab đang xem: thẻ phòng đang lọc nhanh, danh sách, chi tiết hoặc dashboard. File có UTF-8 BOM, bỏ mật khẩu/token/ảnh base64; số 0 đầu và chuỗi có thể trở thành công thức được thêm dấu nháy đơn để Excel không tự chuyển đổi. Dashboard có nhóm tổng hợp, trạng thái và dòng thu theo tháng trong cùng file.
+
+**Tự cập nhật 30s** chỉ gửi lại các truy vấn đọc đã chọn, bỏ qua khi bận hoặc khi sửa biểu mẫu. Bỏ chọn để ngừng cập nhật. Đây là polling, không phải thông báo đẩy. **Tải lại** sẽ tải cả lựa chọn tham chiếu và danh sách tương ứng.
+
+Mọi vai trò đều có **Hồ sơ cá nhân / Đổi mật khẩu**. Phiên tối đa 8 giờ; đổi mật khẩu đăng xuất các phiên khác. Khi bị khóa hoặc đổi vai trò, token cũ bị thu hồi và không sống lại sau khi mở khóa. Giao diện trở về đăng nhập và xóa kết quả phiên khi nhận thông báo hết hạn.
+
 ## Kiểm tra khi sửa giao diện
 
 ```powershell

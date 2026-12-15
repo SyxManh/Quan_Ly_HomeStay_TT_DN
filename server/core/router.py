@@ -80,15 +80,15 @@ def dispatch(message):
     if permission != PUBLIC:
         user = get_session(token)
         if not user:
-            raise AppError("Chưa đăng nhập hoặc phiên đã hết hạn")
+            raise AppError("Chưa đăng nhập hoặc phiên đã hết hạn. Vui lòng đăng nhập lại.",code='SESSION_EXPIRED')
         current = fetch_one("SELECT id, role, status FROM users WHERE id=%s", (user["id"],))
         if not current or current["status"] != "ACTIVE":
-            raise AppError("Tài khoản đã bị khóa hoặc không còn tồn tại")
+            raise AppError("Tài khoản đã bị khóa hoặc không còn tồn tại",code='SESSION_REVOKED')
         if current["role"] != user["role"]:
-            raise AppError("Quyền tài khoản đã thay đổi, vui lòng đăng nhập lại")
+            raise AppError("Quyền tài khoản đã thay đổi, vui lòng đăng nhập lại",code='SESSION_REVOKED')
         if permission != ANY and current["role"] not in permission:
             raise AppError("Bạn không có quyền thực hiện thao tác này")
-        ctx = {"user": user}
+        ctx = {"user": user,"token":token}
 
     if action == "UI_OPTIONS":
         from server.core.lookups import options

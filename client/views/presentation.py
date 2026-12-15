@@ -55,6 +55,11 @@ def choice_title(key, value):
     return fixed.get(value,STATES.get(value,value))
 
 LABELS = {
+ 'totalRevenue':'Thu ròng (đ)','deposits':'Đã thu cọc (đ)','remaining':'Đã thu còn lại (đ)','refunds':'Đã hoàn (đ)',
+ 'totalBookings':'Tổng đơn trong kỳ','assignedHomestays':'Chỗ nghỉ trong phạm vi','approvedHomestays':'Chỗ nghỉ đã duyệt',
+ 'users':'Tài khoản','visits':'Lượt tìm kiếm','monthlyRevenue':'Thu theo tháng','bookingStatuses':'Trạng thái đơn',
+ 'netRevenue':'Thu ròng (đ)','month':'Tháng','count':'Số đơn','period':'Kỳ báo cáo','chartPeriod':'Khoảng biểu đồ',
+ 'generatedAt':'Thời điểm tạo','section':'Nhóm dữ liệu',
  'id':'Mã','title':'Tên Homestay','homestay':'Homestay','address':'Địa chỉ','district':'Khu vực',
  'price_per_night':'Giá mỗi đêm','price':'Giá','max_guests':'Sức chứa','description':'Mô tả',
  'amenities':'Tiện ích','nearby_landmarks':'Địa danh gần đây','nearbyLandmarks':'Địa danh gần đây',

@@ -163,19 +163,9 @@ def booking_guests(ctx, data):
     guests = fetch_all("SELECT full_name,cccd FROM booking_guests WHERE booking_id=%s", (b["id"],))
     return ok({"guestCount": b["guest_count"], "guests": guests})
 
-def revenue(ctx):
-    ids = assigned_homestay_ids(ctx["user"]["id"])
-    # Chủ nhà xem theo homestay sở hữu; nhân viên không có quyền xem doanh thu.
-    if ctx["user"]["role"] == "HOST":
-        ids = [r["id"] for r in fetch_all("SELECT id FROM homestays WHERE host_id=%s", (ctx["user"]["id"],))]
-    if not ids:
-        return ok({"totalRevenue": 0, "deposits": 0, "remaining": 0, "refunds": 0})
-    marks = ",".join(["%s"] * len(ids))
-    rows = fetch_all(f"""SELECT p.payment_type,SUM(p.amount) AS total FROM payments p
-        JOIN bookings b ON b.id=p.booking_id WHERE b.homestay_id IN ({marks}) GROUP BY p.payment_type""", tuple(ids))
-    sums = {r["payment_type"]: float(r["total"] or 0) for r in rows}
-    return ok({"totalRevenue": sums.get("DEPOSIT",0)+sums.get("REMAINING",0)-sums.get("REFUND",0),
-               "deposits": sums.get("DEPOSIT",0),"remaining": sums.get("REMAINING",0),"refunds": sums.get("REFUND",0)})
+def revenue(ctx,data=None):
+    from server.modules.report.analytics import overview
+    return overview(ctx,data or {})
 
 def service_create(ctx, data):
     validate_fields(data)

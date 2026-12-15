@@ -49,6 +49,11 @@ class GuiController:
             elif action == 'AUTH_LOGOUT':
                 self.client.token = None
                 self.session = None
+            elif action=='AUTH_UPDATE_PROFILE' and self.session:
+                self.session.user.update(response.get('data') or {})
+        elif response.get('code') in ('SESSION_EXPIRED','SESSION_REVOKED'):
+            self.client.token=None
+            self.session=None
         return response
 
 

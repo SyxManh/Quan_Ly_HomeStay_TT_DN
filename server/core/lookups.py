@@ -14,7 +14,9 @@ def options(message, data):
     if user:
         current = fetch_one('SELECT id,role,status FROM users WHERE id=%s',(user['id'],))
         if not current or current['status']!='ACTIVE' or current['role']!=user['role']:
-            raise AppError('Phiên đã thay đổi, vui lòng đăng nhập lại')
+            raise AppError('Phiên đã thay đổi, vui lòng đăng nhập lại',code='SESSION_REVOKED')
+    if permission != PUBLIC and not user:
+        raise AppError('Phiên đã hết hạn, vui lòng đăng nhập lại',code='SESSION_EXPIRED')
     if permission != PUBLIC and (not user or (permission != ANY and user['role'] not in permission)):
         raise AppError('Bạn không có quyền xem danh sách này')
     ctx={'user':user} if user else None

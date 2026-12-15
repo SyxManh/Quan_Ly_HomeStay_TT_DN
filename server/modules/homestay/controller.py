@@ -17,7 +17,7 @@ def handle(action, ctx, data):
         "HOST_CALENDAR_ADJUST": lambda: service.calendar_adjust(ctx,data),
         "HOST_BOOKING_LIST": lambda: service.host_booking_list(ctx,data),
         "HOST_BOOKING_GUESTS": lambda: service.booking_guests(ctx,data),
-        "HOST_REVENUE": lambda: service.revenue(ctx),
+        "HOST_REVENUE": lambda: service.revenue(ctx,data),
         "HOST_SERVICE_CREATE": lambda: service.service_create(ctx,data),
         "HOST_SERVICE_LIST": lambda: service.service_list(ctx,data),
         "HOST_SERVICE_UPDATE": lambda: service.service_update(ctx,data),

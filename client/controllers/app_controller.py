@@ -58,7 +58,7 @@ MENUS={
  ("Theo dõi đặt phòng",[
   ("Danh sách đơn","HOST_BOOKING_LIST",[F("homestayId","Mã Homestay (bỏ trống xem tất cả)",True),F("status","Lọc trạng thái",True)]),
   ("Xem khách trong đơn","HOST_BOOKING_GUESTS",[F("bookingId","Mã đơn")]),
-  ("Doanh thu","HOST_REVENUE",[])]),
+  ("Doanh thu","HOST_REVENUE",[F("from","Từ ngày",True),F("to","Đến ngày",True)])]),
  ("Quản lý dịch vụ",[
   ("Thêm dịch vụ","HOST_SERVICE_CREATE",[F("homestayId","Mã Homestay"),F("serviceName","Tên dịch vụ"),N("price","Giá"),F("unit","Đơn vị",True)]),
   ("Danh sách dịch vụ","HOST_SERVICE_LIST",[F("homestayId","Mã Homestay")]),
@@ -196,7 +196,11 @@ def run_app(client):
         item_choice=choose(title,[i[0] for i in items],back="Quay lại")
         if item_choice==0: continue
         if item_choice<0: continue
-        _run_item(client,items[item_choice-1],session)
+        response=_run_item(client,items[item_choice-1],session)
+        if response.get('code') in ('SESSION_EXPIRED','SESSION_REVOKED'):
+            client.token=None;session=None
+        elif items[item_choice-1][1]=='AUTH_UPDATE_PROFILE' and response.get('success'):
+            session.user.update(response.get('data') or {})
 
 
 # Additive menus: console and Tkinter share the same action definitions.
@@ -206,3 +210,10 @@ MENUS['HOST'][0][1].append(('Cập nhật ảnh bìa PNG','HOST_PHOTO_UPLOAD',[F
 MENUS['ADMIN'].append(('Phạm vi phụ trách',[
     ('Gán / gỡ phạm vi Quản lý và Công an','ADMIN_SCOPE_ASSIGN',[F('userId','Tài khoản'),F('homestayId','Homestay'),F('action','ASSIGN / REMOVE')]),
     ('Danh sách phân công','ADMIN_SCOPE_LIST',[])]))
+
+# Account controls are available to every role; do not duplicate Customer's existing group.
+for role,groups in MENUS.items():
+    if role!='CUSTOMER':
+        groups.append(('Hồ sơ cá nhân',[
+            ('Cập nhật hồ sơ','AUTH_UPDATE_PROFILE',[F('fullName','Họ tên',True),F('phone','Số điện thoại',True),F('cccd','CCCD',True)]),
+            ('Đổi mật khẩu','AUTH_CHANGE_PASSWORD',[P('oldPassword','Mật khẩu cũ'),P('newPassword','Mật khẩu mới')])]))

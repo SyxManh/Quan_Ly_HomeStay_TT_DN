@@ -28,6 +28,10 @@ Admin phân công Quản lý/Công an qua **Phạm vi phụ trách**; Chủ nhà
 
 Client và Server dùng giao diện xanh ngọc thống nhất, thẻ phòng có ảnh, bố cục tự điều chỉnh theo chiều rộng cửa sổ và bảng dữ liệu đầy đủ. Nhấn **Ctrl+F** để tìm chức năng, dùng **Lịch** để chọn ngày, mở **Lọc theo giá** khi cần. Tìm nhanh và sắp xếp trên thẻ phòng không làm mất danh sách hoặc dữ liệu đang nhập. [Hướng dẫn giao diện](docs/GIAO_DIEN_DESKTOP.md) giải thích thao tác cho từng vai trò.
 
+Chủ nhà mở **Doanh thu**, Quản lý/Admin mở **Tổng quan hoạt động / Tổng quan hệ thống** để xem thẻ số liệu và biểu đồ thu ròng theo tháng. **Xuất CSV** xuất dữ liệu trong tab đang xem, có tiếng Việt và mở được bằng Excel. Một số danh sách nghiệp vụ tự cập nhật sau 30 giây; có thể tắt và không gửi lại thao tác ghi. Phiên đăng nhập tự hết hạn sau 8 giờ.
+
+[Kịch bản demo và câu hỏi bảo vệ](docs/DEMO_VA_BAO_VE.md) · [Đối chiếu với dự án tham khảo](docs/SO_SANH_SMART_PARKING.md)
+
 ## Dùng MySQL đã cấu hình
 
 Chạy setup.bat, sao chép .env.example thành .env, cấu hình tài khoản MySQL và chạy database/schema.sql. Sau đó:
@@ -54,7 +58,7 @@ Lịch sử các nhánh được giữ qua merge commit. [Ghi chú tích hợp](
 
 ```powershell
 python -B -m unittest discover -s tests -v
-python -B tests/integration_mysql_demo.py --env DUONG_DAN_ENV_KIEM_THU
+python -B tests/integration_mysql_demo.py --env DUONG_DAN_ENV_KIEM_THU --gui
 python -B tests/integration_portable_catalog.py
 ```
 

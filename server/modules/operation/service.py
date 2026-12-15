@@ -135,24 +135,8 @@ def promo_update(data):
     return ok({"code":p["code"],"isActive":active},"Đã cập nhật voucher")
 
 def stats(ctx,data):
-    if ctx["user"]["role"] != "ADMIN":
-        from server.modules.payment.service import finance_view
-        scope,args=scope_clause(ctx,"homestay_id")
-        n=fetch_one("SELECT COUNT(*) AS n FROM bookings WHERE "+scope,tuple(args))["n"]
-        h=fetch_one("SELECT COUNT(*) AS n FROM user_homestays WHERE user_id=%s",(ctx["user"]["id"],))["n"]
-        finance=finance_view(ctx,data)["data"]
-        return ok({"assignedHomestays":h,"totalBookings":n,"totalRevenue":finance["deposits"]+finance["remaining"]-finance["refunds"]})
-    params=[]; where=" WHERE 1=1"
-    if data.get("from"): where+=" AND DATE(created_at)>=%s"; params.append(data["from"])
-    if data.get("to"): where+=" AND DATE(created_at)<=%s"; params.append(data["to"])
-    users=fetch_one("SELECT COUNT(*) AS n FROM users")["n"]
-    bookings=fetch_one("SELECT COUNT(*) AS n FROM bookings")["n"]
-    homestays=fetch_one("SELECT COUNT(*) AS n FROM homestays WHERE status='APPROVED'")["n"]
-    visits=fetch_one("SELECT meta_value FROM app_meta WHERE meta_key='visits'")["meta_value"]
-    pay=fetch_all("SELECT payment_type,SUM(amount) AS total FROM payments"+where+" GROUP BY payment_type",tuple(params))
-    sums={r["payment_type"]:float(r["total"] or 0) for r in pay}
-    return ok({"users":users,"totalBookings":bookings,"approvedHomestays":homestays,"visits":visits,
-        "totalRevenue":sums.get("DEPOSIT",0)+sums.get("REMAINING",0)-sums.get("REFUND",0)})
+    from server.modules.report.analytics import overview
+    return overview(ctx,data)
 
 def commission(ctx,data):
     scope,args=scope_clause(ctx,'h.id')
@@ -205,6 +189,9 @@ def admin_user_status(data,active):
     if u["role"]=="ADMIN" and not active: raise AppError("Không thể khóa tài khoản Admin")
     status="ACTIVE" if active else "LOCKED"
     execute("UPDATE users SET status=%s WHERE id=%s",(status,u["id"]))
+    if not active:
+        from server.core.security import revoke_user_tokens
+        revoke_user_tokens(u['id'])
     return ok({"userId":u["id"],"status":status},"Đã cập nhật trạng thái tài khoản")
 
 def admin_set_role(data):
@@ -212,9 +199,18 @@ def admin_set_role(data):
     roles=("CUSTOMER","HOST","MANAGER","RECEPTIONIST","STAFF","POLICE","ADMIN")
     role=str(data["role"]).upper()
     if role not in roles: raise AppError("Vai trò không hợp lệ")
-    u=fetch_one("SELECT id FROM users WHERE id=%s OR email=%s",(data["userId"],data["userId"]))
-    if not u: raise AppError("Không tìm thấy tài khoản")
-    execute("UPDATE users SET role=%s WHERE id=%s",(role,u["id"]))
+    with transaction() as (conn,cur):
+        # Lock administrators in a consistent order before changing any role.
+        cur.execute("SELECT id FROM users WHERE role='ADMIN' AND status='ACTIVE' ORDER BY id FOR UPDATE")
+        admins=cur.fetchall()
+        cur.execute("SELECT id,role,status FROM users WHERE id=%s OR email=%s FOR UPDATE",(data['userId'],data['userId']))
+        u=cur.fetchone()
+        if not u:raise AppError('Không tìm thấy tài khoản')
+        if u['role']=='ADMIN' and u['status']=='ACTIVE' and role!='ADMIN' and len(admins)<=1:
+            raise AppError('Cần giữ ít nhất một Admin đang hoạt động')
+        cur.execute('UPDATE users SET role=%s WHERE id=%s',(role,u['id']))
+    from server.core.security import revoke_user_tokens
+    revoke_user_tokens(u['id'])
     return ok({"userId":u["id"],"role":role},"Đã cập nhật vai trò")
 
 
