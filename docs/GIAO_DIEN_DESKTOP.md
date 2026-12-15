@@ -22,9 +22,9 @@ Tài khoản cũ có email gõ thiếu `@` vẫn được giữ; có thể đăn
 - **Tìm nhanh** lọc theo tên hoặc địa chỉ trong kết quả vừa tải; có thể gõ không dấu. Xóa ô này để xem lại tất cả kết quả. Sắp xếp theo tên hoặc giá; phòng cần liên hệ báo giá luôn ở cuối khi sắp theo giá.
 - Bấm **Xem phòng** để đọc thông tin, nguồn và ghi chú giá. Dùng **Ảnh trước / Ảnh tiếp** để xem toàn bộ ảnh của phòng; ảnh chi tiết giữ nguyên khung hình.
 - Đăng nhập bằng vai trò Khách hàng để dùng **Đặt phòng**. Phòng chưa có giá xác nhận không thể đặt với giá 0.
-- Nút **Đặt phòng** nằm cạnh giá trên thẻ; trong chi tiết có **Đặt phòng này** ở đầu trang. Phòng đã chọn tự điền vào biểu mẫu, bạn chọn ngày và số khách rồi xác nhận. Nếu chưa đăng nhập, hệ thống giữ phòng đã chọn để tiếp tục sau khi đăng nhập bằng tài khoản Khách hàng.
+- Nút **Đặt phòng** nằm ở góc phải ảnh trên thẻ; trong chi tiết có **Đặt phòng này** ở đầu trang. Cửa sổ riêng giữ cố định phòng đã chọn, bạn chọn ngày và số khách rồi xác nhận. Nếu chưa đăng nhập, hệ thống giữ phòng đã chọn để tiếp tục sau khi đăng nhập bằng tài khoản Khách hàng.
 - Bật **Chỉ phòng đặt được** để ẩn phòng chưa có giá hoặc chưa được duyệt. Dòng “Chưa mở đặt trực tuyến” cho biết phòng còn cần liên hệ báo giá; hệ thống không tự đặt giá cho các phòng lấy từ web.
-- Các ngày có nút **Lịch**; có thể chọn trong lịch hoặc nhập `YYYY-MM-DD`. Dịch vụ bổ sung cho phép chọn nhiều mục.
+- Các ngày có nút **Lịch** hoặc **Chọn ngày**; có thể chọn trong lịch hoặc nhập `YYYY-MM-DD`. Dịch vụ bổ sung trong cửa sổ đặt phòng dùng các ô tích, cho phép chọn nhiều mục.
 - Theo dõi đơn trong **Chuyến đi của tôi**, chọn một dòng rồi dùng chức năng thanh toán, khai báo khách hoặc xem chi tiết. Thanh toán của đồ án là mô phỏng.
 
 ## Các vai trò
