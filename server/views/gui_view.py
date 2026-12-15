@@ -4,7 +4,7 @@ import threading
 import logging
 import tkinter as tk
 from tkinter import ttk, messagebox
-from common.ui_theme import COLORS as C, apply_theme, RoundedPanel
+from common.ui_theme import COLORS as C, apply_theme, RoundedPanel, ScenicHeader
 
 class QueueLog(logging.Handler):
     def __init__(self, events):
@@ -23,12 +23,9 @@ class ServerView(tk.Tk):
         apply_theme(self); f=self.ui_font
         self.state=tk.StringVar(value='Đã dừng'); self.dbstate=tk.StringVar(value='Chưa kiểm tra')
         self.count=tk.StringVar(value='0'); self.total=tk.StringVar(value='0')
-        header=tk.Frame(self,bg='white',padx=28,pady=20);header.pack(fill='x')
-        tk.Label(header,text='F5 STAY',bg=C['nav'],fg='#e1efb6',font=(f,14,'bold'),padx=14,pady=10).pack(side='left',padx=(0,18))
-        titles=tk.Frame(header,bg='white');titles.pack(side='left')
-        tk.Label(titles,text='Trung tâm vận hành',font=(f,23,'bold'),bg='white',fg=C['ink']).pack(anchor='w')
-        tk.Label(titles,text='Theo dõi kết nối, dữ liệu và hoạt động của hệ thống lưu trú.',bg='white',fg=C['muted'],font=(f,10)).pack(anchor='w',pady=(4,0))
-        tk.Label(header,text='MÁY CHỦ',bg=C['soft'],fg=C['green'],font=(f,9,'bold'),padx=12,pady=6).pack(side='right')
+        self.hero=ScenicHeader(self,eyebrow='F5 STAY / MÁY CHỦ',title='Trung tâm vận hành',
+                              subtitle='Theo dõi kết nối, dữ liệu và hoạt động của hệ thống lưu trú.')
+        self.hero.pack(fill='x')
         content=ttk.Frame(self,padding=(26,20,26,0));content.pack(fill='both',expand=True)
         metrics=ttk.Frame(content);metrics.pack(fill='x',pady=(0,16))
         for i,(caption,var,note) in enumerate([

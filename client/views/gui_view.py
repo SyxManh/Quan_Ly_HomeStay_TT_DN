@@ -8,7 +8,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from client.controllers.app_controller import MENUS, PUBLIC_MENU, ROLE_NAMES, F, P
 from client.controllers.gui_controller import GuiController, parse_fields
-from common.ui_theme import COLORS as C, apply_theme, initials
+from common.ui_theme import COLORS as C, apply_theme, initials, ScenicHeader
 
 
 class ClientView(tk.Tk):
@@ -73,11 +73,9 @@ class ClientView(tk.Tk):
         self.connect_button=ttk.Button(self.connection_panel,text='Kết nối máy chủ',command=self.connect,style='Primary.TButton'); self.connect_button.pack(side='left',padx=6)
         self.disconnect_button=ttk.Button(self.connection_panel,text='Ngắt kết nối',command=self.disconnect); self.disconnect_button.pack(side='left')
         self.workspace=ttk.Frame(main,padding=(26,14,26,0)); self.workspace.pack(fill='both',expand=True)
-        self.eyebrow=ttk.Label(self.workspace,text='CHÀO MỪNG ĐẾN F5 STAY',foreground=C['green'],font=(f,9,'bold'))
-        self.eyebrow.pack(anchor='w',pady=(0,5))
-        self.heading=ttk.Label(self.workspace,text='Đăng nhập',style='Title.TLabel',font=(f,24,'bold')); self.heading.pack(anchor='w')
-        self.subtitle=ttk.Label(self.workspace,text='Một không gian cho mọi chuyến đi.',style='Muted.TLabel',wraplength=900)
-        self.subtitle.pack(anchor='w',pady=(3,10))
+        self.hero=ScenicHeader(self.workspace,eyebrow='CHÀO MỪNG ĐẾN F5 STAY',title='Đăng nhập',subtitle='Một không gian cho mọi chuyến đi.')
+        self.hero.pack(fill='x',pady=(0,12))
+        self.eyebrow=self.hero.eyebrow;self.heading=self.hero.heading;self.subtitle=self.hero.subtitle
         self.form_shell=tk.Frame(self.workspace,bg='white',highlightthickness=1,highlightbackground=C['line'])
         self.form_shell.pack(fill='x',pady=(0,8))
         self.form_wrap=ttk.Frame(self.form_shell,style='Surface.TFrame',padding=(16,9,10,0)); self.form_wrap.pack(fill='x')

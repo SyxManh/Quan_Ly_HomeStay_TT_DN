@@ -3,11 +3,12 @@ import tkinter as tk
 from tkinter import ttk, font as tkfont
 
 COLORS = {
-    'bg': '#f4f6f2', 'surface': '#ffffff', 'ink': '#183b32',
-    'text': '#253c36', 'muted': '#718078', 'line': '#e0e8df',
+    'bg': '#edf3ef', 'surface': '#ffffff', 'ink': '#183b32',
+    'text': '#253c36', 'muted': '#61756a', 'line': '#d7e3db',
     'green': '#246b50', 'green_hover': '#19533d', 'soft': '#e8f1e6',
     'nav': '#153d32', 'nav_hover': '#214e3f', 'nav_text': '#d7e7dc',
     'gold': '#b18a4f', 'error': '#a7473f', 'error_bg': '#fff0ec',
+    'banner': '#e0eee6', 'sand': '#f8efdf', 'shadow': '#dce7df',
 }
 
 
@@ -77,6 +78,42 @@ def initials(name):
     return ''.join(w[0] for w in words[-2:]).upper() or 'KH'
 
 
+class ScenicHeader(tk.Canvas):
+    """Quiet river-inspired backdrop, drawn locally and resized with the window."""
+    def __init__(self, master, eyebrow='', title='', subtitle=''):
+        super().__init__(master, height=118, bg=COLORS['banner'], highlightthickness=0)
+        family=master.winfo_toplevel().ui_font
+        self.eyebrow=tk.Label(self,text=eyebrow,bg=COLORS['banner'],fg=COLORS['green'],
+                             font=(family,9,'bold'),anchor='w',borderwidth=0)
+        self.heading=tk.Label(self,text=title,bg=COLORS['banner'],fg=COLORS['ink'],
+                             font=(family,24,'bold'),anchor='w',borderwidth=0)
+        self.subtitle=tk.Label(self,text=subtitle,bg=COLORS['banner'],fg='#4f6f60',
+                              font=(family,10),anchor='w',justify='left',borderwidth=0)
+        self.eyebrow.place(x=20,y=12)
+        self.heading.place(x=18,y=31)
+        self.subtitle.place(x=20,y=78)
+        self.bind('<Configure>',self._paint)
+
+    def _paint(self,event):
+        w,h=event.width,event.height
+        self.delete('scenery')
+        start=min(w,max(560,int(w*.56)))
+        first=self.winfo_rgb(COLORS['banner']);last=self.winfo_rgb(COLORS['sand'])
+        for x in range(start,w,3):
+            t=(x-start)/max(1,w-start)
+            color='#'+''.join(f'{round((a+(b-a)*t)/257):02x}' for a,b in zip(first,last))
+            self.create_rectangle(x,0,x+3,h,fill=color,outline='',tags='scenery')
+        if w>850:
+            self.create_oval(w-126,18,w-82,62,fill='#e9d9b7',outline='',tags='scenery')
+            self.create_oval(w-320,53,w+110,220,fill='#d5e5da',outline='',tags='scenery')
+            self.create_oval(w-240,78,w+180,235,fill='#c5dccf',outline='',tags='scenery')
+            self.create_line(w-330,106,w-225,80,w-120,97,w+10,67,
+                             fill='#b3cebf',width=2,smooth=True,tags='scenery')
+        self.create_line(0,h-1,w,h-1,fill='#d0e1d5',tags='scenery')
+        self.tag_lower('scenery')
+        self.subtitle.configure(wraplength=max(260,min(540,w-44)))
+
+
 class RoundedPanel(tk.Canvas):
     """A resizable surface for room cards, using native Tk drawing."""
     def __init__(self, master, padding=16, **kwargs):
@@ -99,10 +136,12 @@ class RoundedPanel(tk.Canvas):
 
     def _outline(self):
         self.delete('outline')
-        w = max(1, self.winfo_width())-1
-        h = max(1, self.winfo_reqheight())-1
+        w = max(1, self.winfo_width())-3
+        h = max(1, self.winfo_reqheight())-3
         r = 14
-        self.create_polygon(r, 1, w-r, 1, w, 1, w, r, w, h-r, w, h, w-r, h,
-                            r, h, 1, h, 1, h-r, 1, r, 1, 1,
+        points=(r,1,w-r,1,w,1,w,r,w,h-r,w,h,w-r,h,r,h,1,h,1,h-r,1,r,1,1)
+        self.create_polygon(*(v+2 if i%2 else v+1 for i,v in enumerate(points)),
+                            smooth=True,splinesteps=24,fill=COLORS['shadow'],outline='',tags='outline')
+        self.create_polygon(*points,
                             smooth=True, splinesteps=24, fill='white', outline=COLORS['line'], tags='outline')
         self.tag_lower('outline')
