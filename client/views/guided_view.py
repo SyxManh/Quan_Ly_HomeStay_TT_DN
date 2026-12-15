@@ -31,6 +31,7 @@ class ClientView(BaseView):
         self.filter_toggle=ttk.Button(self.submit.master,text='Lọc theo giá',style='Quiet.TButton',command=self.toggle_price_filters)
         self.export_button=ttk.Button(self.submit.master,text='Xuất CSV',style='Quiet.TButton',command=self.export_current,state='disabled')
         self.export_button.pack(side='right',padx=(8,0))
+        self.auth_switch=ttk.Button(self.submit.master,text='Đã có tài khoản? Đăng nhập',style='Quiet.TButton',command=self.go_to_login)
         self.historybar=ttk.Frame(self.results)
         self.historybar.pack(fill='x',before=self.tabs,pady=(0,7))
         ttk.Label(self.historybar,text='Đã xem',style='Muted.TLabel',font=(self.ui_font,9)).pack(side='left',padx=(0,9))
@@ -87,6 +88,15 @@ class ClientView(BaseView):
         if not self.current or self.busy:return
         if any(is_reference(self.current[1],f[0]) for f in self.current[2]):self.load_choices(then_submit=True)
         else:self.submit_request()
+
+    def go_to_login(self,account=None):
+        if self.busy:return
+        values=self.values()
+        account=account or values.get('phone') or values.get('email') or values.get('account') or self.drafts.get('AUTH_LOGIN',{}).get('account','')
+        self.navigate('AUTH_LOGIN')
+        self.inputs['account'].delete(0,'end');self.inputs['account'].insert(0,account)
+        self.inputs['password'].delete(0,'end')
+        self.inputs['password' if account else 'account'].focus_set()
 
     def refresh_readonly(self):
         self._refresh_job=self.after(30000,self.refresh_readonly)
@@ -148,6 +158,8 @@ class ClientView(BaseView):
         subtitles={
             'HOMESTAY_SEARCH':'Tìm một chỗ nghỉ vừa ý, để chuyến đi thêm trọn vẹn.',
             'AUTH_LOGIN':'Chào mừng trở lại. Đăng nhập để tiếp tục chuyến đi của bạn.',
+            'AUTH_REGISTER':'Tạo tài khoản Khách hàng. Tạo xong, bạn sẽ chuyển sang Đăng nhập.',
+            'AUTH_REGISTER_HOST':'Tạo tài khoản Chủ nhà riêng. Email, số điện thoại và CCCD phải chưa được đăng ký.',
             'BOOKING_CREATE':'Chọn chỗ nghỉ, thời gian lưu trú và dịch vụ bạn cần.',
             'BOOKING_DECLARE_GUESTS':'Khai báo đúng thông tin của từng khách trước ngày nhận phòng.',
             'HOST_HOMESTAY_LIST':'Tất cả chỗ nghỉ, thông tin và lịch đón khách của bạn.',
@@ -188,6 +200,11 @@ class ClientView(BaseView):
             if key in date_keys:ttk.Button(field,text='Lịch',command=lambda w=widget:DatePicker(w) if not self.busy else None,width=4).pack(side='right',padx=(5,0))
             helper=''
             if kind=='guests':helper='Mỗi dòng: Họ tên | CCCD · Nhập đủ số khách trong đơn.'
+            elif action in ('AUTH_REGISTER','AUTH_REGISTER_HOST') and key=='email':helper='Email cần có @, ví dụ tenban@gmail.com.'
+            elif action in ('AUTH_REGISTER','AUTH_REGISTER_HOST') and key=='phone':helper='10 chữ số, bắt đầu bằng 0; chưa dùng cho tài khoản khác.'
+            elif action in ('AUTH_REGISTER','AUTH_REGISTER_HOST') and key=='cccd':helper='Đủ 12 chữ số; chưa dùng cho tài khoản khác.'
+            elif action in ('AUTH_REGISTER','AUTH_REGISTER_HOST') and key=='password':helper='Tối thiểu 6 ký tự. Bạn sẽ dùng mật khẩu này để đăng nhập.'
+            elif action=='AUTH_LOGIN' and key=='account':helper='Dùng email hoặc số điện thoại đã đăng ký, không dùng họ tên.'
             elif action=='HOMESTAY_SEARCH' and key=='district':helper='VD: Hải Châu, Đà Nẵng hoặc hai chau.'
             elif action=='HOMESTAY_SEARCH' and key=='landmark':helper='VD: Cầu Rồng, Chợ Hàn, Bạch Đằng · Có thể gõ không dấu.'
             elif key in date_keys:helper='Định dạng YYYY-MM-DD hoặc chọn trong lịch.'
@@ -212,6 +229,16 @@ class ClientView(BaseView):
         self.form_hint.configure(text='Các bộ lọc kết hợp với nhau. Để trống để xem tất cả.' if action=='HOMESTAY_SEARCH' else 'Các trường có dấu * là bắt buộc.' if item[2] else '')
         self.reflow_form(self.canvas.winfo_width())
         self.canvas.yview_moveto(0)
+        if hasattr(self,'auth_switch'):
+            if action in ('AUTH_REGISTER','AUTH_REGISTER_HOST'):
+                self.auth_switch.pack(side='right');self.export_button.pack_forget()
+            else:
+                self.auth_switch.pack_forget()
+                if action=='AUTH_LOGIN':self.export_button.pack_forget()
+                else:self.export_button.pack(side='right',padx=(8,0))
+        if action in ('AUTH_REGISTER','AUTH_REGISTER_HOST','AUTH_LOGIN'):
+            self.results.pack_forget();self.result_label.pack_forget()
+        elif not self.results.winfo_manager():self.results.pack(fill='both',expand=True)
         if self.ready and self.controller.client:
             if any(is_reference(action,f[0]) for f in item[2]):self.load_choices()
             elif self.is_landing(action):self.submit_request()
@@ -329,9 +356,18 @@ class ClientView(BaseView):
                 self.clear_results();self.build_menu();self.navigate('AUTH_LOGIN')
                 self.result_status.set(str(response.get('message','Phiên đã hết hạn. Hãy đăng nhập lại.')))
             self.result_label.configure(foreground=C['error'])
-            self.result_label.pack(anchor='w',before=self.results,pady=(2,9))
+            self.result_label.pack(anchor='w',after=self.form_shell,pady=(2,9))
             return
         self.result_label.configure(foreground=C['muted'])
+        if action in ('AUTH_REGISTER','AUTH_REGISTER_HOST'):
+            account=(response.get('data') or {}).get('email') or self.values().get('email','')
+            self.go_to_login(account=account)
+            self.drafts.pop(action,None)
+            kind='Chủ nhà' if action=='AUTH_REGISTER_HOST' else 'Khách hàng'
+            self.result_status.set(f'Đã tạo tài khoản {kind}. Email/SĐT đã được điền sẵn; nhập mật khẩu vừa tạo rồi bấm Đăng nhập.')
+            self.result_label.configure(foreground=C['green'])
+            self.result_label.pack(anchor='w',after=self.form_shell,pady=(2,9))
+            return
         if action=='AUTH_UPDATE_PROFILE' and self.controller.session:
             name=self.controller.session.user.get('fullName','Thành viên')
             self.identity.set(name);self.avatar.configure(text=initials(name))

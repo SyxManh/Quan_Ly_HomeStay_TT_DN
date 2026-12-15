@@ -2,6 +2,16 @@
 
 Chạy `BAT_DAU_TAI_DAY.bat` sau khi giải nén toàn bộ ZIP. Giữ cửa sổ máy chủ mở. Lần đầu cần Internet để cài thư viện hiển thị ảnh Pillow cùng các thư viện của ứng dụng.
 
+## Đăng ký và đăng nhập
+
+Khách hàng và Chủ nhà dùng chung màn hình **Đăng nhập** ở góc trên hoặc thanh bên. Nhập email hoặc số điện thoại đã đăng ký cùng mật khẩu; Server tự xác định vai trò, không đăng nhập bằng họ tên hoặc CCCD.
+
+Đăng ký thành công sẽ chuyển sang Đăng nhập, điền sẵn tài khoản và để trống mật khẩu. Nhập lại mật khẩu vừa tạo rồi bấm Đăng nhập. Không lưu mật khẩu vào bản nháp.
+
+Email cần có `@` và tên miền, điện thoại đủ 10 số bắt đầu bằng 0, CCCD đủ 12 số, mật khẩu ít nhất 6 ký tự. Email/điện thoại/CCCD là duy nhất cho từng tài khoản; không thể dùng lại thông tin của tài khoản Khách để tạo thêm Chủ nhà. Nếu báo trùng, chọn **Đã có tài khoản? Đăng nhập**. Dùng các tài khoản demo riêng trong README nếu chỉ muốn thử từng vai trò.
+
+Tài khoản cũ có email gõ thiếu `@` vẫn được giữ; có thể đăng nhập bằng số điện thoại đã lưu hoặc đúng chuỗi email đã đăng ký. Bản sửa không tự thay email, đổi vai trò hoặc xóa tài khoản cũ. Tài khoản mới chỉ tồn tại trong database của bản đang chạy; giải nén sang thư mục khác tạo database demo riêng, không tự mang theo tài khoản từ thư mục trước.
+
 ## Tìm và đặt chỗ nghỉ
 
 - Chọn **Khám phá chỗ nghỉ** trong thanh bên. Khu vực, số khách, địa danh và bộ lọc giá được gửi đến máy chủ khi bấm **Tìm chỗ nghỉ**. Để trống để xem toàn bộ danh mục trong phạm vi được phép.

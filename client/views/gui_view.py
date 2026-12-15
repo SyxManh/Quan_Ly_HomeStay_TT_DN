@@ -123,6 +123,8 @@ class ClientView(tk.Tk):
         self.build_menu(); self.after(80,self.poll)
 
     def account_action(self):
+        if not self.controller.session and hasattr(self,'go_to_login'):
+            self.go_to_login();return
         action='AUTH_LOGOUT' if self.controller.session else 'AUTH_LOGIN'
         if hasattr(self,'navigate'): self.navigate(action)
 

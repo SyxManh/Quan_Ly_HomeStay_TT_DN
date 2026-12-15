@@ -259,6 +259,23 @@ try:
                 with open(report_path,encoding='utf-8-sig',newline='') as stream:assert len(list(csv.reader(stream)))>12
             app.navigate('AUTH_LOGOUT');app.submit_request();idle()
             assert app.controller.session is None and app.analytics.data is None
+            for index,(action,role) in enumerate((('AUTH_REGISTER','CUSTOMER'),('AUTH_REGISTER_HOST','HOST')),1):
+                registration={'fullName':'GUI registration '+role,'email':f'gui-{role.lower()}@example.test',
+                              'phone':f'090008880{index}','cccd':f'00000000880{index}','password':'gui-test-123'}
+                app.navigate(action)
+                for key,value in registration.items():app.inputs[key].insert(0,value)
+                app.submit_request();idle()
+                assert app.current[1]=='AUTH_LOGIN' and app.inputs['account'].get()==registration['email']
+                assert app.inputs['password'].get()=='' and app.result_label.winfo_manager()=='pack'
+                app.inputs['password'].insert(0,registration['password']);app.submit_request();idle()
+                assert app.controller.session.role==role
+                app.navigate('AUTH_LOGOUT');app.submit_request();idle()
+                app.navigate('AUTH_LOGIN')
+                app.inputs['account'].insert(0,registration['phone'])
+                app.inputs['password'].insert(0,registration['password']);app.submit_request();idle()
+                assert app.controller.session.role==role
+                app.navigate('AUTH_LOGOUT');app.submit_request();idle()
+            print('REGISTRATION_LOGIN_PASS: Customer and Host register via GUI, redirect, then login by email and phone with correct roles')
             print('DESKTOP_MYSQL_PASS: real login, scoped dashboard, CSV export and logout through GUI worker/TCP')
         finally:
             app.controller.disconnect();app.destroy();del app;gc.collect()

@@ -5,12 +5,18 @@ from datetime import date
 
 DATE_KEYS = {'checkIn','checkOut','startDate','endDate','expiryDate','date','from','to'}
 
+def valid_email(value):
+    text=str(value or '').strip()
+    return len(text)<=190 and bool(re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+',text))
+
 def validate_fields(data):
     if not isinstance(data, dict):
         raise ValueError('Dữ liệu yêu cầu phải là một đối tượng.')
     for key, value in data.items():
         if value in (None, ''):
             continue
+        if key=='email' and not valid_email(value):
+            raise ValueError('Email không hợp lệ. Cần có @ và tên miền, ví dụ tenban@gmail.com.')
         if key in DATE_KEYS:
             text = str(value)
             try:
