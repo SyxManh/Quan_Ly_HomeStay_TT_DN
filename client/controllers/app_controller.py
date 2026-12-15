@@ -208,10 +208,6 @@ MENUS['CUSTOMER'][1][1].append(('Mã giảm giá đang có','HOMESTAY_PROMOTIONS
 MENUS['HOST'].append(('Báo cáo nhận được',[('Xem báo cáo từ Quản lý','HOST_REPORT_LIST',[])]))
 MENUS['HOST'][0][1][0][2].append(F('imageBase64','Ảnh bìa JPG / PNG / WebP (tối đa 10 MB)',True,'photo'))
 MENUS['HOST'][0][1].append(('Cập nhật ảnh bìa','HOST_PHOTO_UPLOAD',[F('homestayId','Homestay'),F('imageBase64','Ảnh JPG / PNG / WebP tối đa 10 MB',False,'photo')]))
-MENUS['ADMIN'].insert(0,('Duyệt bài đăng chỗ nghỉ',[
-    ('Chỗ nghỉ chờ duyệt','ADMIN_LISTING_PENDING',[]),
-    ('Duyệt và công khai chỗ nghỉ','ADMIN_LISTING_APPROVE',[F('homestayId','Chỗ nghỉ chờ duyệt')]),
-    ('Yêu cầu chỉnh sửa bài đăng','ADMIN_LISTING_REJECT',[F('homestayId','Chỗ nghỉ chờ duyệt'),F('reason','Lý do cần chỉnh sửa')])]))
 MENUS['ADMIN'].append(('Phạm vi phụ trách',[
     ('Gán / gỡ phạm vi Quản lý và Công an','ADMIN_SCOPE_ASSIGN',[F('userId','Tài khoản'),F('homestayId','Homestay'),F('action','ASSIGN / REMOVE')]),
     ('Danh sách phân công','ADMIN_SCOPE_LIST',[])]))

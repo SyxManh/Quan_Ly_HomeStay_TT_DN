@@ -97,7 +97,7 @@ def host_create(ctx, data):
         if saved and saved.exists():saved.unlink()
         raise
     return ok({"homestayId": uid, "status": "PENDING", "depositPercent": 30,'coverSaved':cover is not None},
-              "Đã gửi bài đăng, chờ Admin hoặc Quản lý duyệt")
+              "Đã gửi bài đăng, chờ Quản lý duyệt. Hãy gán Quản lý trong mục Quản lý nhân sự để người đó nhận được bài đăng.")
 
 def host_update(ctx, data):
     validate_fields(data)

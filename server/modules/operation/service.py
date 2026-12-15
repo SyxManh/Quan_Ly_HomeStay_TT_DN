@@ -7,9 +7,11 @@ from common.form_rules import validate_fields
 from server.core.scope import scope_clause, scoped_rows
 
 def listing_pending(ctx):
-    return ok(scoped_rows(ctx,"SELECT h.*,u.full_name AS host_name FROM homestays h JOIN users u ON u.id=h.host_id WHERE h.status IN ('PENDING','NEEDS_REVISION')",'h.id',order=' ORDER BY h.created_at'))
+    if ctx["user"]["role"]!="MANAGER":raise AppError("Chỉ Quản lý có quyền duyệt bài đăng")
+    return ok(scoped_rows(ctx,"SELECT h.*,u.full_name AS host_name FROM homestays h JOIN users u ON u.id=h.host_id WHERE h.status='PENDING'",'h.id',order=' ORDER BY h.created_at'))
 
 def listing_decide(ctx,data,approve):
+    if ctx["user"]["role"]!="MANAGER":raise AppError("Chỉ Quản lý có quyền duyệt bài đăng")
     require(data,"homestayId")
     h=can_access_homestay(ctx,data["homestayId"])
     if not h: raise AppError("Không tìm thấy homestay")
@@ -17,7 +19,7 @@ def listing_decide(ctx,data,approve):
     with transaction() as (conn,cur):
         cur.execute('SELECT status FROM homestays WHERE id=%s FOR UPDATE',(h['id'],))
         current=cur.fetchone()
-        if not current or current['status'] not in ('PENDING','NEEDS_REVISION'):raise AppError('Bài đăng không ở trạng thái chờ duyệt')
+        if not current or current['status']!='PENDING':raise AppError('Bài đăng không ở trạng thái chờ duyệt')
         cur.execute('UPDATE homestays SET status=%s,reject_reason=%s,updated_at=NOW() WHERE id=%s',
                     ('APPROVED' if approve else 'NEEDS_REVISION',None if approve else data['reason'],h['id']))
     if approve:return ok({'homestayId':h['id'],'status':'APPROVED'},'Đã duyệt bài đăng; Khách hàng đã có thể tìm và đặt phòng.')

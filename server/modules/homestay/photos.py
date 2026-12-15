@@ -99,6 +99,6 @@ def get(data):
 
 def review(ctx,data):
     require(data,'homestayId')
-    if ctx['user']['role'] not in ('HOST','MANAGER','ADMIN'):raise AppError('Không có quyền xem ảnh bài đăng')
+    if ctx['user']['role'] not in ('HOST','MANAGER'):raise AppError('Không có quyền xem ảnh bài đăng')
     h=can_access_homestay(ctx,data['homestayId'])
     return _read(h['id'],data)

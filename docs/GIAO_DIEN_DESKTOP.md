@@ -37,14 +37,14 @@ Thanh bên giữ toàn bộ chức năng theo tài khoản đang đăng nhập. 
 - **Lễ tân:** xác nhận đơn, nhận/trả phòng, thu tiền và hồ sơ lưu trú.
 - **Nhân viên:** nhiệm vụ, cập nhật tiến độ, dịch vụ và báo cáo hư hỏng.
 - **Công an:** hồ sơ, tiếp nhận/bổ sung, tra cứu và thống kê trong khu vực được phân công.
-- **Admin:** duyệt bài đăng chỗ nghỉ, tài khoản, vai trò, phân công phạm vi và tổng quan hệ thống.
+- **Admin:** tài khoản, vai trò, phân công phạm vi và xem tổng quan hệ thống. Không duyệt bài đăng hay đơn đặt phòng.
 
-## Chủ nhà tạo phòng và Admin duyệt
+## Chủ nhà tạo phòng và Quản lý duyệt
 
 1. Chủ nhà mở **Thêm chỗ nghỉ**, nhập tên, địa chỉ, khu vực, giá/đêm, sức chứa. Có thể chọn **Ảnh bìa** ngay tại đây; chấp nhận JPG, PNG, WebP tối đa 10 MB.
 2. Gửi xong, **Chỗ nghỉ của tôi** hiện trạng thái chờ duyệt cùng ảnh. Nếu chọn ảnh hỏng/quá lớn, Server từ chối trước khi tạo bài để tránh lưu một bài đăng thiếu ảnh ngoài ý muốn.
-3. Admin đăng nhập rồi vào **Chỗ nghỉ chờ duyệt**. Bấm **Xem phòng** để đọc thông tin/ảnh; bấm **Duyệt** hoặc **Duyệt bài đăng** để mở bước xác nhận. Có thể yêu cầu Chủ nhà sửa, kèm lý do.
-4. Sau khi duyệt, phòng xuất hiện công khai. Khách chọn phòng và đặt bằng giá chủ nhà đã khai báo. Chủ nhà phân công Lễ tân/Quản lý/Nhân viên cho chỗ nghỉ để tiếp tục xử lý đặt cọc, nhận và trả phòng.
+3. Chủ nhà vào **Quản lý nhân sự → Gán nhân sự**, chọn chỗ nghỉ, nhập email Quản lý và vai trò **MANAGER**. Quản lý đăng nhập rồi vào **Danh sách bài chờ duyệt**. Chỉ thấy và duyệt bài của cơ sở được phân công. Bấm **Xem phòng** để đọc thông tin/ảnh; bấm **Duyệt** hoặc **Duyệt bài đăng** để mở bước xác nhận. Có thể yêu cầu Chủ nhà sửa, kèm lý do.
+4. Sau khi duyệt, phòng xuất hiện công khai. Khách chọn phòng và đặt bằng giá chủ nhà đã khai báo. Chủ nhà phân công Lễ tân/Nhân viên cho chỗ nghỉ để tiếp tục xử lý nhận và trả phòng. Khách đặt cọc xong thì **Lễ tân** duyệt đơn; Quản lý duyệt bài đăng, không duyệt đơn đặt phòng.
 
 Ảnh được tối ưu và bỏ thông tin EXIF; ảnh nguồn 10 MB không được gửi nguyên dung lượng đó khi duyệt danh sách. Các ảnh PNG và thư viện ảnh có sẵn vẫn dùng được. Có thể đổi ảnh sau này trong **Cập nhật ảnh bìa**. Ảnh chưa duyệt không được tải bằng API công khai.
 

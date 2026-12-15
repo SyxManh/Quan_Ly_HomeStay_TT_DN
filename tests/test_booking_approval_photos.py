@@ -48,7 +48,8 @@ class PhotoUploadTests(unittest.TestCase):
                 result=photos.review({'user':{'id':7,'role':'HOST'}},{'homestayId':42,'thumbnail':True})['data']
                 with Image.open(io.BytesIO(base64.b64decode(result['imageBase64']))) as picture:
                     self.assertLessEqual(picture.width,640);self.assertLessEqual(picture.height,400)
-            with self.assertRaises(AppError):photos.review({'user':{'id':3,'role':'CUSTOMER'}},{'homestayId':42})
+            for role in ('CUSTOMER','ADMIN'):
+                with self.assertRaises(AppError):photos.review({'user':{'id':3,'role':role}},{'homestayId':42})
 
 
 class BookingApprovalGuiTests(unittest.TestCase):
@@ -91,17 +92,41 @@ class BookingApprovalGuiTests(unittest.TestCase):
         self.app.bookable_only.set(True);self.app.refresh_gallery()
         self.assertEqual([r['id'] for r in self.app.visible_gallery_rows],[42])
 
-    def test_admin_approval_menu_prefills_room_and_requires_confirmation(self):
-        self.role('ADMIN')
-        self.assertIn('ADMIN_LISTING_APPROVE',{i[1] for i in self.app.nodes.values()})
+    def test_manager_approval_menu_prefills_room_and_requires_confirmation(self):
+        self.role('MANAGER')
+        self.assertIn('MANAGER_LISTING_APPROVE',{i[1] for i in self.app.nodes.values()})
         self.app.moderate_room({**self.room,'status':'PENDING'})
-        self.assertEqual(self.app.current[1],'ADMIN_LISTING_APPROVE')
+        self.assertEqual(self.app.current[1],'MANAGER_LISTING_APPROVE')
         self.assertEqual(self.app.values()['homestayId'],'42')
         self.app.controller.request.reset_mock()
         with patch('client.views.guided_view.messagebox.askyesno',return_value=False):self.app.submit_request()
         self.app.controller.request.assert_not_called()
 
+    def test_admin_cannot_moderate_even_when_given_a_pending_room(self):
+        self.role('ADMIN');self.app.navigate('ADMIN_USER_LIST')
+        self.assertFalse(any('_LISTING_' in i[1] for i in self.app.nodes.values()))
+        self.app.render_detail({**self.room,'status':'PENDING'})
+        self.assertFalse(any(hasattr(w,'invoke') for w in self.app.detail_actions.winfo_children()))
+        self.app.moderate_room({**self.room,'status':'PENDING'})
+        self.assertEqual(self.app.current[1],'ADMIN_USER_LIST')
+
+    def test_manager_cannot_approve_revision_before_host_resubmits(self):
+        self.role('MANAGER');self.app.navigate('MANAGER_LISTING_PENDING')
+        self.app.moderate_room({**self.room,'status':'NEEDS_REVISION'})
+        self.assertEqual(self.app.current[1],'MANAGER_LISTING_PENDING')
+
     def test_host_creation_form_has_optional_cover(self):
         self.role('HOST');self.app.navigate('HOST_HOMESTAY_CREATE')
         field=next(f for f in self.app.current[2] if f[0]=='imageBase64')
         self.assertEqual(field[2:4],('photo',True))
+
+
+class ReviewPermissionTests(unittest.TestCase):
+    def test_service_rejects_non_managers_before_reading_or_writing(self):
+        from server.modules.operation import service
+        for role in ('ADMIN','HOST','CUSTOMER','RECEPTIONIST'):
+            ctx={'user':{'id':7,'role':role}}
+            with patch.object(service,'can_access_homestay') as access:
+                with self.assertRaises(AppError):service.listing_pending(ctx)
+                with self.assertRaises(AppError):service.listing_decide(ctx,{'homestayId':42},True)
+                access.assert_not_called()

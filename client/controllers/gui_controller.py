@@ -31,11 +31,11 @@ class GuiController:
             raise ConnectionError('Hãy kết nối Server trước.')
         try:
             response = self.client.send(action, data)
-            if response.get('success') and action in ('HOMESTAY_SEARCH','HOMESTAY_DETAIL','HOST_HOMESTAY_LIST','ADMIN_LISTING_PENDING','MANAGER_LISTING_PENDING'):
+            if response.get('success') and action in ('HOMESTAY_SEARCH','HOMESTAY_DETAIL','HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING'):
                 rows=response['data'] if isinstance(response.get('data'),list) else [response.get('data')]
                 for row in rows:
                     if isinstance(row,dict) and row.get('id'):
-                        photo_action='LISTING_PHOTO' if action in ('HOST_HOMESTAY_LIST','ADMIN_LISTING_PENDING','MANAGER_LISTING_PENDING') else 'HOMESTAY_PHOTO'
+                        photo_action='LISTING_PHOTO' if action in ('HOST_HOMESTAY_LIST','MANAGER_LISTING_PENDING') else 'HOMESTAY_PHOTO'
                         photo=self.client.send(photo_action,{'homestayId':row['id'],'thumbnail':True})
                         if photo.get('success') and photo.get('data',{}).get('imageBase64'):
                             row['_photo']=photo['data']['imageBase64']

@@ -241,7 +241,7 @@ try:
     stream=io.BytesIO();picture.save(stream,format='PNG',compress_level=0)
     cover_bytes=stream.getvalue();assert 1024*1024<len(cover_bytes)<10*1024*1024
     cover_encoded=base64.b64encode(cover_bytes).decode('ascii')
-    payload={'title':'Cover and admin review test','address':'123 Bạch Đằng, Hải Châu, Đà Nẵng',
+    payload={'title':'Cover and manager review test','address':'123 Bạch Đằng, Hải Châu, Đà Nẵng',
              'district':'Hải Châu','pricePerNight':450000,'maxGuests':3,'imageBase64':cover_encoded}
     result=call(host,'HOST_HOMESTAY_CREATE',payload)
     listing_id=result['homestayId'];assert result['coverSaved'] and result['status']=='PENDING'
@@ -252,17 +252,31 @@ try:
     call(staff,'LISTING_PHOTO',{'homestayId':listing_id},False)
     call(manager,'LISTING_PHOTO',{'homestayId':listing_id},False)
     assert call(host,'LISTING_PHOTO',{'homestayId':listing_id,'thumbnail':True})['imageBase64']
-    assert call(root,'LISTING_PHOTO',{'homestayId':listing_id})['imageBase64']
-    assert listing_id in {r['id'] for r in call(root,'ADMIN_LISTING_PENDING')}
-    call(customer,'ADMIN_LISTING_APPROVE',{'homestayId':listing_id},False)
-    call(manager,'MANAGER_LISTING_APPROVE',{'homestayId':listing_id},False)
-    call(root,'ADMIN_LISTING_REJECT',{'homestayId':listing_id},False)
-    call(root,'ADMIN_LISTING_REJECT',{'homestayId':listing_id,'reason':'Add clearer description'})
-    call(host,'HOST_HOMESTAY_UPDATE',{'homestayId':listing_id,'description':'Completed description'})
-    assert listing_id in {r['id'] for r in call(root,'UI_OPTIONS',{'targetAction':'ADMIN_LISTING_APPROVE','field':'homestayId'})}
-    call(root,'ADMIN_LISTING_APPROVE',{'homestayId':listing_id})
+    call(root,'LISTING_PHOTO',{'homestayId':listing_id},False)
+    call(root,'ADMIN_LISTING_PENDING',{},False)
     call(root,'ADMIN_LISTING_APPROVE',{'homestayId':listing_id},False)
-    assert listing_id not in {r['id'] for r in call(root,'ADMIN_LISTING_PENDING')}
+    call(root,'ADMIN_LISTING_REJECT',{'homestayId':listing_id,'reason':'Not permitted'},False)
+    for actor in (root,customer,host,reception,police,staff):
+        call(actor,'MANAGER_LISTING_PENDING',{},False)
+        call(actor,'MANAGER_LISTING_APPROVE',{'homestayId':listing_id},False)
+        call(actor,'MANAGER_LISTING_REJECT',{'homestayId':listing_id,'reason':'Not permitted'},False)
+    call(manager,'MANAGER_LISTING_APPROVE',{'homestayId':listing_id},False)
+    call(root,'UI_OPTIONS',{'targetAction':'MANAGER_LISTING_APPROVE','field':'homestayId'},False)
+    call(root,'UI_OPTIONS',{'targetAction':'ADMIN_LISTING_APPROVE','field':'homestayId'},False)
+    assert listing_id not in {r['id'] for r in call(manager,'MANAGER_LISTING_PENDING')}
+    call(host,'HOST_STAFF_ASSIGN',{'homestayId':listing_id,'email':'manager@homestay.vn','role':'MANAGER'})
+    assert call(manager,'LISTING_PHOTO',{'homestayId':listing_id})['imageBase64']
+    assert listing_id in {r['id'] for r in call(manager,'MANAGER_LISTING_PENDING')}
+    call(manager,'MANAGER_LISTING_REJECT',{'homestayId':listing_id},False)
+    call(manager,'MANAGER_LISTING_REJECT',{'homestayId':listing_id,'reason':'Add clearer description'})
+    call(manager,'MANAGER_LISTING_APPROVE',{'homestayId':listing_id},False)
+    assert listing_id not in {r['id'] for r in call(manager,'MANAGER_LISTING_PENDING')}
+    assert listing_id not in {r['id'] for r in call(manager,'UI_OPTIONS',{'targetAction':'MANAGER_LISTING_APPROVE','field':'homestayId'})}
+    call(host,'HOST_HOMESTAY_UPDATE',{'homestayId':listing_id,'description':'Completed description'})
+    assert listing_id in {r['id'] for r in call(manager,'UI_OPTIONS',{'targetAction':'MANAGER_LISTING_APPROVE','field':'homestayId'})}
+    call(manager,'MANAGER_LISTING_APPROVE',{'homestayId':listing_id})
+    call(manager,'MANAGER_LISTING_APPROVE',{'homestayId':listing_id},False)
+    assert listing_id not in {r['id'] for r in call(manager,'MANAGER_LISTING_PENDING')}
     assert listing_id in {r['id'] for r in call(customer,'HOMESTAY_SEARCH')}
     delivered=call(customer,'HOMESTAY_PHOTO',{'homestayId':listing_id})
     with Image.open(io.BytesIO(base64.b64decode(delivered['imageBase64']))) as image:
@@ -272,7 +286,7 @@ try:
     assert call(customer,'BOOKING_DETAIL',{'bookingId':booked['bookingId']})['homestay_id']==listing_id
     call(host,'HOST_HOMESTAY_CREATE',{**payload,'title':'Bad image must not create a row','imageBase64':'aGVsbG8='},False)
     admin.commit();cur.execute("SELECT COUNT(*) FROM homestays WHERE title='Bad image must not create a row'");assert cur.fetchone()[0]==0
-    print('COVER_APPROVAL_BOOKING_PASS: >1 MB cover on create, private review, Admin approve/reject, then customer books chosen listing')
+    print('COVER_APPROVAL_BOOKING_PASS: >1 MB cover, assigned Manager approve/reject/resubmit, Admin forbidden, Customer books chosen listing')
 
     if args.gui:
         # Exercise the actual desktop controller + worker queue + TCP + MySQL together.
@@ -334,8 +348,16 @@ try:
             app.submit_request();idle()
             row=next(r for r in app.row_data.values() if r['title']==gui_listing['title'])
             gui_hid=row['id'];assert row['status']=='PENDING' and row.get('_photo')
+            app.navigate('HOST_STAFF_ASSIGN')
+            app.selected['homestayId']=gui_hid;app.load_choices();idle()
+            app.inputs['homestayId'].set(next(text for text,value in app.maps['homestayId'].items() if value==str(gui_hid)))
+            app.inputs['email'].insert(0,'manager@homestay.vn');app.inputs['role'].set('MANAGER')
+            app.submit_request();idle()
             gui_logout();gui_login('admin@homestay.vn')
-            assert app.current[1]=='ADMIN_LISTING_PENDING'
+            assert app.current[1]=='ADMIN_USER_LIST'
+            assert not any('_LISTING_' in item[1] for item in app.nodes.values())
+            gui_logout();gui_login('manager@homestay.vn')
+            assert app.current[1]=='MANAGER_LISTING_PENDING'
             row=next(r for r in app.row_data.values() if r['id']==gui_hid);assert row.get('_photo')
             app.moderate_room(row);idle();assert app.values()['homestayId']==str(gui_hid)
             with patch('client.views.guided_view.messagebox.askyesno',return_value=True):app.submit_request();idle()
@@ -349,7 +371,7 @@ try:
                               'checkOut':str(date.today()+timedelta(days=16)),'guestCount':'2'}.items():app.inputs[key].insert(0,value)
             app.submit_request();idle();assert app.detail_data['bookingId']
             gui_logout()
-            print('DESKTOP_COVER_APPROVAL_BOOKING_PASS: Host creates with photo -> Admin reviews photo and approves -> Customer detail CTA books exact listing')
+            print('DESKTOP_COVER_APPROVAL_BOOKING_PASS: Host creates with photo and assigns Manager -> Manager reviews and approves -> Customer books exact listing; Admin has no review menu')
             print('DESKTOP_MYSQL_PASS: real login, scoped dashboard, CSV export and logout through GUI worker/TCP')
         finally:
             app.controller.disconnect();app.destroy();del app;gc.collect()

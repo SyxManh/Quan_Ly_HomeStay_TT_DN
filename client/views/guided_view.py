@@ -18,7 +18,7 @@ from common.photo_rules import PHOTO_HELP
 REPORT_ACTIONS={'HOST_REVENUE','MANAGER_STATS','ADMIN_VIEW_STATS'}
 REFRESH_ACTIONS=REPORT_ACTIONS|{'BOOKING_MY_LIST','HOST_HOMESTAY_LIST','HOST_BOOKING_LIST',
     'RECEPTION_PENDING_LIST','RECEPTION_STAYING_LIST','STAFF_TASK_LIST','MANAGER_LISTING_PENDING',
-    'MANAGER_TASK_LIST','MANAGER_INCIDENT_LIST','POLICE_LIST','SERVICE_REQUEST_LIST','ADMIN_LISTING_PENDING'}
+    'MANAGER_TASK_LIST','MANAGER_INCIDENT_LIST','POLICE_LIST','SERVICE_REQUEST_LIST'}
 
 
 class ClientView(BaseView):
@@ -169,8 +169,8 @@ class ClientView(BaseView):
             'BOOKING_CREATE':'Chọn chỗ nghỉ, thời gian lưu trú và dịch vụ bạn cần.',
             'BOOKING_DECLARE_GUESTS':'Khai báo đúng thông tin của từng khách trước ngày nhận phòng.',
             'HOST_HOMESTAY_LIST':'Tất cả chỗ nghỉ, thông tin và lịch đón khách của bạn.',
-            'HOST_HOMESTAY_CREATE':'Thêm thông tin và ảnh bìa. Bài đăng sẽ công khai sau khi Admin hoặc Quản lý duyệt.',
-            'ADMIN_LISTING_PENDING':'Xem thông tin, ảnh bìa và duyệt chỗ nghỉ để Khách hàng có thể đặt phòng.',
+            'HOST_HOMESTAY_CREATE':'Thêm thông tin và ảnh bìa. Bài đăng sẽ công khai sau khi Quản lý được phân công duyệt. Hãy gán Quản lý trong mục Quản lý nhân sự.',
+            'MANAGER_LISTING_PENDING':'Duyệt thông tin, giá và ảnh của chỗ nghỉ được phân công. Nếu chưa thấy bài, Chủ nhà cần gán bạn trong Quản lý nhân sự.',
             'BOOKING_MY_LIST':'Theo dõi lịch trình, thanh toán và trạng thái đặt phòng.',
             'ADMIN_USER_LIST':'Quản lý tài khoản và phân quyền trong một nơi.',
             'RECEPTION_PENDING_LIST':'Kiểm tra đơn chờ và chuẩn bị trải nghiệm đón khách.',
@@ -276,7 +276,7 @@ class ClientView(BaseView):
         self.canvas.configure(scrollregion=self.canvas.bbox('all'))
 
     def is_landing(self,action):
-        return action in ('HOMESTAY_SEARCH','HOST_HOMESTAY_LIST','BOOKING_MY_LIST','RECEPTION_PENDING_LIST','MANAGER_LISTING_PENDING','ADMIN_LISTING_PENDING','STAFF_TASK_LIST','POLICE_LIST','ADMIN_USER_LIST','HOMESTAY_PROMOTIONS','HOST_REPORT_LIST')
+        return action in ('HOMESTAY_SEARCH','HOST_HOMESTAY_LIST','BOOKING_MY_LIST','RECEPTION_PENDING_LIST','MANAGER_LISTING_PENDING','STAFF_TASK_LIST','POLICE_LIST','ADMIN_USER_LIST','HOMESTAY_PROMOTIONS','HOST_REPORT_LIST')
 
     def navigate(self,action):
         if self.busy: return
@@ -335,7 +335,7 @@ class ClientView(BaseView):
         _,action,fields=self.current
         try: data=parse_fields(fields,self.values())
         except ValueError as e: messagebox.showerror('Dữ liệu chưa hợp lệ',str(e)); return
-        if action in ('BOOKING_CANCEL','RECEPTION_BOOKING_REJECT','RECEPTION_CHECKOUT','ADMIN_USER_LOCK','ADMIN_USER_SET_ROLE','ADMIN_SCOPE_ASSIGN','ADMIN_LISTING_APPROVE','ADMIN_LISTING_REJECT'):
+        if action in ('BOOKING_CANCEL','RECEPTION_BOOKING_REJECT','RECEPTION_CHECKOUT','ADMIN_USER_LOCK','ADMIN_USER_SET_ROLE','ADMIN_SCOPE_ASSIGN','MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT'):
             if not messagebox.askyesno('Xác nhận',self.current[0]+' với mục đã chọn?'): return
         if action in REFRESH_ACTIONS:self.refresh_snapshot=(action,self.values(),dict(data))
         self.work(lambda:self.controller.request(action,data),lambda r:self.receive(action,r))
@@ -391,14 +391,14 @@ class ClientView(BaseView):
                 if session.role=='CUSTOMER' and pending_booking:
                     self.selected['homestayId']=pending_booking;self.navigate('BOOKING_CREATE')
                 else:
-                    landing={'CUSTOMER':'HOMESTAY_SEARCH','HOST':'HOST_HOMESTAY_LIST','MANAGER':'MANAGER_LISTING_PENDING','RECEPTIONIST':'RECEPTION_PENDING_LIST','STAFF':'STAFF_TASK_LIST','POLICE':'POLICE_LIST','ADMIN':'ADMIN_LISTING_PENDING'}
+                    landing={'CUSTOMER':'HOMESTAY_SEARCH','HOST':'HOST_HOMESTAY_LIST','MANAGER':'MANAGER_LISTING_PENDING','RECEPTIONIST':'RECEPTION_PENDING_LIST','STAFF':'STAFF_TASK_LIST','POLICE':'POLICE_LIST','ADMIN':'ADMIN_USER_LIST'}
                     self.navigate(landing[session.role])
             return
         if action=='HOST_HOMESTAY_CREATE':
             self.navigate('HOST_HOMESTAY_LIST');self.drafts.pop(action,None);return
-        if action in ('ADMIN_LISTING_APPROVE','ADMIN_LISTING_REJECT','MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT'):
+        if action in ('MANAGER_LISTING_APPROVE','MANAGER_LISTING_REJECT'):
             self.selected.pop('homestayId',None)
-            self.navigate('ADMIN_LISTING_PENDING' if action.startswith('ADMIN_') else 'MANAGER_LISTING_PENDING')
+            self.navigate('MANAGER_LISTING_PENDING')
             self.drafts.pop(action,None);return
         data=response.get('data')
         if data is not None:self.export_button.configure(state='normal')
@@ -431,7 +431,7 @@ class ClientView(BaseView):
         for w in self.quick.winfo_children(): w.destroy()
         ttk.Label(self.quick,text=f'{len(rows)} kết quả  ·  Chọn một dòng để thao tác',style='Muted.TLabel').pack(side='left',padx=(0,10))
         field=entity_field(action)
-        actions={'homestayId':[('Chi tiết','HOMESTAY_DETAIL'),('Đặt phòng','BOOKING_CREATE'),('Sửa','HOST_HOMESTAY_UPDATE'),('Duyệt','MANAGER_LISTING_APPROVE'),('Admin duyệt','ADMIN_LISTING_APPROVE'),('Yêu cầu sửa','ADMIN_LISTING_REJECT')],
+        actions={'homestayId':[('Chi tiết','HOMESTAY_DETAIL'),('Đặt phòng','BOOKING_CREATE'),('Sửa','HOST_HOMESTAY_UPDATE'),('Duyệt','MANAGER_LISTING_APPROVE'),('Yêu cầu sửa','MANAGER_LISTING_REJECT')],
          'bookingId':[('Chi tiết','BOOKING_DETAIL'),('Cọc','BOOKING_PAY_DEPOSIT'),('Duyệt','RECEPTION_BOOKING_APPROVE'),('Check-in','RECEPTION_CHECKIN'),('Thu tiền','RECEPTION_COLLECT_REMAINING'),('Check-out','RECEPTION_CHECKOUT')],
          'requestId':[('Cập nhật','SERVICE_REQUEST_UPDATE')],'declarationId':[('Chi tiết','POLICE_DETAIL')],
          'serviceId':[('Chỉnh sửa','HOST_SERVICE_UPDATE')],'taskId':[('Tiến độ','STAFF_TASK_UPDATE')]}.get(field,[])
@@ -453,7 +453,7 @@ class ClientView(BaseView):
         if action=='HOST_HOMESTAY_LIST':
             pending=sum(r.get('status') in ('PENDING','NEEDS_REVISION') for r in rows)
             if pending:
-                self.result_status.set(f'{pending} chỗ nghỉ đang chờ duyệt/chỉnh sửa. Admin hoặc Quản lý duyệt xong thì Khách hàng mới tìm và đặt được.')
+                self.result_status.set(f'{pending} chỗ nghỉ đang chờ duyệt/chỉnh sửa. Quản lý được phân công duyệt xong thì Khách hàng mới tìm và đặt được. Nếu chưa gán Quản lý, mở Quản lý nhân sự → Gán nhân sự.')
                 self.result_label.pack(anchor='w',after=self.form_shell,pady=(2,9))
 
     def render_cards(self,rows):
@@ -491,9 +491,9 @@ class ClientView(BaseView):
         self.tabs.tab(0,text=f'Chỗ nghỉ ({len(rows)})')
         if not rows:
             empty=ttk.Frame(self.cards,padding=(30,35)); empty.grid(sticky='ew')
-            moderation=self.list_action in ('ADMIN_LISTING_PENDING','MANAGER_LISTING_PENDING') and not query
+            moderation=self.list_action=='MANAGER_LISTING_PENDING' and not query
             ttk.Label(empty,text='Không có bài đăng chờ duyệt' if moderation else 'Chưa có chỗ nghỉ phù hợp',font=(self.ui_font,17,'bold'),foreground=C['ink']).pack(anchor='w')
-            ttk.Label(empty,text='Bài đăng mới của Chủ nhà sẽ xuất hiện tại đây.' if moderation else 'Thử điều chỉnh bộ lọc hoặc xóa từ khóa tìm nhanh.',style='Muted.TLabel').pack(anchor='w',pady=8)
+            ttk.Label(empty,text='Chỉ bài PENDING của chỗ nghỉ được phân công xuất hiện tại đây. Chủ nhà gán Quản lý trong Quản lý nhân sự → Gán nhân sự.' if moderation else 'Thử điều chỉnh bộ lọc hoặc xóa từ khóa tìm nhanh.',style='Muted.TLabel').pack(anchor='w',pady=8)
             if query:ttk.Button(empty,text='Xóa tìm nhanh',command=lambda:self.gallery_search.set('')).pack(anchor='w',pady=8)
             return
         for i,row in enumerate(rows):
@@ -540,7 +540,7 @@ class ClientView(BaseView):
             tk.Frame(card,bg=C['line'],height=1).pack(fill='x',pady=8)
             buttons=ttk.Frame(card,style='Surface.TFrame');buttons.pack(fill='x')
             ttk.Button(buttons,text='Xem phòng  →',command=lambda r=row:self.card_detail(r)).pack(side='left',fill='x',expand=True)
-            if self.controller.session and self.controller.session.role in ('ADMIN','MANAGER') and row.get('status') in ('PENDING','NEEDS_REVISION'):
+            if self.controller.session and self.controller.session.role=='MANAGER' and row.get('status')=='PENDING':
                 ttk.Button(buttons,text='Duyệt',style='Primary.TButton',command=lambda r=row:self.moderate_room(r)).pack(side='right',padx=(7,0))
 
     def pick_row(self,event=None):
@@ -584,10 +584,10 @@ class ClientView(BaseView):
         self.selected['homestayId']=row['id']; self.navigate('BOOKING_CREATE')
 
     def moderate_room(self,row,reject=False):
-        if self.busy or not self.controller.session:return
+        if self.busy or not self.controller.session or self.controller.session.role!='MANAGER':return
+        if row.get('status')!='PENDING':return
         self.selected['homestayId']=row['id']
-        prefix='ADMIN' if self.controller.session.role=='ADMIN' else 'MANAGER'
-        self.navigate(prefix+('_LISTING_REJECT' if reject else '_LISTING_APPROVE'))
+        self.navigate('MANAGER_LISTING_REJECT' if reject else 'MANAGER_LISTING_APPROVE')
 
     def render_detail(self,data,focus=True):
         self.detail_data=data
@@ -631,7 +631,7 @@ class ClientView(BaseView):
                 ttk.Button(self.detail_actions,text='Đặt phòng này',style='Primary.TButton',command=lambda:self.card_book(data)).pack(side='right')
         elif status in ('PENDING','NEEDS_REVISION'):
             ttk.Label(self.detail_actions,text='Bài đăng đang chờ duyệt/chỉnh sửa, chưa hiển thị cho Khách hàng.',style='SurfaceMuted.TLabel',wraplength=550).pack(side='left',fill='x',expand=True)
-            if session and session.role in ('ADMIN','MANAGER'):
+            if session and session.role=='MANAGER' and status=='PENDING':
                 ttk.Button(self.detail_actions,text='Duyệt bài đăng',style='Primary.TButton',command=lambda:self.moderate_room(data)).pack(side='right')
                 ttk.Button(self.detail_actions,text='Yêu cầu sửa',command=lambda:self.moderate_room(data,True)).pack(side='right',padx=7)
 
